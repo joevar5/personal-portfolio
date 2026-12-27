@@ -21,9 +21,9 @@ if (still) { const again = () => dispatchEvent(new Event("still")); document.fon
 const heights = new ResizeObserver((list) => list.forEach(({ target }) => target.style.setProperty("--h", `${target.offsetHeight}px`)));
 document.querySelectorAll(".floor").forEach((floor) => heights.observe(floor));
 
-// The InfraDojo arcade machine: a short silent clip on hover, or in view on a touch screen. Start and the four buttons play the full video with sound.
+// The InfraDojo arcade machine: a short silent clip plays while it is in view. Start and the four buttons play the full video with sound.
 const cab = document.querySelector(".cab"), video = cab.querySelector("video"), parts = [...cab.querySelectorAll("[data-at]")];
-const full = video.src, touch = matchMedia("(hover: none)");
+const full = video.src;
 let on = false, inView = false, covered = false;
 const demo = () => { on = false; cab.classList.remove("cab-on"); video.controls = false; video.muted = video.loop = true; video.src = video.dataset.src; };
 const silent = () => { if (!on && !still) video.play().catch(() => {}); };
@@ -34,8 +34,6 @@ const start = (at) => {
   video.play().catch(() => {});
 };
 demo();
-cab.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") silent(); });
-cab.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse" && !on && !touch.matches) video.pause(); });
 cab.querySelector(".cab-start").addEventListener("click", () => { start(0); video.focus({ preventScroll: true }); });
 parts.forEach((part) => part.addEventListener("click", () => start(Number(part.dataset.at))));
 video.addEventListener("ended", demo);
@@ -44,7 +42,7 @@ video.addEventListener("timeupdate", () => {
   parts.forEach((part) => part.classList.toggle("now", part === now));
 });
 // The next card slides over this one, so the video also stops once that card is past the middle of the screen.
-const look = () => { if (!inView || covered) video.pause(); else if (touch.matches) silent(); };
+const look = () => { if (!inView || covered) video.pause(); else silent(); };
 new IntersectionObserver(([e]) => { inView = e.isIntersecting; look(); }, { threshold: 0.4 }).observe(cab.querySelector(".cab-screen"));
 new IntersectionObserver(([e]) => { covered = e.isIntersecting; look(); }, { rootMargin: "0px 0px -50% 0px" }).observe(cab.closest(".floor").nextElementSibling);
 
