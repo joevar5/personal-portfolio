@@ -6,10 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test src/week.test.mjs"
+    "test": "node --test src/content.test.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",
+    "marked": "^18.4.4",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
