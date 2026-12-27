@@ -1,6 +1,6 @@
 # Portfolio revamp plan
 
-Status: waiting for Joel's approval. No site code has changed.
+Status: superseded on 2026-12-27. Joel chose the original layout and animations with a new colour scheme (indigo and coral). The design sections below are history.
 
 ## Goal
 

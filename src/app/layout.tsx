@@ -1,30 +1,35 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Mona_Sans } from "next/font/google";
+import { Bricolage_Grotesque, DM_Mono, Instrument_Sans } from "next/font/google";
 import type { ReactNode } from "react";
-import { Footer } from "@/components/footer";
-import { Nav } from "@/components/nav";
+import { Nav } from "@/components/opening";
+import { Footer } from "@/components/sections";
 import { site } from "@/content";
 import "./globals.css";
 
-const text = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-text" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], weight: "600", variable: "--font-display" });
+const text = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-text" });
+const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
-  openGraph: { type: "website", siteName: site.name },
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
 };
-export const viewport: Viewport = { themeColor: "#f3f2f7", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#170d56", colorScheme: "light" };
+
+// Runs before paint so the ring's opening animation plays once per visit.
+const introOnce = `try{var s=sessionStorage;if(s.getItem('ring'))document.documentElement.classList.add('seen');else s.setItem('ring','1')}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${text.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introOnce }} />
+      </head>
       <body>
-        <a className="skip" href="#main">Skip to content</a>
         <Nav />
-        <main id="main" tabIndex={-1}>{children}</main>
+        {children}
         <Footer />
       </body>
     </html>

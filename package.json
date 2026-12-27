@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test src/content.test.mjs"
+    "test": "node --test src/content.test.mjs src/week.test.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

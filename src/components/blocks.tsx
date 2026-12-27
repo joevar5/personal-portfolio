@@ -1,15 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { about, freelance, record, site } from "@/content";
 import type { Entry } from "@/lib/content";
 import { render } from "@/lib/markdown";
 import { CopyButtons } from "./copy";
-
-export const Wipe = () => (
-  <div className="wipe" aria-hidden="true">
-    {Array.from({ length: 6 }, (_, i) => <i key={i} />)}
-  </div>
-);
 
 export function ProjectPanel({ project }: { project: Entry }) {
   return (
@@ -40,59 +33,6 @@ export function PostList({ posts }: { posts: Entry[] }) {
   );
 }
 
-export function Record({ heading: H = "h2" }: { heading?: "h1" | "h2" }) {
-  return (
-    <section className="section record" aria-labelledby="record-t">
-      <div className="wrap">
-        <H id="record-t" className="h2" data-reveal>Record</H>
-        <div className="record-body">
-          <span className="record-line" aria-hidden="true" />
-          <ol>
-            {record.map((item) => (
-              <li key={item.title} data-reveal>
-                <span className="mono">{item.when}</span>
-                <h3>{item.href ? <a href={item.href} target="_blank" rel="noopener noreferrer">{item.title}</a> : item.title}</h3>
-                <p>{item.detail}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function About() {
-  return (
-    <section className="section" id="about" aria-labelledby="about-t">
-      <div className="wrap about">
-        <div data-reveal>
-          <Image src={site.photo} alt={site.name} width={600} height={600} />
-        </div>
-        <div data-reveal>
-          <h2 id="about-t" className="h2">About</h2>
-          {about.map((p) => <p key={p}>{p}</p>)}
-          <p className="freelance">{freelance}</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function Contact() {
-  return (
-    <section className="contact field" id="contact" aria-labelledby="contact-t">
-      <div className="wrap">
-        <h2 id="contact-t" className="h2">Say hello</h2>
-        <ul>
-          {site.email.startsWith("[") ? <li><span>{site.email}</span></li> : <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}
-          {site.links.map((link) => <li key={link.href}><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a></li>)}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 export function Article({ entry, back, backLabel }: { entry: Entry; back: string; backLabel: string }) {
   return (
     <article className="wrap article">
@@ -102,8 +42,8 @@ export function Article({ entry, back, backLabel }: { entry: Entry; back: string
       <p className="mono meta">{[entry.topic, entry.status, entry.time, entry.date].filter(Boolean).join(" / ")}</p>
       {(entry.link || entry.repo) && (
         <p className="actions">
-          {entry.link && <a className="btn" href={entry.link} target="_blank" rel="noopener noreferrer">Open it</a>}
-          {entry.repo && <a className="btn ghost" href={entry.repo} target="_blank" rel="noopener noreferrer">Source</a>}
+          {entry.link && <a className="btn btn-open" href={entry.link} target="_blank" rel="noopener noreferrer">Open it</a>}
+          {entry.repo && <a className="btn btn-ghost" href={entry.repo} target="_blank" rel="noopener noreferrer">Source</a>}
         </p>
       )}
       {entry.needs.length > 0 && (
