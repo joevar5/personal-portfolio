@@ -66,6 +66,8 @@ test("the home page shows three projects and a button to all of them", () => {
   const home = pages["index.html"];
   assert.deepEqual([...home.matchAll(/data-how="([^"]+)"/g)].map((m) => m[1]), projects.slice(0, 3).map((p) => p.scene));
   assert.match(home, /class="btn[^"]*" href="\/projects\/">See all projects/);
+  assert.match(home, /id="infradojo"/);
+  assert.doesNotMatch(home, /JSON Trace|Timebox/);
 });
 
 test("a post card links to the post and shows its date", () => {

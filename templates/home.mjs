@@ -1,5 +1,5 @@
-import { about, brands, brandsIntro, contact, projects, resourcesIntro, sideProjects, site } from "../content/site.mjs";
-import { holds, library } from "./content.mjs";
+import { about, brands, brandsIntro, contact, projects, resourcesIntro, site } from "../content/site.mjs";
+import { entries, holds, library } from "./content.mjs";
 import { html, pad } from "./html.mjs";
 import { cover, icon, letter, page, ring } from "./layout.mjs";
 
@@ -77,27 +77,15 @@ ${tags(p.skills)}
 <div class="floors-more" data-tone="${featured.at(-1).scene}"><a class="btn btn-tone btn-lg" href="/projects/">See all projects ${icon("arrow", "i")}</a></div>
 ${howPanels(featured)}`;
 
-// One small person for each user, 25 to a row.
-const crowd = (n) => html`<svg class="crowd" viewBox="0 0 500 ${Math.ceil(n / 25) * 34}" aria-hidden="true">${Array.from({ length: n }, (_, i) => html`<g transform="translate(${(i % 25) * 20 + 10} ${Math.floor(i / 25) * 34})"><circle cy="6" r="4.6"/><path d="M-7 27v-7a7 7 0 0 1 14 0v7z"/></g>`)}</svg>`;
-
-const sides = html`<section class="sides" id="side-projects">
-<div class="wrap">
+const infraDojo = entries("projects").find((p) => p.slug === "infradojo");
+const dojo = html`<section class="dojo" id="infradojo" aria-labelledby="infradojo-t">
+<div class="wrap dojo-grid">
+<a class="dojo-shot" href="${infraDojo.link}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${infraDojo.image}" alt="" width="1200" height="750" loading="lazy"></a>
 <div data-rise>
-<h2 class="sides-h">Small tools I made <em>for my own day.</em></h2>
-<p class="sec-lead on-dark">My side projects came out of curiosity, and from wanting to get more done. I built them for myself, then other people started using them too.</p>
+<h2 class="dojo-h" id="infradojo-t">${infraDojo.title}</h2>
+<p class="sec-lead on-dark">${infraDojo.summary}</p>
+<p class="floor-btns">${outside("btn-open", infraDojo.link, `Open ${infraDojo.title}`)}<a class="btn btn-ghost on-dark" href="/projects/infradojo/">Read more<span class="sr-only">: ${infraDojo.title}</span></a></p>
 </div>
-<div class="sides-grid">${sideProjects.map((p) => html`
-<article>
-<a class="sides-shot" href="${p.link}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${p.image}" alt="" width="1200" height="750" loading="lazy"></a>
-<h3>${p.name}</h3>
-<p>${p.body}</p>
-<p class="sides-users"><b>${p.users}+</b> people use it</p>
-${crowd(p.users)}
-${tags(p.tags)}
-<p class="floor-btns">${outside("btn-open", p.link, `Open ${p.name}`)}</p>
-</article>`)}
-</div>
-<a class="sides-more" href="/projects/">Read how I built these and InfraDojo ${icon("arrow", "i")}</a>
 </div>
 </section>`;
 
@@ -218,7 +206,7 @@ export const home = () =>
 ${hero}
 ${aboutSection}
 ${work}
-${sides}
+${dojo}
 ${resources(library())}
 ${contactSection}
 </main>`,

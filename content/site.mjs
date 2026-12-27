@@ -194,7 +194,7 @@ export const contact = {
   wants: ["an AI infrastructure role", "a RAG system", "agent security", "LLM evaluation", "an open-source idea"],
   claim: "Claude Certified Architect and IBM engineer.",
   claimAccent: "Tell me the problem.",
-  names: ["InfraDojo", "JSON Trace", "Timebox", "Software Factory"],
+  names: ["InfraDojo", "Gradic", "SwarmOps", "Millionfold"],
   steps: [
     { title: "Send a note", body: "Say what you are building or hiring for, and what is hard about it." },
     { title: "We talk", body: "A short call to understand the problem and what success looks like." },

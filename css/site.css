@@ -487,32 +487,19 @@ html:not(.js) {
 .how-close { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 50%; background: none; color: inherit; font-size: 26px; line-height: 1; }
 @media (min-width: 600px) { .how li { grid-template-columns: 13rem 1fr; align-items: baseline; gap: 20px; } }
 
-/* ---------- Side projects ---------- */
+/* ---------- InfraDojo ---------- */
 
-.sides { position: relative; z-index: 3; padding-block: clamp(72px, 10vw, 130px); background: var(--dusk-0); color: var(--dusk-8); }
-.sides-h { max-width: 15ch; color: var(--chalk); font: 600 clamp(38px, 5.4vw, 76px) / 1.02 var(--display); letter-spacing: -0.035em; text-wrap: balance; em { color: var(--glow); } }
-.sides-grid {
-  display: grid;
-  gap: 56px;
-  margin-top: clamp(40px, 5vw, 64px);
-  h3 { margin: 24px 0 8px; color: var(--chalk); font: 600 clamp(30px, 3vw, 42px) / 1.05 var(--display); letter-spacing: -0.035em; }
-  article > p { max-width: 46ch; }
-}
-.sides-shot {
+.dojo { position: relative; z-index: 3; padding-block: clamp(72px, 10vw, 130px); background: var(--dusk-0); color: var(--dusk-8); }
+.dojo-h { color: var(--chalk); font: 600 clamp(44px, 5.4vw, 76px) / 1.02 var(--display); letter-spacing: -0.035em; }
+.dojo-grid { display: grid; gap: 32px; }
+.dojo-shot {
   display: block;
   border-radius: 24px;
   overflow: hidden;
-  img { width: 100%; height: auto; transition: transform 0.7s var(--settle); }
+  img { display: block; width: 100%; height: auto; transition: transform 0.7s var(--settle); }
   &:hover img { transform: scale(1.03); }
 }
-.sides-users { margin-top: 16px; color: var(--chalk); b { margin-right: 4px; color: var(--glow); font: 600 32px/1 var(--display); letter-spacing: -0.03em; } }
-.crowd { width: 100%; max-width: 500px; margin-top: 14px; fill: var(--glow); }
-.sides-more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 44px; color: var(--chalk); font-weight: 600; text-underline-offset: 4px; .i { flex: none; width: 18px; } }
-@media (min-width: 800px) {
-  .sides-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(7, auto); gap: 0 40px; }
-  .sides-grid article { display: grid; grid-row: span 7; grid-template-rows: subgrid; align-content: start; }
-  .sides-grid .tags { align-content: start; }
-}
+@media (min-width: 900px) { .dojo-grid { grid-template-columns: 1.14fr 0.86fr; align-items: center; gap: 56px; } }
 
 /* ---------- Brands: 3D pile of plates ---------- */
 
