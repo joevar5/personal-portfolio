@@ -1,6 +1,7 @@
 ---
 order: 17
 key: "PALETTE"
+art: "venn"
 title: "Give your AI-built site a real colour palette"
 topic: "Design"
 summary: "Generate a full palette from one brand colour, tell your agent exactly which shade goes where, and check contrast, with copy-paste prompts."

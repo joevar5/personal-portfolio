@@ -1,6 +1,7 @@
 ---
 order: 26
 key: "STACK"
+art: "terminal"
 title: "Fix your coding agent's 4 bad habits"
 topic: "Coding agents"
 summary: "Four free add-ons, the exact install commands for Claude Code, and how to tell each one is working."

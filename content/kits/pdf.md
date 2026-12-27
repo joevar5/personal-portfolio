@@ -1,6 +1,7 @@
 ---
 order: 2
 key: "PDF"
+art: "page"
 title: "Convert a PDF before you give it to Claude"
 topic: "Prompting"
 summary: "Give Claude one link and one short message. It sets up Microsoft's free converter and turns your PDF into light, clean text. Plus the PDFs to leave alone."

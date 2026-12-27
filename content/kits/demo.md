@@ -1,6 +1,7 @@
 ---
 order: 18
 key: "DEMO"
+art: "video"
 title: "Record an app demo that doesn't look like a raw screen grab"
 topic: "Video"
 summary: "Set up Cap, a free shot list for a 60-second launch demo, and the settings that make it look polished."

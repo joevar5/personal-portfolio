@@ -1,6 +1,7 @@
 ---
 order: 10
 key: "SPEED"
+art: "gauge"
 title: "Make your vibe-coded app feel fast"
 topic: "Performance"
 summary: "The full 25-fix speed prompt for Claude, plus how to measure before and after so you know it actually worked."

@@ -1,6 +1,7 @@
 ---
 order: 12
 key: "APPLE"
+art: "window"
 title: "Give Claude Apple's design rules"
 topic: "Design"
 summary: "Paste one message to give the Claude or Codex app free design rulebooks, then use 4 prompts that make your app feel polished instead of cheap."

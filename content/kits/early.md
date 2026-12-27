@@ -1,6 +1,7 @@
 ---
 order: 4
 key: "EARLY"
+art: "chart"
 title: "10 things you're not late to start with AI"
 topic: "Getting started"
 summary: "Ten things you can still start early with AI, each with niches, tools, a first step for today and a full prompt to copy. You only need one."

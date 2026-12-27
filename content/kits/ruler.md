@@ -1,6 +1,7 @@
 ---
 order: 15
 key: "RULER"
+art: "page"
 title: "One rules file for every coding agent you use"
 topic: "Coding agents"
 summary: "Set up Ruler in 3 commands so Claude Code, Cursor, Copilot and Codex all read the same rules and MCP servers, plus a starter rules file."

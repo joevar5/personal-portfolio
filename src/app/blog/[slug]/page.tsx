@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Article } from "@/components/blocks";
+import { Article } from "@/components/article";
 import { entries } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -18,5 +18,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  return <Article entry={await find(params)} back="/blog" backLabel="All posts" />;
+  return <Article entry={await find(params)} kind="blog" />;
 }

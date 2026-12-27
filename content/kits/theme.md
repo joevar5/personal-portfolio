@@ -1,6 +1,7 @@
 ---
 order: 22
 key: "THEME"
+art: "venn"
 title: "Make your shadcn site stop looking like every other one"
 topic: "Design"
 summary: "Build a real theme with tweakcn, add motion with Magic UI, stop your agent inventing components with the 21st MCP, plus a prompt that applies it all."

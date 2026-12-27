@@ -1,6 +1,7 @@
 ---
 order: 32
 key: "FREE"
+art: "video"
 title: "The free Claude video editor stack"
 topic: "Video"
 summary: "Every free tool behind the \"Claude video editor\" people sell, how to install all of it with one prompt, and your first edit."

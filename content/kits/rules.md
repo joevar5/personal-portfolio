@@ -1,6 +1,7 @@
 ---
 order: 33
 key: "RULES"
+art: "page"
 title: "Four rules that stop your coding agent overdoing it"
 topic: "Coding agents"
 summary: "The full 4-rule CLAUDE.md, how to install it in 2 minutes, and how to tell it's working."

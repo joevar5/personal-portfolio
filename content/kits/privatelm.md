@@ -1,6 +1,7 @@
 ---
 order: 7
 key: "PHONE"
+art: "phone"
 title: "Turn an old phone into a private, offline AI"
 topic: "Local AI"
 summary: "The full setup for PrivateLM. Install it safely, pick a model your phone can actually run, then set up offline chat, the phone AI server and the phone cluster, with a test for every step."

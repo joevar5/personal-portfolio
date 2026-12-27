@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop your agent forgetting halfway through a session | Joel Varghese</title>
+<meta name="description" content="Why it happens, how to install Context Mode, and 6 free habits that keep your agent's context clean even without it.">
+<meta name="theme-color" content="#170d56">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="http://localhost:3000/kits/context/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stop your agent forgetting halfway through a session | Joel Varghese">
+<meta property="og:description" content="Why it happens, how to install Context Mode, and 6 free habits that keep your agent's context clean even without it.">
+<meta property="og:url" content="http://localhost:3000/kits/context/">
+<meta property="og:image" content="http://localhost:3000/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/article.css">
+<script>document.documentElement.classList.add("js");try{var s=sessionStorage;if(s.getItem("ring"))document.documentElement.classList.add("seen");else s.setItem("ring","1")}catch(e){}</script>
+<script defer src="/js/site.js"></script>
+<script defer src="/js/article.js"></script>
+</head>
+<body data-email="you@example.com" data-first-name="Joel">
+<div class="nav-shell">
+<nav class="nav" aria-label="Primary">
+<a href="/" class="nav-brand" aria-label="Joel Varghese, home"><svg class="ring nav-ring" viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg><span>Joel Varghese</span></a>
+<div class="nav-links"><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/kits/">AI Builder Kit</a><a href="/#about">About</a></div>
+<div class="nav-right">
+<a class="btn btn-chalk btn-sm nav-sub" href="/#subscribe">Subscribe</a>
+<a class="btn btn-open btn-sm" href="/#work-with-me">Say hello</a>
+<details class="nav-menu">
+<summary aria-label="Menu"><span></span></summary>
+<div class="nav-sheet"><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/kits/">AI Builder Kit</a><a href="/#about">About</a><a href="/#work-with-me">Say hello</a><a href="/#subscribe">Subscribe</a></div>
+</details>
+</div>
+</nav>
+</div>
+<main class="kp">
+<article>
+<header class="kp-hero">
+<div class="wrap kp-hero-grid">
+<div class="kp-hero-copy">
+<nav class="kp-crumbs" aria-label="Breadcrumb"><ol>
+<li><a href="/">Home</a></li>
+<li><a href="/kits/">AI Builder Kit</a></li>
+<li aria-current="page">CONTEXT</li>
+</ol></nav>
+<p class="kp-kicker"><span class="pulse" aria-hidden="true"></span>Coding agents · Guide 6</p>
+<h1 class="kp-h1">Stop your agent forgetting halfway through a session</h1>
+<p class="kp-promise">Why it happens, how to install Context Mode, and 6 free habits that keep your agent's context clean even without it.</p>
+<dl class="kp-facts"><div><dt>Takes</dt><dd>10 min</dd></div></dl>
+
+<div class="kp-start"><a class="btn btn-chalk" href="#why-your-agent-gets-dumber">Start the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a></div>
+
+</div>
+<div class="kp-door" aria-hidden="true"><span class="kp-door-arch"></span><span class="kp-door-glow"></span><span class="kit-cover kc-v0 kp-cover" aria-hidden="true">
+<span class="kit-title">Stop your agent forgetting halfway through a session</span>
+<svg class="kit-art" viewBox="0 0 480 344"><rect x="90" y="20" width="230" height="300" rx="18" /> <path d="M130 84h150M130 130h150M130 176h96M130 244h150M130 284h70" /> <rect x="240" y="150" width="170" height="64" rx="14" class="art-fill" /> <path d="M268 182h70" /> <circle cx="376" cy="182" r="9" class="art-dot" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> CONTEXT <b>6</b></span>
+</span><span class="kp-door-floor"></span></div>
+
+</div>
+<div class="wrap"><div class="kp-needs">
+<p>You need</p>
+<ul><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Claude Code (or another supported agent)</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Node.js 24.15+ for Context Mode</li></ul>
+</div></div>
+</header>
+<div class="wrap kp-main">
+<aside class="kp-rail">
+<span class="kp-bar" aria-hidden="true"></span>
+<details class="kp-toc" open>
+<summary>
+<span class="kp-toc-door" aria-hidden="true"><svg viewBox="0 0 32 38"><path d="M3 35V16a13 13 0 0 1 26 0v19z"></path><path class="kp-toc-read" pathLength="1" d="M3 35V16a13 13 0 0 1 26 0v19z"></path></svg><span>1</span></span>
+<span class="kp-toc-head"><span class="kp-toc-label">In this guide</span><span class="kp-toc-now">Why your agent &quot;gets dumber&quot;</span></span>
+<span class="kp-toc-n">6 parts</span>
+<span class="kp-toc-chev" aria-hidden="true"></span>
+</summary>
+<nav aria-label="In this guide">
+<ol>
+<li><a href="#why-your-agent-gets-dumber"><span class="kp-toc-no">01</span><span class="kp-toc-t">Why your agent &quot;gets dumber&quot;</span></a></li>
+<li><a href="#fix-1-context-mode"><span class="kp-toc-no">02</span><span class="kp-toc-t">Fix 1: Context Mode</span></a></li>
+<li><a href="#fix-2-habits-that-work-with-any-agent"><span class="kp-toc-no">03</span><span class="kp-toc-t">Fix 2: Habits that work with any agent</span></a></li>
+<li><a href="#a-prompt-for-long-sessions"><span class="kp-toc-no">04</span><span class="kp-toc-t">A prompt for long sessions</span></a></li>
+<li><a href="#common-mistakes"><span class="kp-toc-no">05</span><span class="kp-toc-t">Common mistakes</span></a></li>
+<li><a href="#links"><span class="kp-toc-no">06</span><span class="kp-toc-t">Links</span></a></li>
+</ol>
+</nav>
+</details>
+</aside>
+<div class="kp-col">
+<div class="kit-body"><h2 id="why-your-agent-gets-dumber">Why your agent &quot;gets dumber&quot;</h2>
+<p>It isn&#39;t getting dumber, it&#39;s running out of room. Every file it reads, command it runs and page it opens dumps raw output into its <strong>context window</strong> (its working memory). One browser snapshot can be tens of KB. The window fills, gets <strong>compacted</strong> (summarised), and the agent forgets what you decided an hour ago.</p>
+<h2 id="fix-1-context-mode">Fix 1: Context Mode</h2>
+<p><strong><a href="https://github.com/mksglu/context-mode">Context Mode</a></strong> runs those tools in a local sandbox, keeps the full output in a SQLite index on your machine, and hands the agent only the part it asks for. Their README reports cutting big tool outputs by around 98-99% (e.g. 315 KB → 5.4 KB in their test). After compaction it restores a small snapshot of where you left off.</p>
+<p>Install in Claude Code (from your terminal):</p>
+<pre><code>claude plugin marketplace add mksglu/context-mode
+claude plugin install context-mode@context-mode
+</code></pre>
+<p>Needs Node 24.15+. On Windows also install Git for Windows. It works with Codex, Gemini CLI, OpenCode, Copilot CLI and more: each has its own install block in the README.</p>
+<p><strong>Licence:</strong> free to use, source-available (ELv2), not open source. Read it before building a product on top.</p>
+<h2 id="fix-2-habits-that-work-with-any-agent">Fix 2: Habits that work with any agent</h2>
+<ol>
+<li><strong>One task per chat.</strong> Finished a feature? Start a new chat with a 5-line summary.</li>
+<li><strong>Ask for summaries, not dumps:</strong> &quot;Run the tests and show me only the failures&quot; instead of &quot;run the tests&quot;.</li>
+<li><strong>Point at files, don&#39;t paste them:</strong> &quot;Read src/auth.ts lines 40-90&quot; beats pasting the whole file.</li>
+<li><strong>Compact on purpose</strong> before a new phase: <code>/compact focus on the decisions about the payment flow</code>.</li>
+<li><strong>Write decisions down:</strong> keep a <code>NOTES.md</code> or put lasting rules in CLAUDE.md so they survive compaction.</li>
+<li><strong>Watch the meter:</strong> a status line with context % tells you when you&#39;re near the edge (see the <strong><a href="/kits/status">STATUS kit</a></strong>).</li>
+</ol>
+<h2 id="a-prompt-for-long-sessions">A prompt for long sessions</h2>
+<p>Paste at the start of a big task:</p>
+<pre><code>This will be a long session. To keep your context clean:
+- When you run commands or tests, report only what matters (failures, key numbers), not full logs.
+- Read only the parts of files you need.
+- After each milestone, append a 3-line summary of decisions to NOTES.md.
+- If you notice you&#39;re losing track, tell me and suggest we compact or start fresh with NOTES.md.
+</code></pre>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Pasting entire logs or files</strong> into chat. Give a path and ask for the relevant part.</li>
+<li><strong>One mega-chat for a whole week.</strong> Fresh chats with good notes are faster and more accurate.</li>
+<li><strong>Relying on the agent to remember decisions.</strong> If it matters, it goes in a file.</li>
+<li><strong>Calling Context Mode open source</strong> in your own posts. It&#39;s source-available.</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><a href="https://github.com/mksglu/context-mode">Context Mode on GitHub</a></li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+<section class="kp-related" aria-labelledby="kp-related-t">
+<div class="wrap">
+<div class="kp-related-head">
+<div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
+<a class="btn btn-ghost" href="/kits/">See all 35 guides <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</div>
+<ul class="kit-grid kp-related-grid"><li><a class="kit-tile" href="/kits/stack/">
+<span class="kit-cover kc-v0 " aria-hidden="true">
+<span class="kit-title">Fix your coding agent's 4 bad habits</span>
+<svg class="kit-art" viewBox="0 0 480 344"><rect x="40" y="30" width="400" height="300" rx="22" /> <path d="M40 270h400" /> <path d="M86 96l44 36-44 36M158 168h70" /> <path d="M86 216h210" /> <rect x="76" y="288" width="96" height="24" rx="12" class="art-fill" /> <path d="M196 300h70M290 300h40" /> <circle cx="404" cy="300" r="9" class="art-dot" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> STACK <b>9</b></span>
+</span>
+<span class="kit-kw">STACK</span>
+<strong>Fix your coding agent's 4 bad habits</strong>
+<span class="kit-sum">Four free add-ons, the exact install commands for Claude Code, and how to tell each one is working.</span>
+</a></li><li><a class="kit-tile" href="/kits/rules/">
+<span class="kit-cover kc-v2 " aria-hidden="true">
+<span class="kit-title">Four rules that stop your coding agent overdoing it</span>
+<svg class="kit-art" viewBox="0 0 480 344"><rect x="90" y="20" width="230" height="300" rx="18" /> <path d="M130 84h150M130 130h150M130 176h96M130 244h150M130 284h70" /> <rect x="240" y="150" width="170" height="64" rx="14" class="art-fill" /> <path d="M268 182h70" /> <circle cx="376" cy="182" r="9" class="art-dot" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> RULES <b>2</b></span>
+</span>
+<span class="kit-kw">RULES</span>
+<strong>Four rules that stop your coding agent overdoing it</strong>
+<span class="kit-sum">The full 4-rule CLAUDE.md, how to install it in 2 minutes, and how to tell it's working.</span>
+</a></li><li><a class="kit-tile" href="/kits/hooks/">
+<span class="kit-cover kc-v2 " aria-hidden="true">
+<span class="kit-title">Three Claude Code hooks that make your rules actually run</span>
+<svg class="kit-art" viewBox="0 0 480 344"><rect x="40" y="30" width="400" height="300" rx="22" /> <path d="M40 270h400" /> <path d="M86 96l44 36-44 36M158 168h70" /> <path d="M86 216h210" /> <rect x="76" y="288" width="96" height="24" rx="12" class="art-fill" /> <path d="M196 300h70M290 300h40" /> <circle cx="404" cy="300" r="9" class="art-dot" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> HOOKS <b>11</b></span>
+</span>
+<span class="kit-kw">HOOKS</span>
+<strong>Three Claude Code hooks that make your rules actually run</strong>
+<span class="kit-sum">Copy-paste settings for auto-formatting, blocking edits to secret files, and reminders after compaction, plus how to test each one.</span>
+</a></li></ul>
+</div>
+</section>
+<section class="kp-end" aria-label="What next">
+<div class="wrap kp-end-grid">
+<div class="kp-cta kp-wwm">
+<svg class="ring kp-wwm-ring ring-loop" viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg>
+<p class="eyebrow on-dark">Contact</p>
+<h2 class="kp-cta-t">Tell me what you are <em>building.</em></h2>
+<div class="kp-cta-row"><a class="btn btn-open btn-lg" href="/#work-with-me">Say hello <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><a class="kp-cta-link" href="/#doors">What I build</a></div>
+</div>
+<div class="kp-cta kp-sub">
+<p class="eyebrow on-dark">Subscribe</p>
+<h2 class="kp-cta-t">New guides, <em>by email.</em></h2>
+<p class="kp-cta-s">New guides and build notes, sent when there is something worth reading. You can leave any time.</p>
+<div class="letter">
+<div class="letter-top">
+<p><span class="mono">From</span><b>Joel Varghese</b></p>
+<span class="letter-stamp" aria-hidden="true"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg></span>
+</div>
+<p class="letter-hi">Hi. I write when I have built something worth your time.</p>
+<form class="letter-fields" data-form="subscribe">
+<div class="letter-to">
+<label class="mono" for="s-email">To</label>
+<input id="s-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+</div>
+<button class="btn btn-dusk" type="submit"><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3" /> <path d="m5 9 11 9 11-9" /></svg> Subscribe</button>
+</form>
+<p class="letter-done" role="status" hidden>Your email app should have opened. Press send there and you are on the list.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap foot-top">
+<div class="foot-brand">
+<a class="foot-lockup" href="/" aria-label="Joel Varghese, back to the top"><svg class="ring ring-loop" viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg><span>Joel Varghese</span></a>
+<p>AI engineering, projects and guides.</p>
+<ul class="foot-social">
+<li><a href="https://github.com/joevar5" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="9" height="6" rx="2" /> <rect x="4" y="13" width="9" height="6" rx="2" /> <rect x="4" y="21" width="9" height="6" rx="2" /> <path d="M13 8h4a3 3 0 0 1 3 3v2M13 16h7M13 24h4a3 3 0 0 0 3-3v-2M20 19.5v-4a3.5 3.5 0 0 1 7 0v4Z" /></svg></a></li><li><a href="https://linkedin.com/in/joel-eapen" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="5" /> <path d="M11 14.5V22M11 10.2v.1M15.5 22v-4.2a3 3 0 0 1 6 0V22M15.5 14.5V22" /></svg></a></li>
+<li><a href="mailto:you@example.com" aria-label="Email you@example.com"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3" /> <path d="m5 9 11 9 11-9" /></svg></a></li>
+</ul>
+</div>
+<nav class="foot-col" aria-label="Footer">
+<h2 class="mono">Site</h2>
+<a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/kits/">AI Builder Kit</a><a href="/#about">About</a>
+<a href="/#work-with-me">Say hello</a>
+</nav>
+<div class="foot-col">
+<h2 class="mono">Say hello</h2>
+<a href="mailto:you@example.com">you@example.com</a>
+<a href="/#work-with-me">Start a conversation</a>
+<a href="/#subscribe">Subscribe</a>
+</div>
+</div>
+<div class="foot-dawn">
+<span class="foot-sky" aria-hidden="true"></span>
+<span class="foot-sun" aria-hidden="true"><i></i><i></i><i></i></span>
+<p class="foot-word" aria-hidden="true" style="font-size:14.307692307692308vw">Joel Varghese</p>
+</div>
+<div class="foot-base">
+<div class="wrap mono">
+<span>© 2026 Joel Varghese</span>
+<span class="foot-on"><i class="pulse" aria-hidden="true"></i><span data-clock>Running 168 hours a week</span></span>
+<a class="foot-up" href="#top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 25V7M9 14l7-7 7 7" /></svg> Back to top</a>
+</div>
+</div>
+</footer>
+</body>
+</html>

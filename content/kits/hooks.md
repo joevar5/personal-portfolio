@@ -1,6 +1,7 @@
 ---
 order: 24
 key: "HOOKS"
+art: "terminal"
 title: "Three Claude Code hooks that make your rules actually run"
 topic: "Coding agents"
 summary: "Copy-paste settings for auto-formatting, blocking edits to secret files, and reminders after compaction, plus how to test each one."

@@ -3,7 +3,7 @@ title: "Timebox"
 summary: "A day planner with an hourly timetable. Unfinished tasks move to tomorrow, and everything stays in your browser."
 order: 3
 status: "Live"
-image: "/shots/timebox.jpg"
+image: "/images/timebox.jpg"
 link: "https://timebox.joel-varghese.top/"
 ---
 

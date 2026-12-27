@@ -10,6 +10,8 @@ export type Entry = {
   body: string;
   order: number;
   date: string;
+  key: string;
+  art: string;
   topic: string;
   time: string;
   needs: string[];
@@ -38,6 +40,8 @@ export function entries(kind: Kind): Entry[] {
         body,
         order: Number(data.order ?? 999),
         date: text(data.date),
+        key: text(data.key),
+        art: text(data.art),
         topic: text(data.topic),
         time: text(data.time),
         needs: Array.isArray(data.needs) ? data.needs.map(String) : [],
@@ -50,3 +54,8 @@ export function entries(kind: Kind): Entry[] {
     })
     .sort((a, b) => Number(b.own) - Number(a.own) || a.order - b.order || b.date.localeCompare(a.date));
 }
+
+// What a guide's card needs. `n` is the number on its cover: the newest guide has the highest.
+export const kitCards = () =>
+  entries("kits").map(({ slug, title, summary, topic, time, key, art }, i, all) => ({ slug, title, summary, topic, time, tag: key || topic, art, n: all.length - i }));
+export type KitCard = ReturnType<typeof kitCards>[number];

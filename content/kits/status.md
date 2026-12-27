@@ -1,6 +1,7 @@
 ---
 order: 13
 key: "STATUS"
+art: "terminal"
 title: "A Claude Code status line that shows context, PRs and usage limits"
 topic: "Coding agents"
 summary: "The one-line way to set it up, a ready script that shows all three, and how to read it so you stop flying blind."

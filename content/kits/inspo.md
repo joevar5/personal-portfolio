@@ -1,6 +1,7 @@
 ---
 order: 5
 key: "INSPO"
+art: "venn"
 title: "Give your AI a design reference, not a description"
 topic: "Design"
 summary: "Three design galleries, how to pick and crop one section, and the full prompt that turns a screenshot into a page that still looks like yours."

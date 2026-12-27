@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert a PDF before you give it to Claude | Joel Varghese</title>
+<meta name="description" content="Give Claude one link and one short message. It sets up Microsoft's free converter and turns your PDF into light, clean text. Plus the PDFs to leave alone.">
+<meta name="theme-color" content="#170d56">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="http://localhost:3000/kits/pdf/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Convert a PDF before you give it to Claude | Joel Varghese">
+<meta property="og:description" content="Give Claude one link and one short message. It sets up Microsoft's free converter and turns your PDF into light, clean text. Plus the PDFs to leave alone.">
+<meta property="og:url" content="http://localhost:3000/kits/pdf/">
+<meta property="og:image" content="http://localhost:3000/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/article.css">
+<script>document.documentElement.classList.add("js");try{var s=sessionStorage;if(s.getItem("ring"))document.documentElement.classList.add("seen");else s.setItem("ring","1")}catch(e){}</script>
+<script defer src="/js/site.js"></script>
+<script defer src="/js/article.js"></script>
+</head>
+<body data-email="you@example.com" data-first-name="Joel">
+<div class="nav-shell">
+<nav class="nav" aria-label="Primary">
+<a href="/" class="nav-brand" aria-label="Joel Varghese, home"><svg class="ring nav-ring" viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg><span>Joel Varghese</span></a>
+<div class="nav-links"><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/kits/">AI Builder Kit</a><a href="/#about">About</a></div>
+<div class="nav-right">
+<a class="btn btn-chalk btn-sm nav-sub" href="/#subscribe">Subscribe</a>
+<a class="btn btn-open btn-sm" href="/#work-with-me">Say hello</a>
+<details class="nav-menu">
+<summary aria-label="Menu"><span></span></summary>
+<div class="nav-sheet"><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/kits/">AI Builder Kit</a><a href="/#about">About</a><a href="/#work-with-me">Say hello</a><a href="/#subscribe">Subscribe</a></div>
+</details>
+</div>
+</nav>
+</div>
+<main class="kp">
+<article>
+<header class="kp-hero">
+<div class="wrap kp-hero-grid">
+<div class="kp-hero-copy">
+<nav class="kp-crumbs" aria-label="Breadcrumb"><ol>
+<li><a href="/">Home</a></li>
+<li><a href="/kits/">AI Builder Kit</a></li>
+<li aria-current="page">PDF</li>
+</ol></nav>
+<p class="kp-kicker"><span class="pulse" aria-hidden="true"></span>Prompting · Guide 33</p>
+<h1 class="kp-h1">Convert a PDF before you give it to Claude</h1>
+<p class="kp-promise">Give Claude one link and one short message. It sets up Microsoft's free converter and turns your PDF into light, clean text. Plus the PDFs to leave alone.</p>
+<dl class="kp-facts"><div><dt>Takes</dt><dd>5 min</dd></div></dl>
+
+<div class="kp-start"><a class="btn btn-chalk" href="#why-convert-a-pdf-first">Start the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a></div>
+
+</div>
+<div class="kp-door" aria-hidden="true"><span class="kp-door-arch"></span><span class="kp-door-glow"></span><span class="kit-cover kc-v0 kp-cover" aria-hidden="true">
+<span class="kit-title">Convert a PDF before you give it to Claude</span>
+<svg class="kit-art" viewBox="0 0 480 344"><rect x="90" y="20" width="230" height="300" rx="18" /> <path d="M130 84h150M130 130h150M130 176h96M130 244h150M130 284h70" /> <rect x="240" y="150" width="170" height="64" rx="14" class="art-fill" /> <path d="M268 182h70" /> <circle cx="376" cy="182" r="9" class="art-dot" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> PDF <b>33</b></span>
+</span><span class="kp-door-floor"></span></div>
+
+</div>
+<div class="wrap"><div class="kp-needs">
+<p>You need</p>
+<ul><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>The Claude desktop app (paid plan) or the ChatGPT desktop app with Codex</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>A PDF you use often</li></ul>
+</div></div>
+</header>
+<div class="wrap kp-main">
+<aside class="kp-rail">
+<span class="kp-bar" aria-hidden="true"></span>
+<details class="kp-toc" open>
+<summary>
+<span class="kp-toc-door" aria-hidden="true"><svg viewBox="0 0 32 38"><path d="M3 35V16a13 13 0 0 1 26 0v19z"></path><path class="kp-toc-read" pathLength="1" d="M3 35V16a13 13 0 0 1 26 0v19z"></path></svg><span>1</span></span>
+<span class="kp-toc-head"><span class="kp-toc-label">In this guide</span><span class="kp-toc-now">Why convert a PDF first</span></span>
+<span class="kp-toc-n">9 parts</span>
+<span class="kp-toc-chev" aria-hidden="true"></span>
+</summary>
+<nav aria-label="In this guide">
+<ol>
+<li><a href="#why-convert-a-pdf-first"><span class="kp-toc-no">01</span><span class="kp-toc-t">Why convert a PDF first</span></a></li>
+<li><a href="#step-1-open-your-pdf39s-folder"><span class="kp-toc-no">02</span><span class="kp-toc-t">Step 1: Open your PDF&#39;s folder</span></a></li>
+<li><a href="#step-2-paste-this-message"><span class="kp-toc-no">03</span><span class="kp-toc-t">Step 2: Paste this message</span></a></li>
+<li><a href="#step-3-ask-your-question"><span class="kp-toc-no">04</span><span class="kp-toc-t">Step 3: Ask your question</span></a></li>
+<li><a href="#next-time-say-one-sentence"><span class="kp-toc-no">05</span><span class="kp-toc-t">Next time, say one sentence</span></a></li>
+<li><a href="#which-pdfs-to-convert"><span class="kp-toc-no">06</span><span class="kp-toc-t">Which PDFs to convert</span></a></li>
+<li><a href="#what-i-got-when-i-tested-it"><span class="kp-toc-no">07</span><span class="kp-toc-t">What I got when I tested it</span></a></li>
+<li><a href="#common-mistakes"><span class="kp-toc-no">08</span><span class="kp-toc-t">Common mistakes</span></a></li>
+<li><a href="#links"><span class="kp-toc-no">09</span><span class="kp-toc-t">Links</span></a></li>
+</ol>
+</nav>
+</details>
+</aside>
+<div class="kp-col">
+<div class="kit-body"><h2 id="why-convert-a-pdf-first">Why convert a PDF first</h2>
+<p>Claude takes in every page of a normal PDF <strong>twice</strong>: once as text and once as a picture. That uses up your limit faster.</p>
+<p>Microsoft has a free tool called <strong>MarkItDown</strong> that keeps the text and drops the pictures. You don&#39;t install it yourself. You give Claude the link and it does that for you.</p>
+<h2 id="step-1-open-your-pdf39s-folder">Step 1: Open your PDF&#39;s folder</h2>
+<p>Put your PDF in a folder, for example one called <strong>PDFs</strong>.</p>
+<p><strong>Claude desktop app:</strong> click the <strong>Code</strong> tab, choose <strong>Local</strong> under the message box, then <strong>Open folder</strong> and pick that folder.</p>
+<p><strong>Codex:</strong> open the ChatGPT desktop app, pick <strong>Codex</strong>, then open the folder.</p>
+<blockquote>
+<p>This is not possible in a normal Claude chat. If you attach the PDF there, Claude has already read the heavy version. Use the Code tab (paid Claude plan) or Codex.</p>
+</blockquote>
+<h2 id="step-2-paste-this-message">Step 2: Paste this message</h2>
+<p>Change the file name. Type it, don&#39;t attach the PDF.</p>
+<pre><code>Please install this and set it up for me: https://github.com/microsoft/markitdown
+
+Then use it to turn &quot;report.pdf&quot; in this folder into a text file, saved next to it. Don&#39;t open the PDF yourself, only convert it. Keep my original.
+
+I&#39;m not technical, so do everything yourself. Tell me when it&#39;s ready, and warn me if the text came out empty or messy.
+</code></pre>
+<p>Click <strong>Allow</strong> when it asks. The first time takes a minute or two.</p>
+<p><strong>You should see</strong> a new file next to your PDF, called something like <code>report.md</code>.</p>
+<h2 id="step-3-ask-your-question">Step 3: Ask your question</h2>
+<p>Stay in the same chat:</p>
+<pre><code>Use only the converted file. [Your question, for example &quot;What are the 5 biggest cost changes and why?&quot;]
+Quote the line behind every number. If it isn&#39;t in the document, say so.
+</code></pre>
+<p>Want it in a normal chat? Drag the new file in there instead of the PDF.</p>
+<h2 id="next-time-say-one-sentence">Next time, say one sentence</h2>
+<p>Paste this once:</p>
+<pre><code>Remember how you did this as a skill called &quot;pdf-to-text&quot;, so next time I can just say &quot;convert this PDF&quot; in any folder.
+</code></pre>
+<p>Then open a new chat and say <strong>&quot;Convert all the PDFs in this folder.&quot;</strong></p>
+<h2 id="which-pdfs-to-convert">Which PDFs to convert</h2>
+<div class="kp-table" role="region" aria-label="Table" tabindex="0" style="--cols:2"><table>
+<thead>
+<tr>
+<th>Your PDF</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mostly text (contracts, articles, notes)</td>
+<td>Convert it</td>
+</tr>
+<tr>
+<td>Reports with simple tables</td>
+<td>Convert it, then check one table</td>
+</tr>
+<tr>
+<td>Scans, photos, handwriting</td>
+<td>Give Claude the real PDF</td>
+</tr>
+<tr>
+<td>Charts or design matter</td>
+<td>Give Claude the real PDF</td>
+</tr>
+<tr>
+<td>Research papers in two columns</td>
+<td>Give Claude the real PDF</td>
+</tr>
+</tbody></table></div>
+<p><strong>Quick test:</strong> try to select a sentence in the PDF with your mouse. If you can&#39;t, it&#39;s a scan. Don&#39;t convert it.</p>
+<h2 id="what-i-got-when-i-tested-it">What I got when I tested it</h2>
+<div class="kp-table" role="region" aria-label="Table" tabindex="0" style="--cols:2"><table>
+<thead>
+<tr>
+<th>Test file</th>
+<th>Lighter by</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2-page report, full of tables</td>
+<td>79%</td>
+</tr>
+<tr>
+<td>1-page text document</td>
+<td>59%</td>
+</tr>
+<tr>
+<td>14-page research paper, two columns</td>
+<td>20%, with many words glued together</td>
+</tr>
+<tr>
+<td>A scanned page</td>
+<td>Nothing came out</td>
+</tr>
+</tbody></table></div>
+<p>These are my own estimates, not Anthropic&#39;s numbers. Your files will be different.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Attaching the PDF to the chat.</strong> Then Claude reads the heavy version anyway. Type the file name instead.</li>
+<li><strong>Converting everything.</strong> If the chart is the point, the text version loses it.</li>
+<li><strong>Trusting it without a look.</strong> Compare one row of numbers with the PDF.</li>
+<li><strong>Expecting the same with Word files.</strong> Claude already reads those as text only.</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><a href="https://github.com/microsoft/markitdown">MarkItDown by Microsoft</a>, the link in the message</li>
+<li><a href="https://claude.com/download">Claude desktop app</a></li>
+<li><a href="https://chatgpt.com/download">ChatGPT desktop app</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/pdf-support">Anthropic: how Claude reads PDFs</a></li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+<section class="kp-related" aria-labelledby="kp-related-t">
+<div class="wrap">
+<div class="kp-related-head">
+<div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
+<a class="btn btn-ghost" href="/kits/">See all 35 guides <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</div>
+<ul class="kit-grid kp-related-grid"><li><a class="kit-tile" href="/kits/words/">
+<span class="kit-cover kc-v2 " aria-hidden="true">
+<span class="kit-title">Get the right words before you prompt</span>
+<svg class="kit-art" viewBox="0 0 480 344"><rect x="90" y="20" width="230" height="300" rx="18" /> <path d="M130 84h150M130 130h150M130 176h96M130 244h150M130 284h70" /> <rect x="240" y="150" width="170" height="64" rx="14" class="art-fill" /> <path d="M268 182h70" /> <circle cx="376" cy="182" r="9" class="art-dot" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> WORDS <b>29</b></span>
+</span>
+<span class="kit-kw">WORDS</span>
+<strong>Get the right words before you prompt</strong>
+<span class="kit-sum">One prompt that makes Claude name every part of your screen and teach you the words for it, so your next request is precise instead of &quot;make it look nicer&quot;.</span>
+</a></li><li><a class="kit-tile" href="/kits/villain/">
+<span class="kit-cover kc-v2 " aria-hidden="true">
+<span class="kit-title">Build your own villain AI (or any AI character) in Claude</span>
+<svg class="kit-art" viewBox="0 0 480 344"><path d="M70 50h230a24 24 0 0 1 24 24v96a24 24 0 0 1-24 24H150l-50 44v-44H70a24 24 0 0 1-24-24V74a24 24 0 0 1 24-24z" /> <path d="M100 104h170M100 144h110" /> <path d="M190 236h200a24 24 0 0 1 24 24v44a24 24 0 0 1-24 24h-20v32l-40-32H190a24 24 0 0 1-24-24v-44a24 24 0 0 1 24-24z" class="art-fill" /> <circle cx="232" cy="282" r="8" class="art-dot" /> <circle cx="290" cy="282" r="8" class="art-dot" /> <circle cx="348" cy="282" r="8" class="art-dot" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> VILLAIN <b>26</b></span>
+</span>
+<span class="kit-kw">VILLAIN</span>
+<strong>Build your own villain AI (or any AI character) in Claude</strong>
+<span class="kit-sum">The full Lord Deadline instructions, a fill-in template for any character, and 5 ready-made characters to steal.</span>
+</a></li><li><a class="kit-tile" href="/kits/aws/">
+<span class="kit-cover kc-v1 " aria-hidden="true">
+<span class="kit-title">Put your app on AWS for free with Claude</span>
+<svg class="kit-art" viewBox="0 0 480 344"><path d="M40 320h400" /> <rect x="70" y="230" width="76" height="90" rx="10" /> <rect x="182" y="160" width="76" height="160" rx="10" /> <rect x="294" y="70" width="76" height="250" rx="10" class="art-fill" /> <path d="M70 180c70-10 150-50 220-130M290 50h-56M290 50v56" /> <circle cx="420" cy="50" r="12" class="art-dot" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> AWS <b>34</b></span>
+</span>
+<span class="kit-kw">AWS</span>
+<strong>Put your app on AWS for free with Claude</strong>
+<span class="kit-sum">Connect AWS to Claude with one click, paste one short message, and Claude puts your website, database and login on AWS Amplify's free plan for you.</span>
+</a></li></ul>
+</div>
+</section>
+<section class="kp-end" aria-label="What next">
+<div class="wrap kp-end-grid">
+<div class="kp-cta kp-wwm">
+<svg class="ring kp-wwm-ring ring-loop" viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg>
+<p class="eyebrow on-dark">Contact</p>
+<h2 class="kp-cta-t">Tell me what you are <em>building.</em></h2>
+<div class="kp-cta-row"><a class="btn btn-open btn-lg" href="/#work-with-me">Say hello <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><a class="kp-cta-link" href="/#doors">What I build</a></div>
+</div>
+<div class="kp-cta kp-sub">
+<p class="eyebrow on-dark">Subscribe</p>
+<h2 class="kp-cta-t">New guides, <em>by email.</em></h2>
+<p class="kp-cta-s">New guides and build notes, sent when there is something worth reading. You can leave any time.</p>
+<div class="letter">
+<div class="letter-top">
+<p><span class="mono">From</span><b>Joel Varghese</b></p>
+<span class="letter-stamp" aria-hidden="true"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg></span>
+</div>
+<p class="letter-hi">Hi. I write when I have built something worth your time.</p>
+<form class="letter-fields" data-form="subscribe">
+<div class="letter-to">
+<label class="mono" for="s-email">To</label>
+<input id="s-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+</div>
+<button class="btn btn-dusk" type="submit"><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3" /> <path d="m5 9 11 9 11-9" /></svg> Subscribe</button>
+</form>
+<p class="letter-done" role="status" hidden>Your email app should have opened. Press send there and you are on the list.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap foot-top">
+<div class="foot-brand">
+<a class="foot-lockup" href="/" aria-label="Joel Varghese, back to the top"><svg class="ring ring-loop" viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg><span>Joel Varghese</span></a>
+<p>AI engineering, projects and guides.</p>
+<ul class="foot-social">
+<li><a href="https://github.com/joevar5" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="9" height="6" rx="2" /> <rect x="4" y="13" width="9" height="6" rx="2" /> <rect x="4" y="21" width="9" height="6" rx="2" /> <path d="M13 8h4a3 3 0 0 1 3 3v2M13 16h7M13 24h4a3 3 0 0 0 3-3v-2M20 19.5v-4a3.5 3.5 0 0 1 7 0v4Z" /></svg></a></li><li><a href="https://linkedin.com/in/joel-eapen" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="5" /> <path d="M11 14.5V22M11 10.2v.1M15.5 22v-4.2a3 3 0 0 1 6 0V22M15.5 14.5V22" /></svg></a></li>
+<li><a href="mailto:you@example.com" aria-label="Email you@example.com"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3" /> <path d="m5 9 11 9 11-9" /></svg></a></li>
+</ul>
+</div>
+<nav class="foot-col" aria-label="Footer">
+<h2 class="mono">Site</h2>
+<a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/kits/">AI Builder Kit</a><a href="/#about">About</a>
+<a href="/#work-with-me">Say hello</a>
+</nav>
+<div class="foot-col">
+<h2 class="mono">Say hello</h2>
+<a href="mailto:you@example.com">you@example.com</a>
+<a href="/#work-with-me">Start a conversation</a>
+<a href="/#subscribe">Subscribe</a>
+</div>
+</div>
+<div class="foot-dawn">
+<span class="foot-sky" aria-hidden="true"></span>
+<span class="foot-sun" aria-hidden="true"><i></i><i></i><i></i></span>
+<p class="foot-word" aria-hidden="true" style="font-size:14.307692307692308vw">Joel Varghese</p>
+</div>
+<div class="foot-base">
+<div class="wrap mono">
+<span>© 2026 Joel Varghese</span>
+<span class="foot-on"><i class="pulse" aria-hidden="true"></i><span data-clock>Running 168 hours a week</span></span>
+<a class="foot-up" href="#top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 25V7M9 14l7-7 7 7" /></svg> Back to top</a>
+</div>
+</div>
+</footer>
+</body>
+</html>

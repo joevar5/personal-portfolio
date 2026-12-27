@@ -1,6 +1,7 @@
 ---
 order: 1
 key: "AWS"
+art: "chart"
 title: "Put your app on AWS for free with Claude"
 topic: "Launch"
 summary: "Connect AWS to Claude with one click, paste one short message, and Claude puts your website, database and login on AWS Amplify's free plan for you."

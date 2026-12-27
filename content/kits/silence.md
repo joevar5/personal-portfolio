@@ -1,6 +1,7 @@
 ---
 order: 23
 key: "SILENCE"
+art: "wave"
 title: "Cut the silences out of talking videos automatically"
 topic: "Video"
 summary: "Install auto-editor, the 3 commands that matter, the settings for natural-sounding cuts, and how to send the result to Premiere, Resolve or Final Cut."

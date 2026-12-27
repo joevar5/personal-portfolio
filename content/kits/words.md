@@ -1,6 +1,7 @@
 ---
 order: 6
 key: "WORDS"
+art: "page"
 title: "Get the right words before you prompt"
 topic: "Prompting"
 summary: "One prompt that makes Claude name every part of your screen and teach you the words for it, so your next request is precise instead of \"make it look nicer\"."

@@ -1,6 +1,7 @@
 ---
 order: 20
 key: "LOSSLESS"
+art: "video"
 title: "Trim, split and fix videos in seconds without re-exporting"
 topic: "Video"
 summary: "How to use LosslessCut for the 5 jobs creators do most, with the exact clicks, and when you still need a real editor."

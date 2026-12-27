@@ -1,6 +1,7 @@
 ---
 order: 28
 key: "POLISH"
+art: "window"
 title: "Replace \"make it look better\" with a real design review"
 topic: "Design"
 summary: "Install Impeccable, run the critique → fix → polish → audit loop, and get the exact commands that work in Claude Code, Cursor and Codex."

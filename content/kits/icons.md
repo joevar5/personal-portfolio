@@ -1,6 +1,7 @@
 ---
 order: 19
 key: "ICONS"
+art: "shapes"
 title: "Three free icon sets so your site stops looking like every AI site"
 topic: "Design"
 summary: "Which set fits your style, the install line for React, a prompt that swaps every icon safely, and how to keep icons consistent."

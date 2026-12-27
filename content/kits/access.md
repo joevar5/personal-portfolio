@@ -1,6 +1,7 @@
 ---
 order: 27
 key: "ACCESS"
+art: "checklist"
 title: "The accessibility pass to run before every client handoff"
 topic: "Launch"
 summary: "A 10-minute manual check anyone can do, the free agent skills that automate the rest, and a prompt that fixes what they find."

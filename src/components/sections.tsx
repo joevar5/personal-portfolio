@@ -2,8 +2,9 @@ import type { CSSProperties } from "react";
 import {
   about, brands, brandsIntro, contact, nav, orbitText, resourcesIntro, site, workIntro,
 } from "@/content";
-import { entries } from "@/lib/content";
+import { entries, kitCards } from "@/lib/content";
 import { Clock } from "./clock";
+import { Cover } from "./cover";
 import { EnquiryForm, SubscribeForm } from "./forms";
 import { Icon } from "./icon";
 import { pad } from "./opening";
@@ -159,62 +160,36 @@ export function About() {
   );
 }
 
-const covers = [
-  <g key="page">
-    <rect x="90" y="20" width="230" height="300" rx="18" />
-    <path d="M130 84h150M130 130h150M130 176h96M130 244h150M130 284h70" />
-    <circle cx="350" cy="182" r="12" />
-  </g>,
-  <g key="chart">
-    <path d="M60 310h360M110 310v-80M190 310V180M270 310V130M350 310V60" />
-    <path d="M90 190 190 120 270 90 370 20" />
-    <circle cx="380" cy="14" r="12" />
-  </g>,
-  <g key="gauge">
-    <path d="M80 280a160 160 0 0 1 320 0M240 280l70-90M120 200l18 14M240 150v24M360 200l-18 14" />
-    <circle cx="240" cy="280" r="14" />
-  </g>,
-  <g key="chip">
-    <rect x="140" y="80" width="200" height="200" rx="22" />
-    <rect x="195" y="135" width="90" height="90" rx="10" />
-    <path d="M180 80V40M240 80V40M300 80V40M180 320v-40M240 320v-40M300 320v-40M140 120h-40M140 180h-40M140 240h-40M380 120h-40M380 180h-40M380 240h-40" />
-    <circle cx="240" cy="180" r="12" />
-  </g>,
-];
-
 export function Resources() {
-  const all = entries("kits");
-  const resources = all.slice(0, 14).map((k, i) => ({ key: k.topic, time: k.time, title: k.title, href: `/kits/${k.slug}`, n: all.length - i }));
+  const all = kitCards();
   return (
     <section className="scene scene-kits" id="resources">
       <div className="stage">
         <div className="wrap kits-head">
-          <p className="eyebrow">Resources</p>
-          <h2 className="h2">AI Builder Kit. <em>Pick one and try it.</em></h2>
-          <p className="sec-lead">{resourcesIntro}</p>
+          <div>
+            <p className="eyebrow">Resources</p>
+            <h2 className="h2">AI Builder Kit. <em>Pick one and try it.</em></h2>
+            <p className="sec-lead">{resourcesIntro}</p>
+          </div>
+          <a className="btn btn-ghost btn-sm" href="/kits">See all {all.length} guides <Icon name="arrow" className="i" /></a>
         </div>
         <div className="kits-view">
           <ul className="kits-ring">
             <li className="kits-count" aria-hidden="true">
               <span className="kits-num" data-to={all.length}>{all.length}</span>
-              <span className="mono kits-label"><a href="/kits">See all guides</a></span>
+              <span className="mono kits-label">guides so far</span>
             </li>
-            {resources.map((kit, i) => {
-              const card = (
-                <>
-                  <span className={`kit-cover kc-v${i % 3}`} aria-hidden="true">
-                    <span className="kit-title">{kit.title}</span>
-                    <svg className="kit-art" viewBox="0 0 480 340">{covers[i % covers.length]}</svg>
-                    <span className="kit-foot mono"><Ring /> {kit.key} <b>{kit.n}</b></span>
-                  </span>
+            {all.slice(0, 14).map((kit) => (
+              <li className="kit" key={kit.slug}>
+                <a href={`/kits/${kit.slug}`}>
+                  <Cover title={kit.title} tag={kit.tag} art={kit.art} n={kit.n} />
                   <span className="kit-cap">
-                    <span className="mono">{kit.key} · {kit.time}</span>
+                    <span className="mono">{kit.tag} · {kit.time}</span>
                     <strong>{kit.title}</strong>
                   </span>
-                </>
-              );
-              return <li className="kit" key={kit.title}>{kit.href ? <a href={kit.href}>{card}</a> : <div>{card}</div>}</li>;
-            })}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
         <p className="eyebrow kits-tag" aria-hidden="true">AI Builder Kit</p>

@@ -1,6 +1,7 @@
 ---
 order: 3
 key: "ULTRON"
+art: "wave"
 title: "Set up OpenUltron, a free voice AI for your PC"
 topic: "Local AI"
 summary: "Give the Claude desktop app one link and a short message, and it installs OpenUltron on your Windows PC for you. With a safe first test."

@@ -1,5 +1,6 @@
 ---
 key: "FACTORY"
+art: "checklist"
 title: "Software Factory: make a coding agent prove its work"
 topic: "Coding agents"
 summary: "A workflow where a change is only marked ready when every requirement has evidence: the command that was run and what it printed."

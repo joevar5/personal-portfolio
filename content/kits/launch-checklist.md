@@ -1,6 +1,7 @@
 ---
 order: 11
 key: "LAUNCH"
+art: "checklist"
 title: "The pre-launch legal checklist for your vibe-coded app"
 topic: "Launch"
 summary: "One prompt that makes Claude audit and fix the 16 things that get small apps in trouble, plus what each one means in plain English."

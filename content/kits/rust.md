@@ -1,6 +1,7 @@
 ---
 order: 8
 key: "RUST"
+art: "gauge"
 title: "Let AI rewrite a slow part of your app in Rust, and prove it still works"
 topic: "Coding agents"
 summary: "Paste two messages into the Claude or Codex app. It rewrites one slow part of your app in Rust and proves it still works the same. You only click Allow."

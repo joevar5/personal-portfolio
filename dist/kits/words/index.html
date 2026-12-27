@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the right words before you prompt | Joel Varghese</title>
+<meta name="description" content="One prompt that makes Claude name every part of your screen and teach you the words for it, so your next request is precise instead of &quot;make it look nicer&quot;.">
+<meta name="theme-color" content="#170d56">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="http://localhost:3000/kits/words/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Get the right words before you prompt | Joel Varghese">
+<meta property="og:description" content="One prompt that makes Claude name every part of your screen and teach you the words for it, so your next request is precise instead of &quot;make it look nicer&quot;.">
+<meta property="og:url" content="http://localhost:3000/kits/words/">
+<meta property="og:image" content="http://localhost:3000/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/article.css">
+<script>document.documentElement.classList.add("js");try{var s=sessionStorage;if(s.getItem("ring"))document.documentElement.classList.add("seen");else s.setItem("ring","1")}catch(e){}</script>
+<script defer src="/js/site.js"></script>
+<script defer src="/js/article.js"></script>
+</head>
+<body data-email="you@example.com" data-first-name="Joel">
+<div class="nav-shell">
+<nav class="nav" aria-label="Primary">
+<a href="/" class="nav-brand" aria-label="Joel Varghese, home"><svg class="ring nav-ring" viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg><span>Joel Varghese</span></a>
+<div class="nav-links"><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/kits/">AI Builder Kit</a><a href="/#about">About</a></div>
+<div class="nav-right">
+<a class="btn btn-chalk btn-sm nav-sub" href="/#subscribe">Subscribe</a>
+<a class="btn btn-open btn-sm" href="/#work-with-me">Say hello</a>
+<details class="nav-menu">
+<summary aria-label="Menu"><span></span></summary>
+<div class="nav-sheet"><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/kits/">AI Builder Kit</a><a href="/#about">About</a><a href="/#work-with-me">Say hello</a><a href="/#subscribe">Subscribe</a></div>
+</details>
+</div>
+</nav>
+</div>
+<main class="kp">
+<article>
+<header class="kp-hero">
+<div class="wrap kp-hero-grid">
+<div class="kp-hero-copy">
+<nav class="kp-crumbs" aria-label="Breadcrumb"><ol>
+<li><a href="/">Home</a></li>
+<li><a href="/kits/">AI Builder Kit</a></li>
+<li aria-current="page">WORDS</li>
+</ol></nav>
+<p class="kp-kicker"><span class="pulse" aria-hidden="true"></span>Prompting · Guide 29</p>
+<h1 class="kp-h1">Get the right words before you prompt</h1>
+<p class="kp-promise">One prompt that makes Claude name every part of your screen and teach you the words for it, so your next request is precise instead of &quot;make it look nicer&quot;.</p>
+<dl class="kp-facts"><div><dt>Takes</dt><dd>10-15 min</dd></div></dl>
+
+<div class="kp-start"><a class="btn btn-chalk" href="#why-this-works">Start the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a></div>
+
+</div>
+<div class="kp-door" aria-hidden="true"><span class="kp-door-arch"></span><span class="kp-door-glow"></span><span class="kit-cover kc-v2 kp-cover" aria-hidden="true">
+<span class="kit-title">Get the right words before you prompt</span>
+<svg class="kit-art" viewBox="0 0 480 344"><rect x="90" y="20" width="230" height="300" rx="18" /> <path d="M130 84h150M130 130h150M130 176h96M130 244h150M130 284h70" /> <rect x="240" y="150" width="170" height="64" rx="14" class="art-fill" /> <path d="M268 182h70" /> <circle cx="376" cy="182" r="9" class="art-dot" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> WORDS <b>29</b></span>
+</span><span class="kp-door-floor"></span></div>
+
+</div>
+<div class="wrap"><div class="kp-needs">
+<p>You need</p>
+<ul><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Claude (or ChatGPT / Gemini)</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>A screenshot of your app or site</li></ul>
+</div></div>
+</header>
+<div class="wrap kp-main">
+<aside class="kp-rail">
+<span class="kp-bar" aria-hidden="true"></span>
+<details class="kp-toc" open>
+<summary>
+<span class="kp-toc-door" aria-hidden="true"><svg viewBox="0 0 32 38"><path d="M3 35V16a13 13 0 0 1 26 0v19z"></path><path class="kp-toc-read" pathLength="1" d="M3 35V16a13 13 0 0 1 26 0v19z"></path></svg><span>1</span></span>
+<span class="kp-toc-head"><span class="kp-toc-label">In this guide</span><span class="kp-toc-now">Why this works</span></span>
+<span class="kp-toc-n">8 parts</span>
+<span class="kp-toc-chev" aria-hidden="true"></span>
+</summary>
+<nav aria-label="In this guide">
+<ol>
+<li><a href="#why-this-works"><span class="kp-toc-no">01</span><span class="kp-toc-t">Why this works</span></a></li>
+<li><a href="#step-1-take-a-screenshot"><span class="kp-toc-no">02</span><span class="kp-toc-t">Step 1: Take a screenshot</span></a></li>
+<li><a href="#step-2-paste-this-prompt-with-the-screenshot"><span class="kp-toc-no">03</span><span class="kp-toc-t">Step 2: Paste this prompt with the screenshot</span></a></li>
+<li><a href="#step-3-reply-using-the-new-words"><span class="kp-toc-no">04</span><span class="kp-toc-t">Step 3: Reply using the new words</span></a></li>
+<li><a href="#how-to-check-it-worked"><span class="kp-toc-no">05</span><span class="kp-toc-t">How to check it worked</span></a></li>
+<li><a href="#keep-the-words"><span class="kp-toc-no">06</span><span class="kp-toc-t">Keep the words</span></a></li>
+<li><a href="#common-mistakes"><span class="kp-toc-no">07</span><span class="kp-toc-t">Common mistakes</span></a></li>
+<li><a href="#it-is-not-only-for-design"><span class="kp-toc-no">08</span><span class="kp-toc-t">It is not only for design</span></a></li>
+</ol>
+</nav>
+</details>
+</aside>
+<div class="kp-col">
+<div class="kit-body"><h2 id="why-this-works">Why this works</h2>
+<p>When xQc built a game with AI on stream, he asked for &quot;nicer streets, nicer streetlights&quot;. The AI had nothing to aim at, so the result was a guess. An engineer on the call gave him the fix: learn the words that people in that field use, because precise words give precise results.</p>
+<p>The same thing happens in every app and website. &quot;Make the menu look better&quot; can mean fifty different changes. &quot;Increase the tap target of each menu link to 44 pixels and add 12 pixels of spacing between them&quot; can only mean one.</p>
+<p>You do not need to study design or read a dictionary. The AI already knows the vocabulary. You just have to ask it for the words <strong>before</strong> you ask it for the change. That is what this prompt does.</p>
+<h2 id="step-1-take-a-screenshot">Step 1: Take a screenshot</h2>
+<p>Open the screen you want to improve, on the device where it feels wrong (if it feels cramped on a phone, screenshot it on a phone). One screen per chat works best.</p>
+<h2 id="step-2-paste-this-prompt-with-the-screenshot">Step 2: Paste this prompt with the screenshot</h2>
+<p>Fill in the three parts in [brackets] and send it together with the screenshot. A normal chat in the Claude, ChatGPT or Gemini app is all you need for this step. If you build in Lovable, the Claude desktop app&#39;s <strong>Code</strong> tab or Codex, paste it there instead, because those can also make the change in Step 3.</p>
+<pre><code>You are a senior product designer who is also a patient teacher. I build with AI and I am not a trained designer or developer, so I often don&#39;t know the correct words for what I want.
+
+Context:
+- What this screen is: [e.g. the mobile menu of my bakery website]
+- Who uses it and on what device: [e.g. customers on their phones]
+- What feels wrong to me, in my own words: [e.g. the menu feels cramped and hard to tap]
+
+Do NOT change or redesign anything yet. First teach me the vocabulary, in this order:
+
+1. VOCABULARY BOARD
+List every visible part of this screen from top to bottom. For each part give me a table row with:
+- Part: the correct name a designer or developer would use (e.g. &quot;navigation bar&quot;, &quot;tap target&quot;, &quot;padding&quot;, &quot;hover state&quot;)
+- Where: where it is on my screen, in plain words, so I can find it
+- Plain meaning: one sentence a 12-year-old would understand
+- Example request: one sentence showing how I would use this word in a prompt about MY screen
+
+Include the invisible things too: spacing (padding, margin, gap), alignment, font size and weight, line height, contrast, corner radius, shadows, states (hover, pressed, disabled, loading, empty, error) and anything about how it behaves on a small screen.
+
+2. TRANSLATE MY COMPLAINT
+Take what I said feels wrong and rewrite it three ways using the correct words:
+- a vague version (what I said)
+- a precise version (what a designer would say)
+- a measurable version (with numbers, e.g. pixels, and the accepted guideline if one exists, such as minimum tap target size)
+Tell me which properties are most likely causing the feeling, ranked from most to least likely, and why.
+
+3. ASK BEFORE ASSUMING
+If my complaint could mean two different things, ask me one short question instead of guessing.
+
+4. WAIT
+End by asking which item I want to fix first. Do not write code or change anything until I answer using the new words.
+
+Rules: use plain English, explain any jargon the first time you use it, never invent features that are not on the screen, and say so if you cannot see something clearly in the screenshot.
+</code></pre>
+<h2 id="step-3-reply-using-the-new-words">Step 3: Reply using the new words</h2>
+<p>Read the vocabulary board, pick the row that matches what bothers you, and reply with a request that uses its words. For example:</p>
+<pre><code>Fix number 1 first: increase the tap target of each menu link to at least 44 pixels tall and add 12 pixels of gap between the links. Keep the font size, colors and everything else exactly as they are. Show me a before and after.
+</code></pre>
+<blockquote>
+<p>A normal chat can&#39;t change your app or site. It gives you the exact request, and you paste that into the tool where your project lives: Lovable, the Claude desktop app&#39;s <strong>Code</strong> tab or Codex.</p>
+</blockquote>
+<p>Notice the last two sentences of the example. Saying what must <strong>not</strong> change is as important as saying what should. It stops the AI from &quot;improving&quot; things you were happy with.</p>
+<h2 id="how-to-check-it-worked">How to check it worked</h2>
+<ul>
+<li>The AI&#39;s reply to your second message should repeat your words back and change only what you named. If it changes other things, say &quot;revert everything except the tap target and the gap&quot;.</li>
+<li>Open the screen on the real device and try it with your thumb. A tap target that is big enough is one you never miss.</li>
+<li>Ask &quot;list exactly what you changed, as a before and after table&quot;. Every row should be something you asked for.</li>
+</ul>
+<h2 id="keep-the-words">Keep the words</h2>
+<p>At the end of the chat, send: &quot;Turn the vocabulary board into a short glossary I can reuse for this project.&quot; Save it in your project notes or paste it at the start of your next chat. After two or three screens you will notice you no longer need the prompt, because the words are yours.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Asking for the fix and the words in one message.</strong> The AI skips the teaching and jumps to a redesign. Keep &quot;do not change anything yet&quot; in the prompt.</li>
+<li><strong>Using a desktop screenshot for a phone problem.</strong> Spacing and tap problems only show at the real size.</li>
+<li><strong>Copying a word you don&#39;t understand.</strong> If a term on the board isn&#39;t clear, ask &quot;show me that on my screenshot&quot; before you use it.</li>
+<li><strong>Fixing five things at once.</strong> Change one property, look at it, then the next. Otherwise you can&#39;t tell which change helped.</li>
+<li><strong>Treating the numbers as law.</strong> Guidelines like minimum tap target sizes are sensible defaults from Apple and Google, not rules for every design. Ask the AI where a number comes from.</li>
+</ul>
+<h2 id="it-is-not-only-for-design">It is not only for design</h2>
+<p>The same prompt works for any field where you don&#39;t know the vocabulary. Replace the first line with &quot;You are a senior game developer&quot;, &quot;a video editor&quot;, &quot;a database engineer&quot; or &quot;a copywriter&quot; and the screenshot with whatever you are working on. That is the whole lesson from the stream: learn the words the experts use, and you can just ask the AI for them.</p>
+</div>
+</div>
+</div>
+</article>
+<section class="kp-related" aria-labelledby="kp-related-t">
+<div class="wrap">
+<div class="kp-related-head">
+<div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
+<a class="btn btn-ghost" href="/kits/">See all 35 guides <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</div>
+<ul class="kit-grid kp-related-grid"><li><a class="kit-tile" href="/kits/villain/">
+<span class="kit-cover kc-v2 " aria-hidden="true">
+<span class="kit-title">Build your own villain AI (or any AI character) in Claude</span>
+<svg class="kit-art" viewBox="0 0 480 344"><path d="M70 50h230a24 24 0 0 1 24 24v96a24 24 0 0 1-24 24H150l-50 44v-44H70a24 24 0 0 1-24-24V74a24 24 0 0 1 24-24z" /> <path d="M100 104h170M100 144h110" /> <path d="M190 236h200a24 24 0 0 1 24 24v44a24 24 0 0 1-24 24h-20v32l-40-32H190a24 24 0 0 1-24-24v-44a24 24 0 0 1 24-24z" class="art-fill" /> <circle cx="232" cy="282" r="8" class="art-dot" /> <circle cx="290" cy="282" r="8" class="art-dot" /> <circle cx="348" cy="282" r="8" class="art-dot" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> VILLAIN <b>26</b></span>
+</span>
+<span class="kit-kw">VILLAIN</span>
+<strong>Build your own villain AI (or any AI character) in Claude</strong>
+<span class="kit-sum">The full Lord Deadline instructions, a fill-in template for any character, and 5 ready-made characters to steal.</span>
+</a></li><li><a class="kit-tile" href="/kits/pdf/">
+<span class="kit-cover kc-v0 " aria-hidden="true">
+<span class="kit-title">Convert a PDF before you give it to Claude</span>
+<svg class="kit-art" viewBox="0 0 480 344"><rect x="90" y="20" width="230" height="300" rx="18" /> <path d="M130 84h150M130 130h150M130 176h96M130 244h150M130 284h70" /> <rect x="240" y="150" width="170" height="64" rx="14" class="art-fill" /> <path d="M268 182h70" /> <circle cx="376" cy="182" r="9" class="art-dot" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> PDF <b>33</b></span>
+</span>
+<span class="kit-kw">PDF</span>
+<strong>Convert a PDF before you give it to Claude</strong>
+<span class="kit-sum">Give Claude one link and one short message. It sets up Microsoft's free converter and turns your PDF into light, clean text. Plus the PDFs to leave alone.</span>
+</a></li><li><a class="kit-tile" href="/kits/inspo/">
+<span class="kit-cover kc-v0 " aria-hidden="true">
+<span class="kit-title">Give your AI a design reference, not a description</span>
+<svg class="kit-art" viewBox="0 0 480 344"><circle cx="150" cy="150" r="104" /> <circle cx="290" cy="150" r="104" /> <circle cx="220" cy="246" r="104" /> <circle cx="220" cy="180" r="22" class="art-dot" /> <path d="M390 300h60M390 336h36" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> INSPO <b>30</b></span>
+</span>
+<span class="kit-kw">INSPO</span>
+<strong>Give your AI a design reference, not a description</strong>
+<span class="kit-sum">Three design galleries, how to pick and crop one section, and the full prompt that turns a screenshot into a page that still looks like yours.</span>
+</a></li></ul>
+</div>
+</section>
+<section class="kp-end" aria-label="What next">
+<div class="wrap kp-end-grid">
+<div class="kp-cta kp-wwm">
+<svg class="ring kp-wwm-ring ring-loop" viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg>
+<p class="eyebrow on-dark">Contact</p>
+<h2 class="kp-cta-t">Tell me what you are <em>building.</em></h2>
+<div class="kp-cta-row"><a class="btn btn-open btn-lg" href="/#work-with-me">Say hello <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><a class="kp-cta-link" href="/#doors">What I build</a></div>
+</div>
+<div class="kp-cta kp-sub">
+<p class="eyebrow on-dark">Subscribe</p>
+<h2 class="kp-cta-t">New guides, <em>by email.</em></h2>
+<p class="kp-cta-s">New guides and build notes, sent when there is something worth reading. You can leave any time.</p>
+<div class="letter">
+<div class="letter-top">
+<p><span class="mono">From</span><b>Joel Varghese</b></p>
+<span class="letter-stamp" aria-hidden="true"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg></span>
+</div>
+<p class="letter-hi">Hi. I write when I have built something worth your time.</p>
+<form class="letter-fields" data-form="subscribe">
+<div class="letter-to">
+<label class="mono" for="s-email">To</label>
+<input id="s-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+</div>
+<button class="btn btn-dusk" type="submit"><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3" /> <path d="m5 9 11 9 11-9" /></svg> Subscribe</button>
+</form>
+<p class="letter-done" role="status" hidden>Your email app should have opened. Press send there and you are on the list.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap foot-top">
+<div class="foot-brand">
+<a class="foot-lockup" href="/" aria-label="Joel Varghese, back to the top"><svg class="ring ring-loop" viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg><span>Joel Varghese</span></a>
+<p>AI engineering, projects and guides.</p>
+<ul class="foot-social">
+<li><a href="https://github.com/joevar5" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="9" height="6" rx="2" /> <rect x="4" y="13" width="9" height="6" rx="2" /> <rect x="4" y="21" width="9" height="6" rx="2" /> <path d="M13 8h4a3 3 0 0 1 3 3v2M13 16h7M13 24h4a3 3 0 0 0 3-3v-2M20 19.5v-4a3.5 3.5 0 0 1 7 0v4Z" /></svg></a></li><li><a href="https://linkedin.com/in/joel-eapen" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="5" /> <path d="M11 14.5V22M11 10.2v.1M15.5 22v-4.2a3 3 0 0 1 6 0V22M15.5 14.5V22" /></svg></a></li>
+<li><a href="mailto:you@example.com" aria-label="Email you@example.com"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3" /> <path d="m5 9 11 9 11-9" /></svg></a></li>
+</ul>
+</div>
+<nav class="foot-col" aria-label="Footer">
+<h2 class="mono">Site</h2>
+<a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/kits/">AI Builder Kit</a><a href="/#about">About</a>
+<a href="/#work-with-me">Say hello</a>
+</nav>
+<div class="foot-col">
+<h2 class="mono">Say hello</h2>
+<a href="mailto:you@example.com">you@example.com</a>
+<a href="/#work-with-me">Start a conversation</a>
+<a href="/#subscribe">Subscribe</a>
+</div>
+</div>
+<div class="foot-dawn">
+<span class="foot-sky" aria-hidden="true"></span>
+<span class="foot-sun" aria-hidden="true"><i></i><i></i><i></i></span>
+<p class="foot-word" aria-hidden="true" style="font-size:14.307692307692308vw">Joel Varghese</p>
+</div>
+<div class="foot-base">
+<div class="wrap mono">
+<span>© 2026 Joel Varghese</span>
+<span class="foot-on"><i class="pulse" aria-hidden="true"></i><span data-clock>Running 168 hours a week</span></span>
+<a class="foot-up" href="#top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 25V7M9 14l7-7 7 7" /></svg> Back to top</a>
+</div>
+</div>
+</footer>
+</body>
+</html>

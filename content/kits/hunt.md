@@ -1,6 +1,7 @@
 ---
 order: 25
 key: "HUNT"
+art: "chart"
 title: "Set up your Product Hunt launch before you hit the button"
 topic: "Launch"
 summary: "The 3 settings that matter (tagline, gallery, timing), a prompt that writes your launch copy, and a launch-day checklist."

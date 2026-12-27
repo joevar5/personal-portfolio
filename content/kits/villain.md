@@ -1,6 +1,7 @@
 ---
 order: 9
 key: "VILLAIN"
+art: "chat"
 title: "Build your own villain AI (or any AI character) in Claude"
 topic: "Prompting"
 summary: "The full Lord Deadline instructions, a fill-in template for any character, and 5 ready-made characters to steal."

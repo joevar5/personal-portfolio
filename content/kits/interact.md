@@ -1,6 +1,7 @@
 ---
 order: 16
 key: "INTERACT"
+art: "window"
 title: "Make your AI-built interface feel right, not just look done"
 topic: "Design"
 summary: "Use Vercel's 100+ interface rules 3 ways (review, memorise, build-time), with the install command, the rules that matter most, and a review prompt."

@@ -7,10 +7,12 @@ export const metadata: Metadata = { title: "Blog", description: "Posts, ideas an
 export default function Page() {
   const posts = entries("blog");
   return (
-    <div className="wrap page">
-      <h1 className="h2">Blog</h1>
-      <p className="lead">Ideas and build notes.</p>
-      {posts.length ? <PostList posts={posts} /> : <p>The first post is not out yet.</p>}
-    </div>
+    <main className="lists">
+      <div className="wrap page">
+        <p className="eyebrow">Blog</p>
+        <h1 className="page-h1">Ideas and <em>build notes</em></h1>
+        {posts.length ? <PostList posts={posts} /> : <p className="posts-none">The first post is not out yet.</p>}
+      </div>
+    </main>
   );
 }

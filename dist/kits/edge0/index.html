@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run the 145B Edge0 model on your own machine | Joel Varghese</title>
+<meta name="description" content="Can your computer run it, the setup path step by step, a prompt that makes Claude Code do the build for you, and the licence catch.">
+<meta name="theme-color" content="#170d56">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="http://localhost:3000/kits/edge0/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Run the 145B Edge0 model on your own machine | Joel Varghese">
+<meta property="og:description" content="Can your computer run it, the setup path step by step, a prompt that makes Claude Code do the build for you, and the licence catch.">
+<meta property="og:url" content="http://localhost:3000/kits/edge0/">
+<meta property="og:image" content="http://localhost:3000/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/article.css">
+<script>document.documentElement.classList.add("js");try{var s=sessionStorage;if(s.getItem("ring"))document.documentElement.classList.add("seen");else s.setItem("ring","1")}catch(e){}</script>
+<script defer src="/js/site.js"></script>
+<script defer src="/js/article.js"></script>
+</head>
+<body data-email="you@example.com" data-first-name="Joel">
+<div class="nav-shell">
+<nav class="nav" aria-label="Primary">
+<a href="/" class="nav-brand" aria-label="Joel Varghese, home"><svg class="ring nav-ring" viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg><span>Joel Varghese</span></a>
+<div class="nav-links"><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/kits/">AI Builder Kit</a><a href="/#about">About</a></div>
+<div class="nav-right">
+<a class="btn btn-chalk btn-sm nav-sub" href="/#subscribe">Subscribe</a>
+<a class="btn btn-open btn-sm" href="/#work-with-me">Say hello</a>
+<details class="nav-menu">
+<summary aria-label="Menu"><span></span></summary>
+<div class="nav-sheet"><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/kits/">AI Builder Kit</a><a href="/#about">About</a><a href="/#work-with-me">Say hello</a><a href="/#subscribe">Subscribe</a></div>
+</details>
+</div>
+</nav>
+</div>
+<main class="kp">
+<article>
+<header class="kp-hero">
+<div class="wrap kp-hero-grid">
+<div class="kp-hero-copy">
+<nav class="kp-crumbs" aria-label="Breadcrumb"><ol>
+<li><a href="/">Home</a></li>
+<li><a href="/kits/">AI Builder Kit</a></li>
+<li aria-current="page">LOCAL</li>
+</ol></nav>
+<p class="kp-kicker"><span class="pulse" aria-hidden="true"></span>Local AI · Guide 21</p>
+<h1 class="kp-h1">Run the 145B Edge0 model on your own machine</h1>
+<p class="kp-promise">Can your computer run it, the setup path step by step, a prompt that makes Claude Code do the build for you, and the licence catch.</p>
+<dl class="kp-facts"><div><dt>Takes</dt><dd>1-3 hours (mostly downloads and builds)</dd></div></dl>
+
+<div class="kp-start"><a class="btn btn-chalk" href="#can-your-machine-run-it">Start the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a></div>
+
+</div>
+<div class="kp-door" aria-hidden="true"><span class="kp-door-arch"></span><span class="kp-door-glow"></span><span class="kit-cover kc-v0 kp-cover" aria-hidden="true">
+<span class="kit-title">Run the 145B Edge0 model on your own machine</span>
+<svg class="kit-art" viewBox="0 0 480 344"><rect x="130" y="70" width="220" height="220" rx="24" /> <rect x="190" y="130" width="100" height="100" rx="14" class="art-fill" /> <path d="M170 70V26M240 70V26M310 70V26M170 334v-44M240 334v-44M310 334v-44M130 110H86M130 180H86M130 250H86M394 110h-44M394 180h-44M394 250h-44" /> <circle cx="240" cy="180" r="14" class="art-dot" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> LOCAL <b>21</b></span>
+</span><span class="kp-door-floor"></span></div>
+
+</div>
+<div class="wrap"><div class="kp-needs">
+<p>You need</p>
+<ul><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>NVIDIA GPU 16 GB+ with CUDA 13 (Linux/Windows) or Apple Silicon Mac</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>20 GB+ RAM</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>A fast SSD with lots of free space</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Comfort with a terminal</li></ul>
+</div></div>
+</header>
+<div class="wrap kp-main">
+<aside class="kp-rail">
+<span class="kp-bar" aria-hidden="true"></span>
+<details class="kp-toc" open>
+<summary>
+<span class="kp-toc-door" aria-hidden="true"><svg viewBox="0 0 32 38"><path d="M3 35V16a13 13 0 0 1 26 0v19z"></path><path class="kp-toc-read" pathLength="1" d="M3 35V16a13 13 0 0 1 26 0v19z"></path></svg><span>1</span></span>
+<span class="kp-toc-head"><span class="kp-toc-label">In this guide</span><span class="kp-toc-now">Can your machine run it?</span></span>
+<span class="kp-toc-n">7 parts</span>
+<span class="kp-toc-chev" aria-hidden="true"></span>
+</summary>
+<nav aria-label="In this guide">
+<ol>
+<li><a href="#can-your-machine-run-it"><span class="kp-toc-no">01</span><span class="kp-toc-t">Can your machine run it?</span></a></li>
+<li><a href="#the-setup-path"><span class="kp-toc-no">02</span><span class="kp-toc-t">The setup path</span></a></li>
+<li><a href="#let-claude-code-do-the-build"><span class="kp-toc-no">03</span><span class="kp-toc-t">Let Claude Code do the build</span></a></li>
+<li><a href="#the-honest-catches"><span class="kp-toc-no">04</span><span class="kp-toc-t">The honest catches</span></a></li>
+<li><a href="#common-mistakes"><span class="kp-toc-no">05</span><span class="kp-toc-t">Common mistakes</span></a></li>
+<li><a href="#lighter-options"><span class="kp-toc-no">06</span><span class="kp-toc-t">Lighter options</span></a></li>
+<li><a href="#links"><span class="kp-toc-no">07</span><span class="kp-toc-t">Links</span></a></li>
+</ol>
+</nav>
+</details>
+</aside>
+<div class="kp-col">
+<div class="kit-body"><h2 id="can-your-machine-run-it">Can your machine run it?</h2>
+<p>Check this before downloading anything. From the <a href="https://github.com/Edge0-AI/Edge0/blob/main/edge0-infer/docs/edge0-145b.md">official setup guide</a>:</p>
+<div class="kp-table" role="region" aria-label="Table" tabindex="0" style="--cols:2"><table>
+<thead>
+<tr>
+<th></th>
+<th>Minimum</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Windows / Linux</strong></td>
+<td>NVIDIA GPU with <strong>16 GiB+</strong> video memory, <strong>CUDA 13</strong>, <strong>20 GiB+</strong> system RAM</td>
+</tr>
+<tr>
+<td><strong>Mac</strong></td>
+<td>Apple Silicon with Metal. Their Mac numbers come from an <strong>M2 Ultra</strong> desktop, so a base MacBook will be slow.</td>
+</tr>
+<tr>
+<td><strong>Disk</strong></td>
+<td>A fast NVMe SSD with plenty of free space: parts of the model stream from disk while it runs</td>
+</tr>
+</tbody></table></div>
+<p><strong>How it fits:</strong> it&#39;s a &quot;mixture of experts&quot; model. It has 145B parameters but only uses about 10B for each word. The busy parts sit on your GPU; the rest stream in from RAM and your SSD. That&#39;s why memory and SSD speed matter more than raw GPU power.</p>
+<h2 id="the-setup-path">The setup path</h2>
+<p>The guide is detailed; this is the order you&#39;ll follow:</p>
+<ol>
+<li><strong>Clone the repo:</strong> <code>git clone https://github.com/Edge0-AI/Edge0</code></li>
+<li><strong>Build <code>edge0-infer</code></strong> (the command-line tool) using the repo&#39;s <em>Getting started → Build</em> steps (<code>cpu</code> preset on Linux, <code>cpu</code> or <code>mac-metal</code> on Mac, or the Windows steps).</li>
+<li><strong>Build <code>edge0-strata</code></strong> (the engine for this model) as described in <code>edge0-strata/EDGE0.md</code> in the repo.</li>
+<li><strong>Download the model folder</strong> (<code>Edge0-145B-q3k</code> or <code>-fp4</code>) from the links in the repo and keep its files exactly as provided.</li>
+<li><strong>Check the folder is complete:</strong></li>
+</ol>
+<pre><code>export EDGE0_145B=/path/to/Edge0-145B-q3k
+build/cpu/bin/edge0-infer inspect --model &quot;$EDGE0_145B&quot; --json
+</code></pre>
+<p><code>&quot;ok&quot;: true</code> means you&#39;re good. Missing files are listed.</p>
+<ol>
+<li><strong>Chat in the terminal:</strong></li>
+</ol>
+<pre><code>build/cpu/bin/edge0-infer chat --model &quot;$EDGE0_145B&quot;
+</code></pre>
+<ol>
+<li><strong>Or run it as a local API</strong> (works with any OpenAI-compatible app):</li>
+</ol>
+<pre><code>build/cpu/bin/edge0-infer serve --model &quot;$EDGE0_145B&quot;
+</code></pre>
+<p>Wait for the <code>Listening:</code> line, then point apps at <code>http://127.0.0.1:8000/v1</code> with model name <code>edge0_145b</code>.</p>
+<p>On Windows, set the path with <code>$env:EDGE0_145B = &quot;C:\path\to\Edge0-145B-q3k&quot;</code> and use <code>build\windows\bin\edge0-infer.exe</code>.</p>
+<h2 id="let-claude-code-do-the-build">Let Claude Code do the build</h2>
+<p>Builds fail on small things (CUDA version, compiler, Python env). Let an agent handle it:</p>
+<pre><code>I want to run Edge0 145B locally. My machine: [OS, GPU model + VRAM, RAM, free SSD space].
+Repo: https://github.com/Edge0-AI/Edge0. Follow edge0-infer/docs/edge0-145b.md and the Getting started guide exactly.
+
+1. First check my hardware against the requirements and tell me honestly if it will work and roughly how fast. Stop if it won&#39;t.
+2. Then build edge0-infer and edge0-strata step by step. Run each command, read errors, fix them, and explain what you did.
+3. Don&#39;t use sudo or change system drivers without asking me.
+4. When the model folder is downloaded, run `edge0-infer inspect` and fix anything missing.
+5. Start `chat` and send a short test prompt. Report the first-token time and tokens per second it prints.
+</code></pre>
+<h2 id="the-honest-catches">The honest catches</h2>
+<ul>
+<li><strong>Benchmarks are theirs.</strong> The &quot;beats Claude Opus 4.6 on a coding-agent test (86 vs 78)&quot; result is Edge0&#39;s own test, and the Qwen model it&#39;s built on already scored 83.</li>
+<li><strong>Speed depends on your SSD and RAM</strong>, not just your GPU. Slow disk = slow answers.</li>
+<li><strong>Licence:</strong> free for personal and internal use. Building and selling a product (like a coding assistant) on it needs their permission. Read the licence in the repo before you build anything commercial.</li>
+<li><strong>One GPU at a time.</strong> Don&#39;t run <code>chat</code> and <code>serve</code> on the same GPU together.</li>
+</ul>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Skipping the requirements check</strong> and spending an hour downloading for a GPU that can&#39;t run it.</li>
+<li><strong>Moving files around in the model folder.</strong> Keep it exactly as released, or <code>inspect</code> fails.</li>
+<li><strong>Running from an external USB drive.</strong> Streaming experts from a slow disk makes it painfully slow.</li>
+<li><strong>Comparing it to cloud AI on speed.</strong> It&#39;s about privacy and cost, not speed.</li>
+</ul>
+<h2 id="lighter-options">Lighter options</h2>
+<p>Not the hardware for it? Start with <strong><a href="https://lmstudio.ai">LM Studio</a>, <a href="https://jan.ai">Jan</a> or <a href="https://ollama.com/download">Ollama</a></strong> with a small model.</p>
+<h2 id="links">Links</h2>
+<ul>
+<li><a href="https://github.com/Edge0-AI/Edge0">Edge0 repo</a></li>
+<li><a href="https://github.com/Edge0-AI/Edge0/blob/main/edge0-infer/docs/edge0-145b.md">Edge0 145B setup guide</a></li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+<section class="kp-related" aria-labelledby="kp-related-t">
+<div class="wrap">
+<div class="kp-related-head">
+<div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
+<a class="btn btn-ghost" href="/kits/">See all 35 guides <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</div>
+<ul class="kit-grid kp-related-grid"><li><a class="kit-tile" href="/kits/privatelm/">
+<span class="kit-cover kc-v1 " aria-hidden="true">
+<span class="kit-title">Turn an old phone into a private, offline AI</span>
+<svg class="kit-art" viewBox="0 0 480 344"><rect x="150" y="10" width="180" height="340" rx="30" /> <path d="M216 40h48" /> <rect x="196" y="130" width="88" height="88" rx="14" /> <path d="M216 130v-22M240 130v-22M264 130v-22M216 240v-22M240 240v-22M264 240v-22M196 152h-22M196 196h-22M306 152h-22M306 196h-22" /> <circle cx="240" cy="174" r="12" class="art-dot" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> PHONE <b>28</b></span>
+</span>
+<span class="kit-kw">PHONE</span>
+<strong>Turn an old phone into a private, offline AI</strong>
+<span class="kit-sum">The full setup for PrivateLM. Install it safely, pick a model your phone can actually run, then set up offline chat, the phone AI server and the phone cluster, with a test for every step.</span>
+</a></li><li><a class="kit-tile" href="/kits/ultron/">
+<span class="kit-cover kc-v2 " aria-hidden="true">
+<span class="kit-title">Set up OpenUltron, a free voice AI for your PC</span>
+<svg class="kit-art" viewBox="0 0 480 344"><path d="M40 180v0M70 150v60M100 110v140M130 140v80M160 60v240" /> <path d="M250 180h0M280 180h0" /> <path d="M320 120v120M350 80v200M380 140v80M410 160v40M440 180v0" /> <rect x="196" y="40" width="94" height="280" rx="16" class="art-dash" /> <circle cx="243" cy="180" r="12" class="art-dot" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> ULTRON <b>32</b></span>
+</span>
+<span class="kit-kw">ULTRON</span>
+<strong>Set up OpenUltron, a free voice AI for your PC</strong>
+<span class="kit-sum">Give the Claude desktop app one link and a short message, and it installs OpenUltron on your Windows PC for you. With a safe first test.</span>
+</a></li><li><a class="kit-tile" href="/kits/status/">
+<span class="kit-cover kc-v1 " aria-hidden="true">
+<span class="kit-title">A Claude Code status line that shows context, PRs and usage limits</span>
+<svg class="kit-art" viewBox="0 0 480 344"><rect x="40" y="30" width="400" height="300" rx="22" /> <path d="M40 270h400" /> <path d="M86 96l44 36-44 36M158 168h70" /> <path d="M86 216h210" /> <rect x="76" y="288" width="96" height="24" rx="12" class="art-fill" /> <path d="M196 300h70M290 300h40" /> <circle cx="404" cy="300" r="9" class="art-dot" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> STATUS <b>22</b></span>
+</span>
+<span class="kit-kw">STATUS</span>
+<strong>A Claude Code status line that shows context, PRs and usage limits</strong>
+<span class="kit-sum">The one-line way to set it up, a ready script that shows all three, and how to read it so you stop flying blind.</span>
+</a></li></ul>
+</div>
+</section>
+<section class="kp-end" aria-label="What next">
+<div class="wrap kp-end-grid">
+<div class="kp-cta kp-wwm">
+<svg class="ring kp-wwm-ring ring-loop" viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg>
+<p class="eyebrow on-dark">Contact</p>
+<h2 class="kp-cta-t">Tell me what you are <em>building.</em></h2>
+<div class="kp-cta-row"><a class="btn btn-open btn-lg" href="/#work-with-me">Say hello <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><a class="kp-cta-link" href="/#doors">What I build</a></div>
+</div>
+<div class="kp-cta kp-sub">
+<p class="eyebrow on-dark">Subscribe</p>
+<h2 class="kp-cta-t">New guides, <em>by email.</em></h2>
+<p class="kp-cta-s">New guides and build notes, sent when there is something worth reading. You can leave any time.</p>
+<div class="letter">
+<div class="letter-top">
+<p><span class="mono">From</span><b>Joel Varghese</b></p>
+<span class="letter-stamp" aria-hidden="true"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg></span>
+</div>
+<p class="letter-hi">Hi. I write when I have built something worth your time.</p>
+<form class="letter-fields" data-form="subscribe">
+<div class="letter-to">
+<label class="mono" for="s-email">To</label>
+<input id="s-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+</div>
+<button class="btn btn-dusk" type="submit"><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3" /> <path d="m5 9 11 9 11-9" /></svg> Subscribe</button>
+</form>
+<p class="letter-done" role="status" hidden>Your email app should have opened. Press send there and you are on the list.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap foot-top">
+<div class="foot-brand">
+<a class="foot-lockup" href="/" aria-label="Joel Varghese, back to the top"><svg class="ring ring-loop" viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg><span>Joel Varghese</span></a>
+<p>AI engineering, projects and guides.</p>
+<ul class="foot-social">
+<li><a href="https://github.com/joevar5" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="9" height="6" rx="2" /> <rect x="4" y="13" width="9" height="6" rx="2" /> <rect x="4" y="21" width="9" height="6" rx="2" /> <path d="M13 8h4a3 3 0 0 1 3 3v2M13 16h7M13 24h4a3 3 0 0 0 3-3v-2M20 19.5v-4a3.5 3.5 0 0 1 7 0v4Z" /></svg></a></li><li><a href="https://linkedin.com/in/joel-eapen" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="5" /> <path d="M11 14.5V22M11 10.2v.1M15.5 22v-4.2a3 3 0 0 1 6 0V22M15.5 14.5V22" /></svg></a></li>
+<li><a href="mailto:you@example.com" aria-label="Email you@example.com"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3" /> <path d="m5 9 11 9 11-9" /></svg></a></li>
+</ul>
+</div>
+<nav class="foot-col" aria-label="Footer">
+<h2 class="mono">Site</h2>
+<a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/kits/">AI Builder Kit</a><a href="/#about">About</a>
+<a href="/#work-with-me">Say hello</a>
+</nav>
+<div class="foot-col">
+<h2 class="mono">Say hello</h2>
+<a href="mailto:you@example.com">you@example.com</a>
+<a href="/#work-with-me">Start a conversation</a>
+<a href="/#subscribe">Subscribe</a>
+</div>
+</div>
+<div class="foot-dawn">
+<span class="foot-sky" aria-hidden="true"></span>
+<span class="foot-sun" aria-hidden="true"><i></i><i></i><i></i></span>
+<p class="foot-word" aria-hidden="true" style="font-size:14.307692307692308vw">Joel Varghese</p>
+</div>
+<div class="foot-base">
+<div class="wrap mono">
+<span>© 2026 Joel Varghese</span>
+<span class="foot-on"><i class="pulse" aria-hidden="true"></i><span data-clock>Running 168 hours a week</span></span>
+<a class="foot-up" href="#top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 25V7M9 14l7-7 7 7" /></svg> Back to top</a>
+</div>
+</div>
+</footer>
+</body>
+</html>

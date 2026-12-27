@@ -1,6 +1,7 @@
 ---
 order: 34
 key: "DESIGN"
+art: "window"
 title: "Make your AI-built site stop looking AI-built"
 topic: "Design"
 summary: "Install Hallmark, build or redesign a page with it, and the checklist of AI design tells to hunt down yourself."

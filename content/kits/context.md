@@ -1,6 +1,7 @@
 ---
 order: 29
 key: "CONTEXT"
+art: "page"
 title: "Stop your agent forgetting halfway through a session"
 topic: "Coding agents"
 summary: "Why it happens, how to install Context Mode, and 6 free habits that keep your agent's context clean even without it."

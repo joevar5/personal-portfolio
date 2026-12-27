@@ -1,6 +1,7 @@
 ---
 order: 21
 key: "ANIMATE"
+art: "video"
 title: "Make videos with code (beyond Remotion)"
 topic: "Video"
 summary: "Which of Motion Canvas, Manim and Revideo fits your video, how to start each one, and a ready prompt to hand your coding agent."

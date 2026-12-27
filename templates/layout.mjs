@@ -1,0 +1,131 @@
+import { nav, site } from "../content/site.mjs";
+import { covers, icons } from "./drawings.mjs";
+import { html, raw } from "./html.mjs";
+
+export const icon = (name, cls) => html`<svg${cls && html` class="${cls}"`} viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${raw(icons[name])}</svg>`;
+
+export const ring = (cls = "") => html`<svg class="ring ${cls}" viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8">${Array.from({ length: 8 }, (_, d) => html`<path class="ring-door" pathLength="1" style="--d:${d}" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path>`)}</g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg>`;
+
+export const cover = ({ title, tag, art, n }, cls = "") => html`<span class="kit-cover kc-v${n % 3} ${cls}" aria-hidden="true">
+<span class="kit-title">${title}</span>
+<svg class="kit-art" viewBox="0 0 480 344">${raw(covers[art] ?? covers.page)}</svg>
+<span class="kit-foot mono">${ring()} ${tag} <b>${n}</b></span>
+</span>`;
+
+export const kitTile = (kit) => html`<a class="kit-tile" href="/kits/${kit.slug}/">
+${cover(kit)}
+<span class="kit-kw">${kit.tag}</span>
+<strong>${kit.title}</strong>
+<span class="kit-sum">${kit.summary}</span>
+</a>`;
+
+// The card with the "subscribe" form. js/site.js sends it.
+export const letter = html`<div class="letter">
+<div class="letter-top">
+<p><span class="mono">From</span><b>${site.name}</b></p>
+<span class="letter-stamp" aria-hidden="true">${ring()}</span>
+</div>
+<p class="letter-hi">Hi. I write when I have built something worth your time.</p>
+<form class="letter-fields" data-form="subscribe">
+<div class="letter-to">
+<label class="mono" for="s-email">To</label>
+<input id="s-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+</div>
+<button class="btn btn-dusk" type="submit">${icon("mail", "i")} Subscribe</button>
+</form>
+<p class="letter-done" role="status" hidden>Your email app should have opened. Press send there and you are on the list.</p>
+</div>`;
+
+const links = nav.map((link) => html`<a href="${link.href}">${link.label}</a>`);
+
+const header = html`<div class="nav-shell">
+<nav class="nav" aria-label="Primary">
+<a href="/" class="nav-brand" aria-label="${site.name}, home">${ring("nav-ring")}<span>${site.name}</span></a>
+<div class="nav-links">${links}</div>
+<div class="nav-right">
+<a class="btn btn-chalk btn-sm nav-sub" href="/#subscribe">Subscribe</a>
+<a class="btn btn-open btn-sm" href="/#work-with-me">Say hello</a>
+<details class="nav-menu">
+<summary aria-label="Menu"><span></span></summary>
+<div class="nav-sheet">${links}<a href="/#work-with-me">Say hello</a><a href="/#subscribe">Subscribe</a></div>
+</details>
+</div>
+</nav>
+</div>`;
+
+const footer = html`<footer class="foot">
+<div class="wrap foot-top">
+<div class="foot-brand">
+<a class="foot-lockup" href="/" aria-label="${site.name}, back to the top">${ring("ring-loop")}<span>${site.name}</span></a>
+<p>AI engineering, projects and guides.</p>
+<ul class="foot-social">
+${site.social.map((link) => html`<li><a href="${link.href}" target="_blank" rel="noopener noreferrer" aria-label="${link.label}">${icon(link.icon)}</a></li>`)}
+<li><a href="mailto:${site.email}" aria-label="Email ${site.email}">${icon("mail")}</a></li>
+</ul>
+</div>
+<nav class="foot-col" aria-label="Footer">
+<h2 class="mono">Site</h2>
+${links}
+<a href="/#work-with-me">Say hello</a>
+</nav>
+<div class="foot-col">
+<h2 class="mono">Say hello</h2>
+<a href="mailto:${site.email}">${site.email}</a>
+<a href="/#work-with-me">Start a conversation</a>
+<a href="/#subscribe">Subscribe</a>
+</div>
+</div>
+<div class="foot-dawn">
+<span class="foot-sky" aria-hidden="true"></span>
+<span class="foot-sun" aria-hidden="true"><i></i><i></i><i></i></span>
+<p class="foot-word" aria-hidden="true" style="font-size:${186 / site.name.length}vw">${site.name}</p>
+</div>
+<div class="foot-base">
+<div class="wrap mono">
+<span>© ${new Date().getFullYear()} ${site.name}</span>
+<span class="foot-on"><i class="pulse" aria-hidden="true"></i><span data-clock>Running 168 hours a week</span></span>
+<a class="foot-up" href="#top">${icon("up")} Back to top</a>
+</div>
+</div>
+</footer>`;
+
+// Runs before paint: "js" shows the parts that need scripts, "seen" plays the ring's opening once per visit.
+const early = raw(`<script>document.documentElement.classList.add("js");try{var s=sessionStorage;if(s.getItem("ring"))document.documentElement.classList.add("seen");else s.setItem("ring","1")}catch(e){}</script>`);
+
+// A whole page. `styles` and `scripts` are extra files from /css and /js.
+export const page = ({ path, title, description, main, styles = [], scripts = [] }) => {
+  const name = title ? `${title} | ${site.name}` : site.title;
+  return `${html`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${name}</title>
+<meta name="description" content="${description}">
+<meta name="theme-color" content="#170d56">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="${site.url}${path}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${name}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${site.url}${path}">
+<meta property="og:image" content="${site.url}/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml">
+${["bricolage-grotesque-600", "instrument-sans", "dm-mono-400", "dm-mono-500"].map((f) => html`<link rel="preload" href="/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>
+`)}${["fonts", "site", ...styles].map((f) => html`<link rel="stylesheet" href="/css/${f}.css">
+`)}${early}
+${["site", ...scripts].map((f) => html`<script defer src="/js/${f}.js"></script>
+`)}</head>
+<body data-email="${site.email}" data-first-name="${site.firstName}">
+${header}
+${main}
+${footer}
+</body>
+</html>
+`}`;
+};

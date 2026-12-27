@@ -1,6 +1,7 @@
 ---
 order: 31
 key: "LAUNCH"
+art: "chart"
 title: "Launch your startup in waves (with the 101-place list)"
 topic: "Launch"
 summary: "The free list of 101 places to post, how to pick your first 3, a post template that doesn't get removed, and the wave plan."

@@ -1,6 +1,7 @@
 ---
 order: 14
 key: "LOCAL"
+art: "chip"
 title: "Run the 145B Edge0 model on your own machine"
 topic: "Local AI"
 summary: "Can your computer run it, the setup path step by step, a prompt that makes Claude Code do the build for you, and the licence catch."

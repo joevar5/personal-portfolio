@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your vibe-coded app feel fast | Joel Varghese</title>
+<meta name="description" content="The full 25-fix speed prompt for Claude, plus how to measure before and after so you know it actually worked.">
+<meta name="theme-color" content="#170d56">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="http://localhost:3000/kits/speed/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Make your vibe-coded app feel fast | Joel Varghese">
+<meta property="og:description" content="The full 25-fix speed prompt for Claude, plus how to measure before and after so you know it actually worked.">
+<meta property="og:url" content="http://localhost:3000/kits/speed/">
+<meta property="og:image" content="http://localhost:3000/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/article.css">
+<script>document.documentElement.classList.add("js");try{var s=sessionStorage;if(s.getItem("ring"))document.documentElement.classList.add("seen");else s.setItem("ring","1")}catch(e){}</script>
+<script defer src="/js/site.js"></script>
+<script defer src="/js/article.js"></script>
+</head>
+<body data-email="you@example.com" data-first-name="Joel">
+<div class="nav-shell">
+<nav class="nav" aria-label="Primary">
+<a href="/" class="nav-brand" aria-label="Joel Varghese, home"><svg class="ring nav-ring" viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg><span>Joel Varghese</span></a>
+<div class="nav-links"><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/kits/">AI Builder Kit</a><a href="/#about">About</a></div>
+<div class="nav-right">
+<a class="btn btn-chalk btn-sm nav-sub" href="/#subscribe">Subscribe</a>
+<a class="btn btn-open btn-sm" href="/#work-with-me">Say hello</a>
+<details class="nav-menu">
+<summary aria-label="Menu"><span></span></summary>
+<div class="nav-sheet"><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/kits/">AI Builder Kit</a><a href="/#about">About</a><a href="/#work-with-me">Say hello</a><a href="/#subscribe">Subscribe</a></div>
+</details>
+</div>
+</nav>
+</div>
+<main class="kp">
+<article>
+<header class="kp-hero">
+<div class="wrap kp-hero-grid">
+<div class="kp-hero-copy">
+<nav class="kp-crumbs" aria-label="Breadcrumb"><ol>
+<li><a href="/">Home</a></li>
+<li><a href="/kits/">AI Builder Kit</a></li>
+<li aria-current="page">SPEED</li>
+</ol></nav>
+<p class="kp-kicker"><span class="pulse" aria-hidden="true"></span>Performance · Guide 25</p>
+<h1 class="kp-h1">Make your vibe-coded app feel fast</h1>
+<p class="kp-promise">The full 25-fix speed prompt for Claude, plus how to measure before and after so you know it actually worked.</p>
+<dl class="kp-facts"><div><dt>Takes</dt><dd>30-60 min</dd></div></dl>
+
+<div class="kp-start"><a class="btn btn-chalk" href="#what-this-kit-does">Start the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a></div>
+
+</div>
+<div class="kp-door" aria-hidden="true"><span class="kp-door-arch"></span><span class="kp-door-glow"></span><span class="kit-cover kc-v1 kp-cover" aria-hidden="true">
+<span class="kit-title">Make your vibe-coded app feel fast</span>
+<svg class="kit-art" viewBox="0 0 480 344"><path d="M70 290a170 170 0 0 1 340 0" /> <path d="M110 290a130 130 0 0 1 60-110M240 160a130 130 0 0 1 130 130" /> <path d="M240 290l88-112" /> <circle cx="240" cy="290" r="16" class="art-dot" /> <path d="M70 290h28M382 290h28M240 120v26M120 170l18 18M360 170l-18 18" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> SPEED <b>25</b></span>
+</span><span class="kp-door-floor"></span></div>
+
+</div>
+<div class="wrap"><div class="kp-needs">
+<p>You need</p>
+<ul><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Claude</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Claude Code</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Cursor or Lovable</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Your app's code</li></ul>
+</div></div>
+</header>
+<div class="wrap kp-main">
+<aside class="kp-rail">
+<span class="kp-bar" aria-hidden="true"></span>
+<details class="kp-toc" open>
+<summary>
+<span class="kp-toc-door" aria-hidden="true"><svg viewBox="0 0 32 38"><path d="M3 35V16a13 13 0 0 1 26 0v19z"></path><path class="kp-toc-read" pathLength="1" d="M3 35V16a13 13 0 0 1 26 0v19z"></path></svg><span>1</span></span>
+<span class="kp-toc-head"><span class="kp-toc-label">In this guide</span><span class="kp-toc-now">What this kit does</span></span>
+<span class="kp-toc-n">7 parts</span>
+<span class="kp-toc-chev" aria-hidden="true"></span>
+</summary>
+<nav aria-label="In this guide">
+<ol>
+<li><a href="#what-this-kit-does"><span class="kp-toc-no">01</span><span class="kp-toc-t">What this kit does</span></a></li>
+<li><a href="#step-1-take-a-before-score-2-minutes"><span class="kp-toc-no">02</span><span class="kp-toc-t">Step 1: Take a &quot;before&quot; score (2 minutes)</span></a></li>
+<li><a href="#step-2-paste-the-full-prompt"><span class="kp-toc-no">03</span><span class="kp-toc-t">Step 2: Paste the full prompt</span></a></li>
+<li><a href="#step-3-check-every-fix-yourself"><span class="kp-toc-no">04</span><span class="kp-toc-t">Step 3: Check every fix yourself</span></a></li>
+<li><a href="#common-mistakes"><span class="kp-toc-no">05</span><span class="kp-toc-t">Common mistakes</span></a></li>
+<li><a href="#follow-up-prompts"><span class="kp-toc-no">06</span><span class="kp-toc-t">Follow-up prompts</span></a></li>
+<li><a href="#learn-more"><span class="kp-toc-no">07</span><span class="kp-toc-t">Learn more</span></a></li>
+</ol>
+</nav>
+</details>
+</aside>
+<div class="kp-col">
+<div class="kit-body"><h2 id="what-this-kit-does">What this kit does</h2>
+<p>Your app works, but it feels slow: blank screens, spinners, a laggy search box. Users don&#39;t wait. This kit gives Claude (or any coding AI) a complete brief: <strong>audit first, fix the biggest wins first, prove each fix with a number, and never break what already works.</strong></p>
+<p>This is the full list, with <em>why</em> each fix matters and <em>how to check it</em>, so the AI doesn&#39;t just sprinkle changes and hope.</p>
+<h2 id="step-1-take-a-before-score-2-minutes">Step 1: Take a &quot;before&quot; score (2 minutes)</h2>
+<p>You can&#39;t tell if something got faster without a number.</p>
+<ol>
+<li><p>Open your live app in <strong>Chrome</strong>.</p>
+</li>
+<li><p>Right-click → <strong>Inspect</strong> → <strong>Lighthouse</strong> tab → pick <strong>Mobile</strong> → <strong>Analyze page load</strong>.</p>
+</li>
+<li><p>Screenshot the Performance score and these three numbers:</p>
+<ul>
+<li><strong>LCP</strong> (how long until the main thing shows). Good: under 2.5 s.</li>
+<li><strong>INP</strong> (how fast it reacts when you tap). Good: under 200 ms.</li>
+<li><strong>CLS</strong> (how much stuff jumps around). Good: under 0.1.</li>
+</ul>
+</li>
+</ol>
+<p>Or use <a href="https://pagespeed.web.dev/">PageSpeed Insights</a>: paste your URL, no setup.</p>
+<h2 id="step-2-paste-the-full-prompt">Step 2: Paste the full prompt</h2>
+<p>Paste this into Claude Code, Cursor, Lovable or Claude with your project open. Fill in the two lines in brackets first.</p>
+<pre><code>You are a senior performance engineer. My app is built with: [e.g. Next.js + Supabase / React + Firebase / Lovable].
+The slowest parts right now are: [e.g. the dashboard takes 4s to load, search lags while typing].
+
+Goal: make the app FEEL fast on a cheap phone with slow internet, without breaking any feature.
+
+How to work:
+1. First AUDIT only. Read the code and list which of the 25 fixes below apply, which already exist, and which don&#39;t apply to this stack. Don&#39;t change anything yet.
+2. Rank the ones that apply by impact vs effort. Show me the top 5 first and wait for my OK.
+3. Then do one fix at a time. After each one, tell me what changed, which files, and how I can see the difference.
+4. Never remove a feature, change the design, or change what data is saved to make something faster. If a fix has a trade-off, ask me first.
+5. At the end, give me a before/after table and anything you skipped and why.
+
+THE 25 FIXES
+
+Feels fast while loading
+1. Skeleton screens: show grey placeholder shapes in the layout&#39;s real size while data loads, instead of a blank page or a spinner.
+2. Modern images: convert images to WebP or AVIF, serve the right size for each screen (srcset / next/image), and set width and height so nothing jumps.
+3. Lazy-load images: only load images below the fold when the user scrolls near them. Keep the first big image eager.
+4. Instant feedback (optimistic UI): when someone taps like / save / add, update the screen immediately, then save in the background. If saving fails, undo it and show a small message.
+5. Stream AI answers: show AI responses word by word as they arrive instead of waiting for the whole answer.
+
+Less work in the browser
+6. Debounce search: wait ~300 ms after the user stops typing before searching. Cancel the old request if a new one starts.
+7. Paginate: load 20 results at a time with &quot;Load more&quot; or infinite scroll, never the full table.
+8. Virtualize long lists: only render the rows visible on screen (e.g. TanStack Virtual / react-window) for lists over ~100 items.
+9. No duplicate requests: don&#39;t fetch the same data twice on one screen; share it (React Query / SWR / one loader).
+10. Parallel requests: when requests don&#39;t depend on each other, fire them at the same time (Promise.all), not one after another.
+
+Don&#39;t redo work
+11. Cache stable answers: cache data that rarely changes (settings, categories, product lists) for minutes or hours.
+12. Browser caching: give static files (JS, CSS, images, fonts) long cache headers with hashed file names.
+13. CDN: serve static files and pages from a CDN near each user (Vercel, Netlify and Cloudflare do this by default; check it&#39;s on).
+14. Compression: make sure text files are sent with Brotli or Gzip.
+
+Smaller, smarter pages
+15. Server rendering: render the first view on the server (SSR / static generation) so the page arrives ready, not as an empty shell.
+16. Code splitting: each page only loads the code it needs; lazy-load heavy components (charts, editors, maps, modals).
+17. Remove unused packages: find dependencies that aren&#39;t used or are huge for what they do, and remove or replace them. Show me the bundle size before/after.
+18. Third-party scripts last: load chat widgets, analytics and trackers after the page is interactive (defer / afterInteractive / on idle).
+19. Fonts: max 2 font families/weights you actually use, self-hosted, with font-display: swap.
+
+Faster backend and database
+20. Indexes: add database indexes for columns used in common filters, sorts and joins. Show me the query and the index.
+21. Fix N+1 queries: fetch related rows in one query (join / include / IN list), not one query per row.
+22. Select only needed columns: no SELECT * on big tables; only the fields the screen shows.
+23. Background jobs: move slow work (PDF exports, emails, image processing, AI batch calls) to a background job/queue and show progress.
+24. Timeouts: every call to an outside service has a timeout (e.g. 5-10 s) and a friendly fallback, so one slow service can&#39;t freeze the app.
+
+Prove it
+25. Test like a real user: run Lighthouse on Mobile, and use Chrome DevTools throttling (Slow 4G + 4x CPU slowdown). Report LCP, INP, CLS and page weight before and after.
+
+Start with step 1 (the audit). Don&#39;t change code yet.
+</code></pre>
+<h2 id="step-3-check-every-fix-yourself">Step 3: Check every fix yourself</h2>
+<p>After the AI says &quot;done&quot;, don&#39;t trust it, look:</p>
+<div class="kp-table" role="region" aria-label="Table" tabindex="0" style="--cols:2"><table>
+<thead>
+<tr>
+<th>Fix</th>
+<th>10-second check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Skeletons</td>
+<td>Reload with DevTools → Network → <strong>Slow 4G</strong>. You should see grey shapes, not a blank screen.</td>
+</tr>
+<tr>
+<td>Images</td>
+<td>DevTools → Network → <strong>Img</strong>. Files should end in <code>.webp</code>/<code>.avif</code> and be under ~200 KB.</td>
+</tr>
+<tr>
+<td>Debounce</td>
+<td>Type fast in search with the Network tab open. One request after you stop, not one per letter.</td>
+</tr>
+<tr>
+<td>Optimistic UI</td>
+<td>Tap like on Slow 4G. It should flip instantly.</td>
+</tr>
+<tr>
+<td>Pagination</td>
+<td>Network tab: the list request returns ~20 items, not thousands.</td>
+</tr>
+<tr>
+<td>Indexes</td>
+<td>Ask the AI: &quot;Show me EXPLAIN for the 3 slowest queries before and after.&quot;</td>
+</tr>
+</tbody></table></div>
+<p>Then run Lighthouse again and compare to your &quot;before&quot; screenshot.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Letting the AI do all 25 at once.</strong> You get a giant diff, something breaks, and you can&#39;t tell which change did it. One fix per commit.</li>
+<li><strong>Testing on your fast laptop and Wi-Fi.</strong> Your users are on a 3-year-old phone on mobile data. Always throttle.</li>
+<li><strong>Caching things that change.</strong> Never cache prices, stock, user-specific data or anything after a payment without asking &quot;how stale is OK?&quot;.</li>
+<li><strong>Lazy-loading the first big image.</strong> That makes LCP <em>worse</em>. Only lazy-load what&#39;s below the fold.</li>
+<li><strong>Optimistic UI without undo.</strong> If the save fails and the screen still says &quot;liked&quot;, users stop trusting your app.</li>
+<li><strong>Deleting packages that are used dynamically.</strong> Ask the AI to search the whole repo and run the build + tests before removing any dependency.</li>
+</ul>
+<h2 id="follow-up-prompts">Follow-up prompts</h2>
+<p>When the first round is done:</p>
+<pre><code>Run the app&#39;s build and tests. Then list anything you changed that could affect behaviour (not just speed), so I can test it by hand.
+</code></pre>
+<pre><code>Find the 3 slowest API routes or database queries in this project. For each: why it&#39;s slow, the fix, and the expected gain. Don&#39;t change code yet.
+</code></pre>
+<h2 id="learn-more">Learn more</h2>
+<ul>
+<li><a href="https://web.dev/learn/performance">web.dev: Learn Performance</a>: Google&#39;s free course, explains every fix above.</li>
+<li><a href="https://pagespeed.web.dev/">PageSpeed Insights</a>: free before/after scores from your phone.</li>
+<li><a href="https://web.dev/articles/vitals">Core Web Vitals explained</a>: what LCP, INP and CLS mean.</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+<section class="kp-related" aria-labelledby="kp-related-t">
+<div class="wrap">
+<div class="kp-related-head">
+<div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
+<a class="btn btn-ghost" href="/kits/">See all 35 guides <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</div>
+<ul class="kit-grid kp-related-grid"><li><a class="kit-tile" href="/kits/villain/">
+<span class="kit-cover kc-v2 " aria-hidden="true">
+<span class="kit-title">Build your own villain AI (or any AI character) in Claude</span>
+<svg class="kit-art" viewBox="0 0 480 344"><path d="M70 50h230a24 24 0 0 1 24 24v96a24 24 0 0 1-24 24H150l-50 44v-44H70a24 24 0 0 1-24-24V74a24 24 0 0 1 24-24z" /> <path d="M100 104h170M100 144h110" /> <path d="M190 236h200a24 24 0 0 1 24 24v44a24 24 0 0 1-24 24h-20v32l-40-32H190a24 24 0 0 1-24-24v-44a24 24 0 0 1 24-24z" class="art-fill" /> <circle cx="232" cy="282" r="8" class="art-dot" /> <circle cx="290" cy="282" r="8" class="art-dot" /> <circle cx="348" cy="282" r="8" class="art-dot" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> VILLAIN <b>26</b></span>
+</span>
+<span class="kit-kw">VILLAIN</span>
+<strong>Build your own villain AI (or any AI character) in Claude</strong>
+<span class="kit-sum">The full Lord Deadline instructions, a fill-in template for any character, and 5 ready-made characters to steal.</span>
+</a></li><li><a class="kit-tile" href="/kits/launch-checklist/">
+<span class="kit-cover kc-v0 " aria-hidden="true">
+<span class="kit-title">The pre-launch legal checklist for your vibe-coded app</span>
+<svg class="kit-art" viewBox="0 0 480 344"><rect x="70" y="20" width="340" height="320" rx="22" /> <path d="M112 96l18 18 34-36M112 180l18 18 34-36" /> <rect x="108" y="244" width="52" height="52" rx="12" /> <path d="M200 98h160M200 182h160M200 270h100" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> LAUNCH <b>24</b></span>
+</span>
+<span class="kit-kw">LAUNCH</span>
+<strong>The pre-launch legal checklist for your vibe-coded app</strong>
+<span class="kit-sum">One prompt that makes Claude audit and fix the 16 things that get small apps in trouble, plus what each one means in plain English.</span>
+</a></li><li><a class="kit-tile" href="/kits/rust/">
+<span class="kit-cover kc-v0 " aria-hidden="true">
+<span class="kit-title">Let AI rewrite a slow part of your app in Rust, and prove it still works</span>
+<svg class="kit-art" viewBox="0 0 480 344"><path d="M70 290a170 170 0 0 1 340 0" /> <path d="M110 290a130 130 0 0 1 60-110M240 160a130 130 0 0 1 130 130" /> <path d="M240 290l88-112" /> <circle cx="240" cy="290" r="16" class="art-dot" /> <path d="M70 290h28M382 290h28M240 120v26M120 170l18 18M360 170l-18 18" /></svg>
+<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg> RUST <b>27</b></span>
+</span>
+<span class="kit-kw">RUST</span>
+<strong>Let AI rewrite a slow part of your app in Rust, and prove it still works</strong>
+<span class="kit-sum">Paste two messages into the Claude or Codex app. It rewrites one slow part of your app in Rust and proves it still works the same. You only click Allow.</span>
+</a></li></ul>
+</div>
+</section>
+<section class="kp-end" aria-label="What next">
+<div class="wrap kp-end-grid">
+<div class="kp-cta kp-wwm">
+<svg class="ring kp-wwm-ring ring-loop" viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg>
+<p class="eyebrow on-dark">Contact</p>
+<h2 class="kp-cta-t">Tell me what you are <em>building.</em></h2>
+<div class="kp-cta-row"><a class="btn btn-open btn-lg" href="/#work-with-me">Say hello <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><a class="kp-cta-link" href="/#doors">What I build</a></div>
+</div>
+<div class="kp-cta kp-sub">
+<p class="eyebrow on-dark">Subscribe</p>
+<h2 class="kp-cta-t">New guides, <em>by email.</em></h2>
+<p class="kp-cta-s">New guides and build notes, sent when there is something worth reading. You can leave any time.</p>
+<div class="letter">
+<div class="letter-top">
+<p><span class="mono">From</span><b>Joel Varghese</b></p>
+<span class="letter-stamp" aria-hidden="true"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg></span>
+</div>
+<p class="letter-hi">Hi. I write when I have built something worth your time.</p>
+<form class="letter-fields" data-form="subscribe">
+<div class="letter-to">
+<label class="mono" for="s-email">To</label>
+<input id="s-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+</div>
+<button class="btn btn-dusk" type="submit"><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3" /> <path d="m5 9 11 9 11-9" /></svg> Subscribe</button>
+</form>
+<p class="letter-done" role="status" hidden>Your email app should have opened. Press send there and you are on the list.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap foot-top">
+<div class="foot-brand">
+<a class="foot-lockup" href="/" aria-label="Joel Varghese, back to the top"><svg class="ring ring-loop" viewBox="0 0 64 64" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="3.8"><path class="ring-door" pathLength="1" style="--d:0" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:1" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:2" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:3" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:4" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:5" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:6" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path><path class="ring-door" pathLength="1" style="--d:7" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path></g>
+<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+</svg><span>Joel Varghese</span></a>
+<p>AI engineering, projects and guides.</p>
+<ul class="foot-social">
+<li><a href="https://github.com/joevar5" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="9" height="6" rx="2" /> <rect x="4" y="13" width="9" height="6" rx="2" /> <rect x="4" y="21" width="9" height="6" rx="2" /> <path d="M13 8h4a3 3 0 0 1 3 3v2M13 16h7M13 24h4a3 3 0 0 0 3-3v-2M20 19.5v-4a3.5 3.5 0 0 1 7 0v4Z" /></svg></a></li><li><a href="https://linkedin.com/in/joel-eapen" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="5" /> <path d="M11 14.5V22M11 10.2v.1M15.5 22v-4.2a3 3 0 0 1 6 0V22M15.5 14.5V22" /></svg></a></li>
+<li><a href="mailto:you@example.com" aria-label="Email you@example.com"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3" /> <path d="m5 9 11 9 11-9" /></svg></a></li>
+</ul>
+</div>
+<nav class="foot-col" aria-label="Footer">
+<h2 class="mono">Site</h2>
+<a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/kits/">AI Builder Kit</a><a href="/#about">About</a>
+<a href="/#work-with-me">Say hello</a>
+</nav>
+<div class="foot-col">
+<h2 class="mono">Say hello</h2>
+<a href="mailto:you@example.com">you@example.com</a>
+<a href="/#work-with-me">Start a conversation</a>
+<a href="/#subscribe">Subscribe</a>
+</div>
+</div>
+<div class="foot-dawn">
+<span class="foot-sky" aria-hidden="true"></span>
+<span class="foot-sun" aria-hidden="true"><i></i><i></i><i></i></span>
+<p class="foot-word" aria-hidden="true" style="font-size:14.307692307692308vw">Joel Varghese</p>
+</div>
+<div class="foot-base">
+<div class="wrap mono">
+<span>© 2026 Joel Varghese</span>
+<span class="foot-on"><i class="pulse" aria-hidden="true"></i><span data-clock>Running 168 hours a week</span></span>
+<a class="foot-up" href="#top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 25V7M9 14l7-7 7 7" /></svg> Back to top</a>
+</div>
+</div>
+</footer>
+</body>
+</html>

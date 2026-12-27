@@ -3,7 +3,7 @@ title: "JSON Trace"
 summary: "Paste JSON and read it as a graph or a tree, so deep structures are easy to follow."
 order: 2
 status: "Live"
-image: "/shots/json-trace.jpg"
+image: "/images/json-trace.jpg"
 link: "https://json-trace.netlify.app/"
 repo: "https://github.com/joevar5/json-visualizer-main"
 ---

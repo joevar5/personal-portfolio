@@ -1,6 +1,7 @@
 ---
 order: 30
 key: "EDIT"
+art: "video"
 title: "The 3 settings that make Claude video edits good"
 topic: "Video"
 summary: "Official skills, word-perfect captions and a saved \"taste\" file. Full commands and my complete taste prompt."
