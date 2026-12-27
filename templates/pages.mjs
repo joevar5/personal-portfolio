@@ -1,5 +1,6 @@
-import { projectsIntro, resourcesIntro, site } from "../content/site.mjs";
+import { projectMap, projects, resourcesIntro, sideProjects, site } from "../content/site.mjs";
 import { entries, guides, holds, library, render } from "./content.mjs";
+import { howPanels } from "./home.mjs";
 import { html, pad, raw } from "./html.mjs";
 import { cover, icon, kitTile, letter, page, ring } from "./layout.mjs";
 
@@ -16,15 +17,15 @@ export const libraryList = () => {
   const count = `${items.length} ${holds(items)}`;
   return page({
     path: "/library/",
-    title: "Library",
+    title: "Workbench",
     description: resourcesIntro,
     scripts: ["kits"],
     main: list(html`<p class="eyebrow">Resources · ${count}</p>
-<h1 class="page-h1">The <em>Library</em></h1>
+<h1 class="page-h1">Workbench. <em>What I use every day.</em></h1>
 <p class="page-lead">${resourcesIntro}</p>
 <div class="kit-tools">
 <div class="chips" role="group" aria-label="Filter by topic">${topics.map((topic, i) => html`<button type="button" aria-pressed="${String(i === 0)}">${topic}</button>`)}</div>
-<input class="search" type="search" aria-label="Search the library" placeholder="Search">
+<input class="search" type="search" aria-label="Search the workbench" placeholder="Search">
 </div>
 <p class="sr-only" role="status">${count}</p>
 <ul class="kit-grid">${items.map((item) => html`
@@ -34,23 +35,54 @@ export const libraryList = () => {
   });
 };
 
+// The map. The details are a plain list that works without scripts; js/map.js builds the map from it.
 export const projectList = () => {
-  const projects = entries("projects");
+  const place = ({ id }) => (projectMap.order.indexOf(id) + 1 || Infinity);
+  const main = projects.map((p) => ({ ...p, id: p.scene, tone: p.scene }));
+  const side = entries("projects").map((p) => {
+    const known = sideProjects.find((s) => s.name === p.title);
+    return { ...p, id: p.slug, tone: "side", name: p.title, users: known?.users, text: known?.body ?? p.summary };
+  });
+  const all = [...main, ...side].sort((a, b) => (place(a) === place(b) ? 0 : place(a) - place(b)));
+  const group = (title, test) => html`<h2>${title}</h2><ul>${all.map((p, i) => test(p) && html`<li><button type="button" data-i="${i}"><i data-tone="${p.tone}"></i>${p.name}</button></li>`)}</ul>`;
+  const also = (name) => html`<span class="sr-only">: ${name}</span>`;
   return page({
     path: "/projects/",
     title: "Projects",
     description: "Things Joel has built that you can try.",
-    main: list(html`<p class="eyebrow">Work · ${projects.length} projects</p>
-<h1 class="page-h1">Things you can <em>try</em></h1>
-<p class="page-lead">${projectsIntro}</p>
-<ul class="shots">${projects.map((project) => html`
-<li class="panel"><a href="/projects/${project.slug}/">
-${project.image && html`<img src="${project.image}" alt="" width="1200" height="750">`}
-<span class="mono">${project.status}</span>
-<h2>${project.title}</h2>
-<p>${project.summary}</p>
-</a></li>`)}
-</ul>`),
+    styles: ["map"],
+    scripts: ["draw", "scenes", "map"],
+    main: html`<main>
+<section class="map" aria-label="Projects" data-roads="${JSON.stringify(projectMap.roads)}">
+<div class="map-title"><h1>${projectMap.title}</h1><p>${projectMap.intro}</p></div>
+${all.map((p) => html`<button class="spot" type="button" data-id="${p.id}" data-tone="${p.tone}" data-image="${p.tone === "side" ? p.image : ""}" aria-label="${p.name}"></button>
+`)}<div class="stage">
+<canvas aria-hidden="true"></canvas>
+<nav class="side" id="side" aria-label="All projects">
+${group("Projects", (p) => p.tone !== "side")}
+${group("Side projects", (p) => p.tone === "side")}
+<svg class="rider" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="12" width="28" height="24" rx="9" fill="#eceff3" stroke="#0b1a30" stroke-width="2"></rect><rect x="10" y="18" width="20" height="12" rx="6" fill="#0b1a30"></rect><circle cx="16" cy="24" r="2" fill="#ffb94d"></circle><circle cx="24" cy="24" r="2" fill="#ffb94d"></circle><path d="M8 15a12 12 0 0 1 24 0h3v3H5v-3z" fill="#ffb94d" stroke="#0b1a30" stroke-width="2" stroke-linejoin="round"></path></svg>
+</nav>
+<button class="side-open" type="button" aria-controls="side" aria-expanded="false">All projects</button>
+<div class="info" aria-live="polite"></div>
+<div class="bar"><button class="round prev" type="button" aria-label="Previous project">←</button><button class="close" type="button">Back to the map</button><button class="round next" type="button" aria-label="Next project">→</button></div>
+</div>
+<ul class="map-list">${all.map((p) => html`
+<li data-tone="${p.tone}">${p.tone === "side"
+    ? html`<p class="k">Side project</p>
+<h2>${p.name}</h2>
+${p.users && html`<p class="h">${p.users}+ people use it</p>`}
+<p class="d">${p.text}</p>
+<p class="floor-btns">${p.link && outside("btn-tone", p.link, `Open ${p.name}`)}<a class="btn btn-line" href="/projects/${p.slug}/">Read more${also(p.name)}</a></p>`
+    : html`<p class="k">${p.kind}</p>
+<h2>${p.name}</h2>
+<p class="h">${p.hook}</p>
+<p class="d">${p.did}</p>
+<p class="floor-btns">${outside("btn-tone", p.link, html`View project${also(p.name)}`)}<button class="btn btn-line" type="button" data-how="${p.scene}">How it works${also(p.name)}</button></p>`}
+</li>`)}
+</ul>
+</section>
+${howPanels(projects)}</main>`,
   });
 };
 
@@ -101,7 +133,7 @@ const outside = (cls, href, label) => html`<a class="btn ${cls}" href="${href}" 
 export function article(kind, entry) {
   const { body, parts } = render(entry.body);
   const guide = kind === "kits";
-  const [listHref, listName] = kind === "projects" ? ["/projects/", "Projects"] : ["/library/", "Library"];
+  const [listHref, listName] = kind === "projects" ? ["/projects/", "Projects"] : ["/library/", "Workbench"];
   const kits = guide ? guides() : [];
   const related = kits
     .filter((kit) => kit.slug !== entry.slug)
@@ -153,7 +185,7 @@ ${related.length > 0 && html`<section class="kp-related" aria-labelledby="kp-rel
 <div class="wrap">
 <div class="kp-related-head">
 <div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
-<a class="btn btn-ghost" href="/library/">Open the Library ${icon("arrow", "i")}</a>
+<a class="btn btn-ghost" href="/library/">Open the Workbench ${icon("arrow", "i")}</a>
 </div>
 <ul class="kit-grid kp-related-grid">${related.map((kit) => html`<li>${kitTile(kit)}</li>`)}</ul>
 </div>

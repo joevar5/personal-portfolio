@@ -47,7 +47,7 @@ function heroScene() {
   gsap
     .timeline({ defaults: { ease: "none" }, scrollTrigger: pinned(one("#top")) })
     .to(".hero-copy", { yPercent: -14, autoAlpha: 0, duration: 40, ease: "power1.in" }, 0)
-    .to(".hero-hint, .hero-pause", { autoAlpha: 0, duration: 14 }, 0)
+    .to(".hero-hint", { autoAlpha: 0, duration: 14 }, 0)
     .to({}, { duration: 130 }, 40);
 }
 

@@ -61,10 +61,10 @@ function workshop(c, { w, h, t, e, small, copyEnd, mx }) {
   c.globalAlpha = 1;
 }
 
-const scene = document.querySelector("#top"), canvas = scene.querySelector(".hero-art"), copy = scene.querySelector(".hero-copy"), button = scene.querySelector(".hero-pause");
+const scene = document.querySelector("#top"), canvas = scene.querySelector(".hero-art"), copy = scene.querySelector(".hero-copy");
 const c = canvas.getContext("2d");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let w, h, small, copyEnd, raf = 0, last = 0, t = 2.6, e = 0, mouse = 0, mx = 0, seen = false, paused = false;
+let w, h, small, copyEnd, raf = 0, last = 0, t = 2.6, e = 0, mouse = 0, mx = 0, seen = false;
 
 const measure = () => {
   w = canvas.clientWidth;
@@ -87,7 +87,7 @@ const scrolled = () => clamp(-scene.getBoundingClientRect().top / (innerHeight *
 const frame = (ms) => {
   const step = Math.min(0.05, (ms - last) / 1000);
   last = ms;
-  if (!paused) t += step;
+  t += step;
   e = lerp(e, scrolled(), 1 - Math.exp(-step * 9));
   mx += (mouse - mx) * 0.06;
   draw();
@@ -99,12 +99,6 @@ document.fonts.ready.then(() => { measure(); draw(); });
 if (still) return;
 e = scrolled();
 scene.addEventListener("pointermove", (event) => { mouse = event.clientX / innerWidth - 0.5; });
-button.hidden = false;
-button.addEventListener("click", () => {
-  paused = !paused;
-  button.classList.toggle("is-paused", paused);
-  button.setAttribute("aria-label", paused ? "Play the animation" : "Pause the animation");
-});
 new IntersectionObserver(([entry]) => {
   seen = entry.isIntersecting;
   if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }

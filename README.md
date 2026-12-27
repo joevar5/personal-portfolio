@@ -26,6 +26,8 @@ draft: false
 
 Posts and guides can also set `topic` (a filter button) and `art` (the cover drawing, a name from `covers` in `templates/drawings.mjs`). Guides can set `time`, `needs` (a list) and `own: true` (listed first). Projects can set `order`, `status`, `image`, `link` and `repo`.
 
+A new project appears on the map at `/projects/`, after the others. To move it or give it a named road, change `projectMap` in `content/site.mjs`. The six main projects are in `projects` in the same file.
+
 ## Tell subscribers
 
 The Subscribe card adds people to Buttondown (`buttondown` in `content/site.mjs`). It needs no API key. Nothing is sent automatically, so for each release:
@@ -47,5 +49,4 @@ Free for up to 100 subscribers. Automatic emails from `feed.xml` need the $9 a m
 
 - The "Say hello" form only opens the visitor's email app. Connect it to a form service
 - Gradic, Millionfold, FlexFleet and TokenForge links show InfraDojo's "Ready for Phase" pop-up first. Fix that in InfraDojo
-- Build with the live address: `SITE_URL=https://example.com npm run build`
-- Upload `dist/`, and set `404.html` as the "not found" page
+- Every push to `main` publishes to GitHub Pages (`.github/workflows/pages.yml`)

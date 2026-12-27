@@ -53,7 +53,7 @@ const header = html`<header class="nav-shell">
 <a class="btn btn-open btn-sm" href="/#work-with-me">Say hello</a>
 <details class="nav-menu">
 <summary aria-label="Menu"><span></span></summary>
-<div class="nav-sheet">${links}<a href="/#work-with-me">Say hello</a><a href="/#subscribe">Subscribe</a></div>
+<div class="nav-sheet">${links}<a href="/#subscribe">Subscribe</a></div>
 </details>
 </div>
 </nav>

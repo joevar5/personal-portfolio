@@ -1,0 +1,91 @@
+/* The Projects page. The canvas stays on screen while the page scrolls; js/map.js places the buttons over it. */
+.map { position: relative; min-height: 100svh; overflow: clip; background: #103a6b; color: #eceff3; }
+.map .stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-title { position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--nav-h) + 22px); padding-inline: max(var(--gutter), calc(50vw - 524px)); transition: opacity 0.35s; }
+.map-title h1 { font: 600 clamp(36px, 4vw, 56px) / 1 var(--display); letter-spacing: -0.05em; }
+.map-title p { margin-top: 12px; color: #d3e0ef; }
+.spot { position: absolute; z-index: 1; padding: 0; border: 0; background: none; }
+.spot:hover { background: #ffffff24; }
+.spot:focus-visible { box-shadow: 0 0 0 5px var(--glow); outline: none; }
+.is-near .map-title { opacity: 0; }
+.is-near .spot { visibility: hidden; }
+
+.map [data-tone="side"] { --bg: #eceff3; --fg: #0b1a30; --soft: #2b3a4d; --line: #0b1a304d; --btn: #0b1a30; --btn-fg: #fff; }
+.map .k { color: var(--soft); font-weight: 600; }
+.map .h { margin-top: 14px; font: 600 clamp(21px, 1.7vw, 26px) / 1.04 var(--display); letter-spacing: -0.035em; text-wrap: balance; }
+.map .d { margin-top: 14px; max-width: 44ch; color: var(--soft); }
+.map .floor-btns { margin-top: 20px; }
+
+.map .bar { position: absolute; left: 50%; bottom: 20px; translate: -50%; display: flex; gap: 8px; visibility: hidden; }
+.is-near .bar { visibility: visible; }
+.map .bar button { min-width: 48px; min-height: 48px; padding: 0 22px; border: 1px solid #ffffff59; border-radius: 99px; background: #0a2747; color: #eceff3; font: 600 16px var(--text); white-space: nowrap; }
+.map .bar .round { padding: 0; font-size: 21px; }
+.map .bar button:hover { background: #205391; }
+
+/* The open project: a solid card, so the map never shows through the words. */
+.map .info { position: absolute; left: var(--card); top: 50%; width: clamp(320px, 29vw, 400px); translate: 0 -50%; padding: clamp(22px, 2vw, 32px); border-radius: 28px; background: var(--bg); color: var(--fg); box-shadow: 0 0 0 6px #0a2747, 0 30px 50px -20px #0009; animation: map-rise 0.45s both var(--settle); }
+.map .info:empty { visibility: hidden; animation: none; }
+.map .info h2 { margin-top: 6px; font: 600 clamp(42px, 4vw, 60px) / 0.96 var(--display); letter-spacing: -0.055em; }
+.map .info > * { animation: map-rise 0.55s 0.35s both var(--settle); }
+@keyframes map-rise { from { opacity: 0; transform: translateY(18px); } }
+@media (max-width: 899px) {
+  .map { --pic: min((100vw - 24px) * 0.75, 40svh); }
+  .map .info { left: 12px; right: 12px; top: calc(96px + var(--pic)); width: auto; max-height: calc(100svh - 96px - var(--pic) - 84px); overflow: auto; translate: none; padding: 20px; border-radius: 22px; }
+  .map .info h2 { font-size: 46px; }
+  .map .info .h { margin-top: 8px; font-size: 22px; }
+  .map .info .d { margin-top: 8px; font-size: 16px; }
+  .map .info .floor-btns { margin-top: 14px; }
+  .map .bar { bottom: 14px; }
+}
+@media (max-width: 899px) and (max-height: 740px) {
+  .map { --pic: 25svh; }
+  .map .info { padding: 16px 20px; }
+  .map .info h2 { font-size: 38px; }
+  .map .info .h { font-size: 20px; }
+}
+
+/* The project list: a route line beside the map on wide screens, a sheet behind "All projects" on small ones. */
+.map .side { position: absolute; z-index: 3; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #3f699d #0000; }
+.map .side h2 { color: #b7c8dc; font: 600 14px/1.4 var(--text); }
+.map .side button { position: relative; display: flex; align-items: center; width: 100%; min-height: 44px; border: 0; background: none; font: 600 16.5px/1.2 var(--text); text-align: left; }
+.map .side i { flex: none; background: var(--bg); }
+@media (min-width: 1100px) {
+  /* Keeps the names readable when the map passes behind them. */
+  .map .stage::after { content: ""; position: absolute; z-index: 2; inset: 0 auto 0 0; width: 262px; background: linear-gradient(90deg, #103a6b 72%, #103a6b00); pointer-events: none; }
+  .map .side { left: 24px; top: 108px; width: 200px; max-height: calc(100svh - 132px); padding: 6px 8px; }
+  .map .side h2 { position: relative; padding: 0 0 8px 46px; }
+  .map .side ul + h2 { padding-top: 14px; }
+  .map .side button { gap: 16px; padding: 0 8px 0 12px; color: #d3e0ef; transition: color 0.2s; }
+  .map .side button::before, .map .side ul + h2::before { content: ""; position: absolute; left: 19px; top: 0; bottom: 0; width: 4px; background: #5f86b5; }
+  .map .side h2:first-child + ul li:first-child button::before { top: 50%; }
+  .map .side ul:last-of-type li:last-child button::before { bottom: 50%; }
+  .map .side i { position: relative; width: 18px; height: 18px; border-radius: 50%; box-shadow: 0 0 0 3px #103a6b, 0 0 0 5px #b7c8dc; scale: 0.8; }
+  .map .side button:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .map .side button[aria-current] { color: var(--glow); }
+  .rider { position: absolute; z-index: 2; left: 29px; top: var(--at); width: 38px; height: 38px; translate: -50% -50%; pointer-events: none; transition: top var(--long) cubic-bezier(0.65, 0, 0.35, 1); }
+  .side-open { display: none; }
+}
+@media (max-width: 1099px) {
+  .map .side { display: none; left: 12px; right: 12px; bottom: 76px; max-width: 420px; max-height: calc(100svh - 170px); margin-inline: auto; padding: 18px 10px; border-radius: 22px; background: #0a2747; box-shadow: 0 0 0 1px #ffffff33, 0 30px 60px #000a; }
+  .map .side h2 { padding: 0 12px 6px; }
+  .map .side ul + h2 { margin-top: 16px; }
+  .map .side button { gap: 11px; padding: 0 12px; border-radius: 12px; color: #eceff3; }
+  .map .side i { width: 18px; height: 14px; border-radius: 4px; box-shadow: 0 0 0 1.5px #ffffff73; }
+  .map .side button:hover { background: #ffffff17; }
+  .map .side button[aria-current] { background: var(--glow); color: #0b1a30; i { box-shadow: 0 0 0 1.5px #0b1a30; } }
+  .rider { display: none; }
+  .is-listing .side { display: block; }
+  .is-listing .spot, .is-near .side-open { visibility: hidden; }
+  .side-open { position: absolute; left: 50%; bottom: 16px; translate: -50%; min-height: 48px; padding: 0 24px; border: 0; border-radius: 99px; background: var(--glow); color: #0b1a30; font: 600 16px var(--text); }
+}
+@media (prefers-reduced-motion: reduce) { .map * { animation: none !important; transition: none !important; } }
+
+/* Without scripts there is no map, only the list of projects. */
+.js .map-list { display: none; }
+html:not(.js) {
+  .map { min-height: 0; padding: calc(var(--nav-h) + 22px) var(--gutter) 90px; }
+  .map-title { position: static; padding: 0; p { display: none; } }
+  .spot, .map .stage { display: none; }
+  .map-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; margin-top: 32px; li { padding: 26px; border-radius: 24px; background: var(--bg); color: var(--fg); } h2 { font: 600 38px/1 var(--display); letter-spacing: -0.045em; } }
+}

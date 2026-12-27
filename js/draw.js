@@ -20,7 +20,7 @@ const items = {
   book(c) { round(c, -17, -13, 34, 26, 3, "#5cc6b0"); round(c, -13, -10, 12, 20, 1, CHALK); round(c, 1, -10, 12, 20, 1, CHALK); },
   tool(c) { stroke(c, [[0, 18], [0, -6]], "#b9c6d6", 8); c.beginPath(); c.arc(0, -13, 9, -0.9, Math.PI + 0.9); c.strokeStyle = "#b9c6d6"; c.lineWidth = 7; c.lineCap = "butt"; c.stroke(); },
   tick(c) { disc(c, 0, 0, 15, "#5cc6b0"); stroke(c, [[-7, 0], [-2, 6], [8, -6]], INK, 4); },
-  hat(c) { c.beginPath(); c.ellipse(0, 4, 36, 27, 0, Math.PI, 0); c.fillStyle = AMBER; c.fill(); round(c, -45, 1, 90, 8, 4, "#e59a2c"); round(c, -6, -26, 12, 28, 5, "#ffd38c"); },
+  hat(c) { c.beginPath(); c.ellipse(0, 4, 43, 30, 0, Math.PI, 0); c.fillStyle = AMBER; c.fill(); round(c, -50, 1, 100, 8, 4, "#e59a2c"); round(c, -6, -26, 12, 28, 5, "#ffd38c"); },
 };
 const order = ["book", "tool", "tick", "hat"], holds = [[-37, -70], [45, -82], [0, -64], [0, -152]];
 // The server a robot rides on. y = 0 is its base.

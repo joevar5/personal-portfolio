@@ -18,7 +18,6 @@ const hero = html`<header class="scene scene-hero" id="top">
 </div>
 </div>
 <p class="hero-hint intro" aria-hidden="true"><span class="hint-line"></span>Scroll</p>
-<button class="hero-pause" type="button" aria-label="Pause the animation" hidden></button>
 </div>
 </header>`;
 
@@ -48,7 +47,18 @@ const aboutSection = html`<section class="scene scene-about" id="about" data-ent
 </div>
 </section>`;
 
-const work = html`<section class="floors" id="work" aria-label="Projects">${projects.map((p) => html`
+// "How it works" for each project, also used on the Projects page.
+export const howPanels = (list) => html`${list.map((p) => html`<dialog class="how" id="how-${p.scene}" data-tone="${p.scene}" aria-labelledby="how-${p.scene}-t">
+<form method="dialog"><button class="how-close" aria-label="Close">×</button></form>
+<h2 id="how-${p.scene}-t">How ${p.name} works</h2>
+<ol>${p.how.map(([title, body]) => html`<li><b>${title}</b><span>${body}</span></li>`)}</ol>
+<p class="floor-btns">${outside("btn-tone", p.link, "View project")}${p.code && outside("btn-line", p.code, "See the code")}</p>
+</dialog>
+`)}`;
+
+// The first three projects. The rest are on the Projects page.
+const featured = projects.slice(0, 3);
+const work = html`<section class="floors" id="work" aria-label="Projects">${featured.map((p) => html`
 <article class="floor" data-tone="${p.scene}">
 <div class="wrap floor-grid">
 <div>
@@ -64,13 +74,8 @@ ${tags(p.skills)}
 </div>
 </article>`)}
 </section>
-${projects.map((p) => html`<dialog class="how" id="how-${p.scene}" data-tone="${p.scene}" aria-labelledby="how-${p.scene}-t">
-<form method="dialog"><button class="how-close" aria-label="Close">×</button></form>
-<h2 id="how-${p.scene}-t">How ${p.name} works</h2>
-<ol>${p.how.map(([title, body]) => html`<li><b>${title}</b><span>${body}</span></li>`)}</ol>
-<p class="floor-btns">${outside("btn-tone", p.link, "View project")}${p.code && outside("btn-line", p.code, "See the code")}</p>
-</dialog>
-`)}`;
+<div class="floors-more" data-tone="${featured.at(-1).scene}"><a class="btn btn-tone btn-lg" href="/projects/">See all projects ${icon("arrow", "i")}</a></div>
+${howPanels(featured)}`;
 
 // One small person for each user, 25 to a row.
 const crowd = (n) => html`<svg class="crowd" viewBox="0 0 500 ${Math.ceil(n / 25) * 34}" aria-hidden="true">${Array.from({ length: n }, (_, i) => html`<g transform="translate(${(i % 25) * 20 + 10} ${Math.floor(i / 25) * 34})"><circle cy="6" r="4.6"/><path d="M-7 27v-7a7 7 0 0 1 14 0v7z"/></g>`)}</svg>`;
@@ -131,7 +136,7 @@ const resources = (kits) => html`<section class="scene scene-kits" id="resources
 <div class="wrap kits-head">
 <div>
 <p class="eyebrow">Resources</p>
-<h2 class="h2">Library. <em>Pick one and try it.</em></h2>
+<h2 class="h2">Workbench. <em>What I use every day.</em></h2>
 <p class="sec-lead">${resourcesIntro}</p>
 </div>
 <a class="btn btn-ghost btn-sm" href="/library/">See all ${kits.length} ${holds(kits)} ${icon("arrow", "i")}</a>
@@ -145,7 +150,7 @@ ${cover(kit)}
 </a></li>`)}
 </ul>
 </div>
-<p class="eyebrow kits-tag" aria-hidden="true">Library</p>
+<p class="eyebrow kits-tag" aria-hidden="true">Workbench</p>
 </div>
 </section>`;
 
@@ -207,7 +212,7 @@ export const home = () =>
   page({
     path: "/",
     description: site.description,
-    scripts: ["vendor/gsap.min", "vendor/ScrollTrigger.min", "draw", "robots", "projects", "home"],
+    scripts: ["vendor/gsap.min", "vendor/ScrollTrigger.min", "draw", "robots", "scenes", "projects", "home"],
     main: html`<main>
 <div class="loader" aria-hidden="true">${ring()}</div>
 ${hero}

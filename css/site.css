@@ -338,19 +338,6 @@ button { cursor: pointer; }
 }
 @keyframes line-up { from { transform: translateY(104%); } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } }
-.hero-pause {
-  position: absolute;
-  right: calc(var(--gutter) - 14px);
-  bottom: calc(10px + 100lvh - 100svh);
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: none;
-  color: var(--dusk-8);
-  cursor: pointer;
-  &::before { content: ""; display: block; width: 12px; height: 14px; margin: auto; border: solid currentColor; border-width: 0 4px; }
-  &.is-paused::before { border: solid transparent; border-width: 7px 0 7px 12px; border-left-color: currentColor; height: 0; }
-}
 @media (min-width: 640px) and (max-width: 939px) and (orientation: portrait) {
   .hero-grid, .hero-copy { justify-items: center; text-align: center; }
   .hero-lead { font-size: 18px; }
@@ -398,8 +385,10 @@ button { cursor: pointer; }
 .pass-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.8s var(--settle); }
 .pass-side { position: absolute; inset: 0; border-radius: 26px; background: var(--chalk); box-shadow: 0 30px 60px #06234766; overflow: hidden; backface-visibility: hidden; }
 .pass-slot { position: absolute; z-index: 1; top: 14px; left: 50%; width: 56px; height: 10px; margin-left: -28px; border-radius: 9px; background: #0b1a30; }
-.pass-photo { position: absolute; top: 0; left: 0; width: 100%; height: 74%; overflow: hidden; img { width: 148%; max-width: none; height: auto; margin: -13% 0 0 -30%; } }
-.pass-name { position: absolute; inset: auto 22px 20px; b { display: block; font: 600 52px/0.95 var(--display); letter-spacing: -0.05em; } }
+/* The photo and name stack in the flow, so the photo can never cover the name. */
+.pass-side:first-child { display: flex; flex-direction: column; }
+.pass-photo { flex: 0 1 74%; min-height: 0; overflow: hidden; img { width: 148%; max-width: none; height: auto; margin: -13% 0 0 -30%; } }
+.pass-name { flex: none; margin: auto 22px 20px; b { display: block; font: 600 52px/0.95 var(--display); letter-spacing: -0.05em; } }
 .pass-back {
   display: flex;
   flex-direction: column;
@@ -462,6 +451,7 @@ html:not(.js) {
   canvas { display: block; order: -1; width: 100%; aspect-ratio: 4 / 3; max-height: 76svh; }
   & + .floor { margin-top: -32px; }
 }
+.floors-more { position: relative; z-index: 3; padding: 8px 24px 80px; text-align: center; }
 .floor-grid { display: grid; gap: 26px; }
 .floor-kind { color: var(--soft); font-size: 16px; font-weight: 600; }
 .floor-name { margin-top: 6px; font: 600 clamp(52px, 8.4vw, 124px) / 0.92 var(--display); letter-spacing: -0.05em; }
@@ -475,6 +465,8 @@ html:not(.js) {
   .floor-did { font-size: 16px; }
 }
 @media (min-width: 900px) and (min-height: 700px) { .floor { position: sticky; top: 0; } }
+/* A phone card is taller than the screen, so it sticks once its end is in view. projects.js measures --h. */
+@media (max-width: 899px) { html.js .floor { position: sticky; top: min(0px, 100svh - var(--h, 100svh)); } }
 
 .how {
   width: min(720px, calc(100% - 32px));
@@ -1210,33 +1202,6 @@ main.lists { background: var(--paper); }
   .kit-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 24px; }
 }
 @media (min-width: 1240px) { .kit-tools { grid-template-columns: minmax(0, 1fr) 210px; align-items: center; } .chips { margin-right: 0; padding-right: 4px; button { padding-inline: 13px; } } }
-
-.shots { display: grid; gap: 40px 24px; margin-top: 36px; }
-.panel a { display: grid; align-content: start; gap: 8px; color: var(--ink); text-decoration: none; }
-.panel img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  margin-bottom: 6px;
-  border-radius: 20px;
-  object-fit: cover;
-  object-position: top;
-  box-shadow: 0 0 0 1px var(--mortar), 0 18px 30px -18px #081f3b99;
-  transition: transform 0.45s var(--settle);
-}
-.panel a:hover img { transform: translateY(-6px); }
-.panel .mono {
-  justify-self: start;
-  padding: 3px 10px;
-  border-radius: 99px;
-  background: #3f699d1a;
-  color: var(--dusk-3);
-  font-size: 11.5px;
-}
-.panel h2 { font: 600 24px/1.15 var(--display); letter-spacing: -0.025em; }
-.panel p { max-width: 58ch; color: var(--ash); font-size: 15.5px; }
-@media (min-width: 760px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .kit-none { margin-top: 24px; }
 [hidden], html:not(.js) .kit-tools { display: none !important; }

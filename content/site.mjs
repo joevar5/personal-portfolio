@@ -19,8 +19,8 @@ export const site = {
 };
 
 export const nav = [
-  { label: "Projects", href: "/#work" },
-  { label: "Library", href: "/library/" },
+  { label: "Projects", href: "/projects/" },
+  { label: "Workbench", href: "/library/" },
   { label: "About", href: "/#about" },
 ];
 
@@ -45,7 +45,7 @@ export const about = {
   ],
 };
 
-// The six projects on the home page. `scene` is the moving picture in js/projects.js and the colours in css/site.css.
+// The main projects. The first three show on the home page, and all of them on the Projects page. `scene` is the moving picture in js/projects.js and the colours in css/site.css.
 export const projects = [
   {
     scene: "gradic", name: "Gradic", kind: "Enterprise AI data platform",
@@ -154,7 +154,22 @@ export const sideProjects = [
   },
 ];
 
-export const projectsIntro = "Open them, try them and read how they work.";
+// The map on /projects/. `order` places the projects two in a row; a project that is not in it goes at the end.
+// Each road joins two projects: from, to, the main job they share and its colour. A project without a road joins the one above it.
+export const projectMap = {
+  title: "How my projects connect",
+  intro: "Each road shows the main job two projects share. Pick one to go inside.",
+  order: ["swarm", "gradic", "runwell", "flex", "token", "million", "json-trace", "timebox", "infradojo"],
+  roads: [
+    ["swarm", "gradic", "Smart routing", "#ff9a7a"],
+    ["gradic", "flex", "Cost saving", "#ffb94d"],
+    ["flex", "runwell", "Failure recovery", "#7ee0cc"],
+    ["flex", "million", "GPU scaling", "#c3b4ff"],
+    ["million", "token", "Model serving", "#8cc4ff"],
+    ["token", "json-trace", "Side projects"],
+    ["json-trace", "timebox"],
+  ],
+};
 
 export const brandsIntro = {
   lead: "Work,",
@@ -172,7 +187,7 @@ export const brands = [
   { name: "B.Tech, CSE", group: "Study", role: "2019 to 2023", what: "APJ Abdul Kalam Technological University. Minor in VLSI and embedded systems.", color: "#f0c419" },
 ];
 
-export const resourcesIntro = "Step-by-step guides with prompts and commands to copy.";
+export const resourcesIntro = "Little things that help me do better work, ready for you to try.";
 
 export const contact = {
   runs: ["a recruiter", "a founder", "an engineer", "a hiring manager", "a student"],

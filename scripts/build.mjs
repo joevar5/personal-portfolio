@@ -12,6 +12,8 @@ import { article, libraryList, moved, notFound, projectList } from "../templates
 const root = join(import.meta.dirname, "..");
 const dist = join(root, "dist");
 const sources = ["css", "js", "fonts", "images"];
+// "/personal-portfolio" when the site lives in a subfolder, as on GitHub Pages; empty at a domain root.
+const base = new URL(site.url).pathname.replace(/\/$/, "");
 
 function build() {
   const posts = entries("blog");
@@ -38,7 +40,7 @@ function build() {
   for (const [path, text] of Object.entries(pages)) {
     const file = join(dist, path.endsWith("/") ? `${path}index.html` : path);
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, text);
+    writeFileSync(file, text.replace(/((?:href|src)="|; url=)\/(?!\/)/g, `$1${base}/`));
   }
   for (const dir of sources) cpSync(join(root, dir), join(dist, dir), { recursive: true });
   console.log(`Built ${Object.keys(pages).length} files in dist/`);

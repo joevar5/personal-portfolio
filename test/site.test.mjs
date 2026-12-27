@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { before, test } from "node:test";
-import { contact } from "../content/site.mjs";
+import { contact, projectMap, projects } from "../content/site.mjs";
 import { frontMatter, render } from "../templates/content.mjs";
 import { kitTile } from "../templates/layout.mjs";
 
@@ -52,6 +52,22 @@ test("the library has every published post and guide, and the old lists lead to 
   for (const old of ["blog", "kits"]) assert.match(pages[`${old}/index.html`], /http-equiv="refresh" content="0; url=\/library\/"/);
 });
 
+test("the projects map has every project, and its roads join projects that exist", () => {
+  const map = pages["projects/index.html"];
+  const ids = [...map.matchAll(/class="spot"[^>]*data-id="([^"]+)"/g)].map((m) => m[1]);
+  const files = Object.keys(pages).filter((f) => /^projects\/.+\/index\.html$/.test(f)).map((f) => f.split("/")[1]);
+  assert.deepEqual([...ids].sort(), [...projects.map((p) => p.scene), ...files].sort());
+  for (const id of [...projectMap.order, ...projectMap.roads.flatMap(([from, to]) => [from, to])]) assert.ok(ids.includes(id), id);
+  for (const slug of files) assert.ok(map.includes(`href="/projects/${slug}/"`), slug);
+  assert.doesNotMatch(map, /<p class="d">\s*#/);
+});
+
+test("the home page shows three projects and a button to all of them", () => {
+  const home = pages["index.html"];
+  assert.deepEqual([...home.matchAll(/data-how="([^"]+)"/g)].map((m) => m[1]), projects.slice(0, 3).map((p) => p.scene));
+  assert.match(home, /class="btn[^"]*" href="\/projects\/">See all projects/);
+});
+
 test("a post card links to the post and shows its date", () => {
   const card = String(kitTile({ kind: "blog", slug: "hi", title: "Hello", tag: "Post", n: "27 Dec", time: "27 Dec 2026" }));
   assert.match(card, /href="\/blog\/hi\/"/);
@@ -75,6 +91,14 @@ test("links, section links, pictures, styles and scripts all lead somewhere", ()
 
 test("no page prints a missing value", () => {
   for (const [file, text] of Object.entries(pages)) assert.doesNotMatch(text.replace(/<pre>[\s\S]*?<\/pre>/g, ""), /\[object Object\]|="undefined"|>undefined</, file);
+});
+
+test("in a subfolder, every link and file address starts with the folder", () => {
+  execFileSync(process.execPath, [join(root, "scripts/build.mjs")], { env: { ...process.env, SITE_URL: "https://example.com/sub" } });
+  for (const file of readdirSync(dist, { recursive: true }).filter((f) => f.endsWith(".html"))) {
+    assert.doesNotMatch(readFileSync(join(dist, file), "utf8"), /((href|src)="|; url=)\/(?!sub\/)/, file);
+  }
+  execFileSync(process.execPath, [join(root, "scripts/build.mjs")]);
 });
 
 test("the rolling words in the contact form have five options each, as the CSS animation expects", () => {

@@ -28,6 +28,7 @@
 <script defer src="/js/vendor/ScrollTrigger.min.js"></script>
 <script defer src="/js/draw.js"></script>
 <script defer src="/js/robots.js"></script>
+<script defer src="/js/scenes.js"></script>
 <script defer src="/js/projects.js"></script>
 <script defer src="/js/home.js"></script>
 </head>
@@ -37,13 +38,13 @@
 <a href="/" class="nav-brand" aria-label="Joel Varghese, home"><svg class="ring nav-ring" viewBox="0 0 64 64" aria-hidden="true">
 <circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
 </svg><span>Joel Varghese</span></a>
-<div class="nav-links"><a href="/#work">Projects</a><a href="/library/">Library</a><a href="/#about">About</a></div>
+<div class="nav-links"><a href="/projects/">Projects</a><a href="/library/">Workbench</a><a href="/#about">About</a></div>
 <div class="nav-right">
 <a class="btn btn-chalk btn-sm nav-sub" href="/#subscribe">Subscribe</a>
 <a class="btn btn-open btn-sm" href="/#work-with-me">Say hello</a>
 <details class="nav-menu">
 <summary aria-label="Menu"><span></span></summary>
-<div class="nav-sheet"><a href="/#work">Projects</a><a href="/library/">Library</a><a href="/#about">About</a><a href="/#work-with-me">Say hello</a><a href="/#subscribe">Subscribe</a></div>
+<div class="nav-sheet"><a href="/projects/">Projects</a><a href="/library/">Workbench</a><a href="/#about">About</a><a href="/#subscribe">Subscribe</a></div>
 </details>
 </div>
 </nav>
@@ -67,7 +68,6 @@
 </div>
 </div>
 <p class="hero-hint intro" aria-hidden="true"><span class="hint-line"></span>Scroll</p>
-<button class="hero-pause" type="button" aria-label="Pause the animation" hidden></button>
 </div>
 </header>
 <section class="scene scene-about" id="about" data-enter aria-labelledby="about-t">
@@ -135,49 +135,8 @@
 <canvas data-scene="million" role="img" aria-label="Moving picture of Millionfold, Inference for a million users"></canvas>
 </div>
 </article>
-<article class="floor" data-tone="flex">
-<div class="wrap floor-grid">
-<div>
-<p class="floor-kind">GPU cluster and autoscaling</p>
-<h2 class="floor-name">FlexFleet</h2>
-<p class="floor-hook">Pay for GPUs only when people need them.</p>
-<p class="floor-did"><b>The problem</b>GPUs sit idle at night, but the bill keeps running.</p>
-<p class="floor-did"><b>What I did</b>Designed the cluster and the scaling rules that follow the queue, then made it playable.</p>
-<ul class="tags"><li>Kubernetes</li><li>GPU autoscaling</li><li>vLLM</li><li>KEDA</li><li>Terraform</li><li>Prometheus</li><li>Spot instances</li><li>Cost optimization</li></ul>
-<p class="floor-btns"><a class="btn btn-tone" href="https://infradojo.joel-varghese.top/#infra/p2/projects/project-105-gpu-cluster-autoscaling/arena" target="_blank" rel="noopener noreferrer">View project<span class="sr-only">: FlexFleet</span></a><button class="btn btn-line" type="button" data-how="flex">How it works<span class="sr-only">: FlexFleet</span></button></p>
-</div>
-<canvas data-scene="flex" role="img" aria-label="Moving picture of FlexFleet, GPU cluster and autoscaling"></canvas>
-</div>
-</article>
-<article class="floor" data-tone="token">
-<div class="wrap floor-grid">
-<div>
-<p class="floor-kind">LLM serving engine</p>
-<h2 class="floor-name">TokenForge</h2>
-<p class="floor-hook">See what happens inside a model server.</p>
-<p class="floor-did"><b>The problem</b>Most teams use a serving engine as a black box, until it slows down.</p>
-<p class="floor-did"><b>What I did</b>Designed an engine for an 8B model on one GPU: memory blocks, scheduling, streaming and overload.</p>
-<ul class="tags"><li>LLM serving</li><li>KV cache</li><li>PagedAttention</li><li>Continuous batching</li><li>Chunked prefill</li><li>Token streaming</li><li>Admission control</li><li>GPU memory</li></ul>
-<p class="floor-btns"><a class="btn btn-tone" href="https://infradojo.joel-varghese.top/#infra/p3/projects/project-203-llm-serving-engine/arena" target="_blank" rel="noopener noreferrer">View project<span class="sr-only">: TokenForge</span></a><button class="btn btn-line" type="button" data-how="token">How it works<span class="sr-only">: TokenForge</span></button></p>
-</div>
-<canvas data-scene="token" role="img" aria-label="Moving picture of TokenForge, LLM serving engine"></canvas>
-</div>
-</article>
-<article class="floor" data-tone="runwell">
-<div class="wrap floor-grid">
-<div>
-<p class="floor-kind">Production ML platform</p>
-<h2 class="floor-name">Runwell</h2>
-<p class="floor-hook">Break the release. Watch it recover.</p>
-<p class="floor-did"><b>The problem</b>A model that works today can fail with tomorrow's release.</p>
-<p class="floor-did"><b>What I did</b>Designed the release path, security, backups and monitoring as one platform.</p>
-<ul class="tags"><li>MLOps</li><li>CI/CD</li><li>Kubernetes</li><li>Terraform</li><li>Canary releases</li><li>Model registry</li><li>Prometheus</li><li>Grafana</li><li>Disaster recovery</li></ul>
-<p class="floor-btns"><a class="btn btn-tone" href="https://infradojo.joel-varghese.top/#infra/p1/projects/project-05-production-ml-capstone/arena" target="_blank" rel="noopener noreferrer">View project<span class="sr-only">: Runwell</span></a><button class="btn btn-line" type="button" data-how="runwell">How it works<span class="sr-only">: Runwell</span></button></p>
-</div>
-<canvas data-scene="runwell" role="img" aria-label="Moving picture of Runwell, Production ML platform"></canvas>
-</div>
-</article>
 </section>
+<div class="floors-more" data-tone="million"><a class="btn btn-tone btn-lg" href="/projects/">See all projects <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a></div>
 <dialog class="how" id="how-gradic" data-tone="gradic" aria-labelledby="how-gradic-t">
 <form method="dialog"><button class="how-close" aria-label="Close">×</button></form>
 <h2 id="how-gradic-t">How Gradic works</h2>
@@ -195,24 +154,6 @@
 <h2 id="how-million-t">How Millionfold works</h2>
 <ol><li><b>Read the brief</b><span>Turn one million daily users into requests per second at peak.</span></li><li><b>Choose the hardware</b><span>A 70B model in FP8 format, split across two H100 GPUs.</span></li><li><b>Design the path</b><span>Requests pass through a gateway to two separate pools of models.</span></li><li><b>Size it</b><span>124 GPUs at peak and 47 on average, with a price for each day.</span></li><li><b>Cut the cost</b><span>Lower the cost of each token, and check that quality holds.</span></li></ol>
 <p class="floor-btns"><a class="btn btn-tone" href="https://infradojo.joel-varghese.top/#infra/p3/projects/project-204-million-user-inference/arena" target="_blank" rel="noopener noreferrer">View project</a></p>
-</dialog>
-<dialog class="how" id="how-flex" data-tone="flex" aria-labelledby="how-flex-t">
-<form method="dialog"><button class="how-close" aria-label="Close">×</button></form>
-<h2 id="how-flex-t">How FlexFleet works</h2>
-<ol><li><b>Create the GPUs</b><span>Terraform creates GPU nodes that fit the model and the budget.</span></li><li><b>Deploy the model</b><span>vLLM takes traffic only when it has loaded and is ready.</span></li><li><b>Watch the queue</b><span>Waiting requests show when users are being held up. CPU use does not.</span></li><li><b>Scale</b><span>KEDA adds or removes copies of the model as the queue changes.</span></li><li><b>Survive spot</b><span>Cheaper spot GPUs can disappear, so the service keeps running when they do.</span></li></ol>
-<p class="floor-btns"><a class="btn btn-tone" href="https://infradojo.joel-varghese.top/#infra/p2/projects/project-105-gpu-cluster-autoscaling/arena" target="_blank" rel="noopener noreferrer">View project</a></p>
-</dialog>
-<dialog class="how" id="how-token" data-tone="token" aria-labelledby="how-token-t">
-<form method="dialog"><button class="how-close" aria-label="Close">×</button></form>
-<h2 id="how-token-t">How TokenForge works</h2>
-<ol><li><b>Check the limits</b><span>Work out what the GPU can do before setting any target.</span></li><li><b>Manage memory</b><span>The KV cache is split into blocks that are always given back.</span></li><li><b>Schedule</b><span>New prompts and running answers share each step, so neither has to stop.</span></li><li><b>Stream</b><span>Every token is sent as soon as it is made, and work stops if the reader leaves.</span></li><li><b>Handle overload</b><span>Extra requests are refused early, so accepted ones stay fast.</span></li></ol>
-<p class="floor-btns"><a class="btn btn-tone" href="https://infradojo.joel-varghese.top/#infra/p3/projects/project-203-llm-serving-engine/arena" target="_blank" rel="noopener noreferrer">View project</a></p>
-</dialog>
-<dialog class="how" id="how-runwell" data-tone="runwell" aria-labelledby="how-runwell-t">
-<form method="dialog"><button class="how-close" aria-label="Close">×</button></form>
-<h2 id="how-runwell-t">How Runwell works</h2>
-<ol><li><b>Join the parts</b><span>The API, model registry, training pipeline and monitoring share one way in.</span></li><li><b>Check every change</b><span>Code is tested and scanned before it becomes a release.</span></li><li><b>Release slowly</b><span>A canary gets a little traffic first, and rolls back if it fails.</span></li><li><b>Lock it down</b><span>HTTPS only, closed networks by default, and no secrets in the files.</span></li><li><b>Recover</b><span>The cluster and databases are backed up, and restores are practised.</span></li></ol>
-<p class="floor-btns"><a class="btn btn-tone" href="https://infradojo.joel-varghese.top/#infra/p1/projects/project-05-production-ml-capstone/arena" target="_blank" rel="noopener noreferrer">View project</a><a class="btn btn-line" href="https://github.com/joevar5/ML-Nexus-Resource-Hub/tree/main/AI%20Infrastructure%20Engineer/Phase%201%20-%20Core%20AI%20Infrastructure%20%26%20Foundations/projects/project-05-production-ml-capstone" target="_blank" rel="noopener noreferrer">See the code</a></p>
 </dialog>
 
 <section class="sides" id="side-projects">
@@ -249,8 +190,8 @@
 <div class="wrap kits-head">
 <div>
 <p class="eyebrow">Resources</p>
-<h2 class="h2">Library. <em>Pick one and try it.</em></h2>
-<p class="sec-lead">Step-by-step guides with prompts and commands to copy.</p>
+<h2 class="h2">Workbench. <em>What I use every day.</em></h2>
+<p class="sec-lead">Little things that help me do better work, ready for you to try.</p>
 </div>
 <a class="btn btn-ghost btn-sm" href="/library/">See all 35 guides <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </div>
@@ -399,7 +340,7 @@
 </a></li>
 </ul>
 </div>
-<p class="eyebrow kits-tag" aria-hidden="true">Library</p>
+<p class="eyebrow kits-tag" aria-hidden="true">Workbench</p>
 </div>
 </section>
 <section class="wwm" id="work-with-me">
@@ -497,7 +438,7 @@
 </div>
 <nav class="foot-col" aria-label="Footer">
 <h2 class="mono">Site</h2>
-<a href="/#work">Projects</a><a href="/library/">Library</a><a href="/#about">About</a>
+<a href="/projects/">Projects</a><a href="/library/">Workbench</a><a href="/#about">About</a>
 <a href="/#work-with-me">Say hello</a>
 </nav>
 <div class="foot-col">
