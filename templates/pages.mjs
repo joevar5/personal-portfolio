@@ -1,5 +1,5 @@
-import { projectsIntro } from "../content/site.mjs";
-import { entries, guides, render } from "./content.mjs";
+import { projectsIntro, resourcesIntro, site } from "../content/site.mjs";
+import { entries, guides, holds, library, render } from "./content.mjs";
 import { html, pad, raw } from "./html.mjs";
 import { cover, icon, kitTile, letter, page, ring } from "./layout.mjs";
 
@@ -9,27 +9,28 @@ ${inner}
 </div>
 </main>`;
 
-export const kitList = () => {
-  const kits = guides();
-  const topics = ["All", ...new Set(kits.map((kit) => kit.topic).filter(Boolean))];
-  const lead = "Step-by-step guides with prompts and commands to copy.";
+export const libraryList = () => {
+  const items = library();
+  const posts = items.some((item) => item.kind === "blog");
+  const topics = ["All", ...(posts ? ["Posts"] : []), ...new Set(items.map((item) => item.topic).filter(Boolean))];
+  const count = `${items.length} ${holds(items)}`;
   return page({
-    path: "/kits/",
-    title: "AI Builder Kit",
-    description: lead,
+    path: "/library/",
+    title: "Library",
+    description: resourcesIntro,
     scripts: ["kits"],
-    main: list(html`<p class="eyebrow">Resources · ${kits.length} guides</p>
-<h1 class="page-h1">AI Builder <em>Kit</em></h1>
-<p class="page-lead">${lead}</p>
+    main: list(html`<p class="eyebrow">Resources · ${count}</p>
+<h1 class="page-h1">The <em>Library</em></h1>
+<p class="page-lead">${resourcesIntro}</p>
 <div class="kit-tools">
 <div class="chips" role="group" aria-label="Filter by topic">${topics.map((topic, i) => html`<button type="button" aria-pressed="${String(i === 0)}">${topic}</button>`)}</div>
-<input class="search" type="search" aria-label="Search guides" placeholder="Search guides">
+<input class="search" type="search" aria-label="Search the library" placeholder="Search">
 </div>
-<p class="sr-only" role="status">${kits.length} guides</p>
-<ul class="kit-grid">${kits.map((kit) => html`
-<li data-topic="${kit.topic}">${kitTile(kit)}</li>`)}
+<p class="sr-only" role="status">${count}</p>
+<ul class="kit-grid">${items.map((item) => html`
+<li data-topic="${item.topic}" data-kind="${item.kind === "blog" ? "Posts" : "Guides"}">${kitTile(item)}</li>`)}
 </ul>
-<p class="kit-none" hidden>No guide matches that. Try another word.</p>`),
+<p class="kit-none" hidden>Nothing matches that. Try another word.</p>`),
   });
 };
 
@@ -53,21 +54,18 @@ ${project.image && html`<img src="${project.image}" alt="" width="1200" height="
   });
 };
 
-export const postList = () => {
-  const posts = entries("blog");
-  return page({
-    path: "/blog/",
-    title: "Blog",
-    description: "Posts, ideas and build notes.",
-    main: list(html`<p class="eyebrow">Blog</p>
-<h1 class="page-h1">Ideas and <em>build notes</em></h1>
-${posts.length
-  ? html`<ul class="posts">${posts.map((post) => html`
-<li><a href="/blog/${post.slug}/"><time class="mono" datetime="${post.date}">${post.date}</time><h3>${post.title}</h3><p>${post.summary}</p></a></li>`)}
-</ul>`
-  : html`<p class="posts-none">The first post is not out yet.</p>`}`),
-  });
-};
+// Sends visitors of an old address to the new one.
+export const moved = (to) => `${html`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url=${to}">
+<title>This page has moved</title>
+<link rel="canonical" href="${site.url}${to}">
+</head>
+<body><p>This page has moved. <a href="${to}">Go to the new page</a>.</p></body>
+</html>
+`}`;
 
 export const notFound = () =>
   page({
@@ -76,7 +74,7 @@ export const notFound = () =>
     description: "This page does not exist.",
     main: list(html`<p class="eyebrow">404</p>
 <h1 class="page-h1">This page is <em>not here</em></h1>
-<p class="page-lead">Try the <a href="/">home page</a> or the <a href="/kits/">guides</a>.</p>`),
+<p class="page-lead">Try the <a href="/">home page</a> or the <a href="/library/">library</a>.</p>`),
   });
 
 const contents = (parts, label) => html`<aside class="kp-rail">
@@ -96,7 +94,6 @@ const contents = (parts, label) => html`<aside class="kp-rail">
 </details>
 </aside>`;
 
-const sections = { kits: "AI Builder Kit", projects: "Projects", blog: "Blog" };
 const fact = (name, value) => html`<dl class="kp-facts"><div><dt>${name}</dt><dd>${value}</dd></div></dl>`;
 const outside = (cls, href, label) => html`<a class="btn ${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 
@@ -104,12 +101,13 @@ const outside = (cls, href, label) => html`<a class="btn ${cls}" href="${href}" 
 export function article(kind, entry) {
   const { body, parts } = render(entry.body);
   const guide = kind === "kits";
+  const [listHref, listName] = kind === "projects" ? ["/projects/", "Projects"] : ["/library/", "Library"];
   const kits = guide ? guides() : [];
   const related = kits
     .filter((kit) => kit.slug !== entry.slug)
     .sort((a, b) => Number(a.topic !== entry.topic) - Number(b.topic !== entry.topic) || Math.abs(a.n - entry.n) - Math.abs(b.n - entry.n))
     .slice(0, 3);
-  const kicker = guide ? [entry.topic, `Guide ${entry.n}`].filter(Boolean).join(" · ") : kind === "blog" ? "Blog" : entry.status;
+  const kicker = guide ? [entry.topic, `Guide ${entry.n}`].filter(Boolean).join(" · ") : kind === "blog" ? "Post" : entry.status;
   const hasContents = parts.length > 2;
 
   return page({
@@ -125,7 +123,7 @@ export function article(kind, entry) {
 <div class="kp-hero-copy">
 <nav class="kp-crumbs" aria-label="Breadcrumb"><ol>
 <li><a href="/">Home</a></li>
-<li><a href="/${kind}/">${sections[kind]}</a></li>
+<li><a href="${listHref}">${listName}</a></li>
 <li aria-current="page">${(guide && entry.key) || entry.title}</li>
 </ol></nav>
 ${kicker && html`<p class="kp-kicker"><span class="pulse" aria-hidden="true"></span>${kicker}</p>`}
@@ -155,7 +153,7 @@ ${related.length > 0 && html`<section class="kp-related" aria-labelledby="kp-rel
 <div class="wrap">
 <div class="kp-related-head">
 <div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
-<a class="btn btn-ghost" href="/kits/">See all ${kits.length} guides ${icon("arrow", "i")}</a>
+<a class="btn btn-ghost" href="/library/">Open the Library ${icon("arrow", "i")}</a>
 </div>
 <ul class="kit-grid kp-related-grid">${related.map((kit) => html`<li>${kitTile(kit)}</li>`)}</ul>
 </div>

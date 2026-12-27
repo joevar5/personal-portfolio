@@ -33,6 +33,7 @@ export function entries(kind) {
     .map((file) => ({ slug: file.slice(0, -3), ...frontMatter(readFileSync(join(dir, file), "utf8")) }))
     .filter(({ data }) => data.draft !== true)
     .map(({ slug, data, body }) => ({
+      kind,
       slug,
       body,
       order: Number(data.order ?? 999),
@@ -45,6 +46,17 @@ export function entries(kind) {
 
 // Guides, with the number on their cover: the first in the list has the highest.
 export const guides = () => entries("kits").map((kit, i, all) => ({ ...kit, tag: kit.key || kit.topic, n: all.length - i }));
+
+const day = (date, options) => date && new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC", ...options });
+
+// Posts, then guides, as cards. A post shows its date where a guide shows its number and time.
+export const library = () => [
+  ...entries("blog").map((post) => ({ ...post, tag: "Post", n: day(post.date), time: day(post.date, { year: "numeric" }) })),
+  ...guides(),
+];
+
+// What the library holds, in words.
+export const holds = (items) => (items.some((item) => item.kind === "blog") ? "guides and posts" : "guides");
 
 const slug = (s) => s.toLowerCase().replace(/&[a-z]+;/g, "").replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
 

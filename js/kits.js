@@ -1,4 +1,4 @@
-// The guides page: filter by topic and search.
+// The library page: filter by topic and search.
 const chips = document.querySelectorAll(".chips button");
 const search = document.querySelector(".search");
 const cards = document.querySelectorAll(".kit-grid > li");
@@ -8,11 +8,12 @@ function filter() {
   const words = search.value.trim().toLowerCase();
   let found = 0;
   cards.forEach((card) => {
-    const text = `${card.dataset.topic} ${card.textContent}`.toLowerCase();
-    card.hidden = !((topic === "All" || card.dataset.topic === topic) && text.includes(words));
+    const { topic: about, kind } = card.dataset;
+    const text = `${about} ${kind} ${card.textContent}`.toLowerCase();
+    card.hidden = !((["All", about, kind].includes(topic)) && text.includes(words));
     if (!card.hidden) found++;
   });
-  document.querySelector(".sr-only[role=status]").textContent = `${found} guides`;
+  document.querySelector(".sr-only[role=status]").textContent = `${found} found`;
   document.querySelector(".kit-none").hidden = found > 0;
 }
 

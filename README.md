@@ -1,6 +1,6 @@
 # Joel Varghese: portfolio
 
-A plain HTML, CSS and JavaScript site with projects, a blog and the AI Builder Kit. `scripts/build.mjs` turns the content and templates into finished pages in `dist/`.
+A plain HTML, CSS and JavaScript site with projects and a library of guides and posts. `scripts/build.mjs` turns the content and templates into finished pages in `dist/`.
 
 ```bash
 npm install
@@ -13,7 +13,7 @@ Needs Node 22 or newer. Use another port with `PORT=3520 npm run dev`.
 
 ## Publish something
 
-Add one Markdown file to `content/blog/`, `content/projects/` or `content/kits/`. The file name is the address.
+Add one Markdown file to `content/blog/`, `content/projects/` or `content/kits/`. The file name is the address. Posts (`blog`) and guides (`kits`) both appear as cards in the Library, posts first.
 
 ```
 ---
@@ -24,7 +24,17 @@ draft: false
 ---
 ```
 
-Guides can also set `topic`, `time`, `needs` (a list) and `own: true` (listed first). Projects can set `order`, `status`, `image`, `link` and `repo`.
+Posts and guides can also set `topic` (a filter button) and `art` (the cover drawing, a name from `covers` in `templates/drawings.mjs`). Guides can set `time`, `needs` (a list) and `own: true` (listed first). Projects can set `order`, `status`, `image`, `link` and `repo`.
+
+## Tell subscribers
+
+The Subscribe card adds people to Buttondown (`buttondown` in `content/site.mjs`). It needs no API key. Nothing is sent automatically, so for each release:
+
+1. Publish it first, so the link works.
+2. In Buttondown, open Emails and write a subject, a few lines and the link.
+3. Send yourself a test, then send it to everyone.
+
+Free for up to 100 subscribers. Automatic emails from `feed.xml` need the $9 a month plan, and the feed only has blog posts.
 
 ## Where things are
 
@@ -35,5 +45,7 @@ Guides can also set `topic`, `time`, `needs` (a list) and `own: true` (listed fi
 
 ## Before launch
 
+- The "Say hello" form only opens the visitor's email app. Connect it to a form service
+- Gradic, Millionfold, FlexFleet and TokenForge links show InfraDojo's "Ready for Phase" pop-up first. Fix that in InfraDojo
 - Build with the live address: `SITE_URL=https://example.com npm run build`
 - Upload `dist/`, and set `404.html` as the "not found" page

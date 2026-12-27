@@ -20,8 +20,7 @@ export const site = {
 
 export const nav = [
   { label: "Projects", href: "/#work" },
-  { label: "Blog", href: "/blog/" },
-  { label: "AI Builder Kit", href: "/kits/" },
+  { label: "Library", href: "/library/" },
   { label: "About", href: "/#about" },
 ];
 

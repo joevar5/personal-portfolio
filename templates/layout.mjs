@@ -4,20 +4,20 @@ import { html, raw } from "./html.mjs";
 
 export const icon = (name, cls) => html`<svg${cls && html` class="${cls}"`} viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${raw(icons[name])}</svg>`;
 
+// The logo: a lamp and three tiles that settle into a J.
 export const ring = (cls = "") => html`<svg class="ring ${cls}" viewBox="0 0 64 64" aria-hidden="true">
-<g fill="none" stroke="currentColor" stroke-width="3.8">${Array.from({ length: 8 }, (_, d) => html`<path class="ring-door" pathLength="1" style="--d:${d}" d="M28.8 17V8.5a3.2 3.2 0 0 1 6.4 0V17"></path>`)}</g>
-<circle class="ring-halo" cx="32" cy="32" r="6.5"></circle><circle class="ring-lamp" cx="32" cy="32" r="6.5"></circle>
+<circle class="ring-lamp" cx="17" cy="17" r="13"></circle>${["M33 3h28v28H33z", "M33 33h28a28 28 0 0 1-28 28z", "M31 33v28a28 28 0 0 1-28-28z"].map((d, i) => html`<path class="ring-tile" style="--i:${i}" d="${d}"></path>`)}
 </svg>`;
 
-export const cover = ({ title, tag, art, n }, cls = "") => html`<span class="kit-cover kc-v${n % 3} ${cls}" aria-hidden="true">
+export const cover = ({ title, tag, art, n }, cls = "") => html`<span class="kit-cover kc-v${(Number(n) || title.length) % 3} ${cls}" aria-hidden="true">
 <span class="kit-title">${title}</span>
 <svg class="kit-art" viewBox="0 0 480 344">${raw(covers[art] ?? covers.page)}</svg>
-<span class="kit-foot mono">${ring()} ${tag} <b>${n}</b></span>
+<span class="kit-foot mono">${ring()} ${tag} ${n && html`<b>${n}</b>`}</span>
 </span>`;
 
-export const kitTile = (kit) => html`<a class="kit-tile" href="/kits/${kit.slug}/">
+export const kitTile = (kit) => html`<a class="kit-tile" href="/${kit.kind}/${kit.slug}/">
 ${cover(kit)}
-<span class="kit-kw">${kit.tag}</span>
+<span class="kit-kw">${kit.tag}${kit.kind === "blog" && kit.time && html` · ${kit.time}`}</span>
 <strong>${kit.title}</strong>
 <span class="kit-sum">${kit.summary}</span>
 </a>`;

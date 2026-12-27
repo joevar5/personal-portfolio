@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { before, test } from "node:test";
 import { contact } from "../content/site.mjs";
 import { frontMatter, render } from "../templates/content.mjs";
+import { kitTile } from "../templates/layout.mjs";
 
 const root = join(import.meta.dirname, "..");
 const dist = join(root, "dist");
@@ -42,6 +43,20 @@ test("drafts are not published and everything else is", () => {
       assert.equal(`${kind}/${file.slice(0, -3)}/index.html` in pages, data.draft !== true, `${kind}/${file}`);
     }
   }
+});
+
+test("the library has every published post and guide, and the old lists lead to it", () => {
+  for (const file of Object.keys(pages).filter((f) => /^(blog|kits)\/.+\/index\.html$/.test(f))) {
+    assert.ok(pages["library/index.html"].includes(`href="/${file.replace("index.html", "")}"`), file);
+  }
+  for (const old of ["blog", "kits"]) assert.match(pages[`${old}/index.html`], /http-equiv="refresh" content="0; url=\/library\/"/);
+});
+
+test("a post card links to the post and shows its date", () => {
+  const card = String(kitTile({ kind: "blog", slug: "hi", title: "Hello", tag: "Post", n: "27 Dec", time: "27 Dec 2026" }));
+  assert.match(card, /href="\/blog\/hi\/"/);
+  assert.match(card, /kc-v[012] /);
+  assert.match(card, /<b>27 Dec<\/b>[\s\S]*Post · 27 Dec 2026/);
 });
 
 test("links, section links, pictures, styles and scripts all lead somewhere", () => {

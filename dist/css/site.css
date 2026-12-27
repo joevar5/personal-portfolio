@@ -136,44 +136,22 @@ button { cursor: pointer; }
 .btn-sm { min-height: 44px; padding: 10px 16px; font-size: 14px; }
 .btn-lg { min-height: 60px; padding: 18px 30px; font-size: 17px; }
 
-/* ---------- Ring of eight doors ---------- */
+/* ---------- Logo: turning tiles ---------- */
 
 .ring { width: 100%; height: auto; overflow: visible; }
-.ring-door, .ring-lamp, .ring-halo { transform-origin: 32px 32px; }
-.ring-door { transform: rotate(calc(var(--d) * 45deg)); }
+.ring-lamp, .ring-tile { transform-box: fill-box; transform-origin: center; }
 .ring-lamp { fill: var(--glow); }
-.ring-halo { fill: none; stroke: var(--glow); opacity: 0; vector-effect: non-scaling-stroke; }
+.ring-tile { fill: currentColor; }
 @media (prefers-reduced-motion: no-preference) {
-  .ring-lamp { animation: lamp-idle 3s ease-in-out infinite; }
   .loader {
-    .ring-door { stroke-dasharray: 1.02; animation: door-fan calc(0.3s + var(--d) * 40ms) var(--settle) 0.35s both; }
-    .ring-door:first-child { animation: door-draw 0.35s var(--reveal) both; }
+    .ring-tile { animation: tile-in 0.9s calc(0.1s + var(--i) * 0.12s) var(--settle) both; }
     .ring-lamp { animation: lamp-pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) 0.75s both; }
-    .ring-halo { animation: lamp-halo 0.6s ease-out 0.9s both; }
   }
-  .ring-loop {
-    .ring-door:not(:first-child) { animation: loop-fan 6.5s var(--settle) infinite; }
-    .ring-lamp { animation: loop-lamp 6.5s ease-in-out infinite; }
-  }
+  .ring-loop .ring-tile { animation: tile-turn 6s calc(var(--i) * 0.18s) cubic-bezier(0.65, 0, 0.35, 1) infinite; }
 }
-@keyframes door-draw { from { stroke-dashoffset: 1.02px; } to { stroke-dashoffset: 0; } }
-@keyframes door-fan { from { opacity: 0; transform: rotate(0); } 12% { opacity: 1; } }
+@keyframes tile-in { from { opacity: 0; transform: rotate(-270deg) scale(0.3); } }
+@keyframes tile-turn { 0%, 50% { transform: none; } 64%, 78% { transform: rotate(180deg); } 92%, 100% { transform: rotate(360deg); } }
 @keyframes lamp-pop { from { transform: scale(0); } }
-@keyframes lamp-idle { 50% { transform: scale(1.09); } }
-@keyframes lamp-halo { from { opacity: 0.9; } to { opacity: 0; transform: scale(4.4); } }
-@keyframes loop-fan {
-  0%, 8% { opacity: 0; transform: rotate(0); }
-  10% { opacity: 1; transform: rotate(0); }
-  27%, 84% { opacity: 1; transform: rotate(calc(var(--d) * 45deg)); }
-  93% { opacity: 1; transform: rotate(0); }
-  94%, 100% { opacity: 0; transform: rotate(0); }
-}
-@keyframes loop-lamp {
-  0%, 27%, 88%, 100% { transform: scale(0); }
-  33% { transform: scale(1.16); }
-  37%, 80% { transform: scale(1); }
-  58% { transform: scale(1.09); }
-}
 
 /* ---------- Loading screen (home) ---------- */
 
@@ -481,7 +459,7 @@ html:not(.js) {
   padding: 92px 0 80px;
   border-radius: 32px 32px 0 0;
   .wrap { max-width: 1320px; }
-  canvas { display: block; order: -1; width: 100%; aspect-ratio: 4 / 3; }
+  canvas { display: block; order: -1; width: 100%; aspect-ratio: 4 / 3; max-height: 76svh; }
   & + .floor { margin-top: -32px; }
 }
 .floor-grid { display: grid; gap: 26px; }
@@ -1255,16 +1233,10 @@ main.lists { background: var(--paper); }
   color: var(--dusk-3);
   font-size: 11.5px;
 }
-.panel h2, .posts h3 { font: 600 24px/1.15 var(--display); letter-spacing: -0.025em; }
-.panel p, .posts p { max-width: 58ch; color: var(--ash); font-size: 15.5px; }
+.panel h2 { font: 600 24px/1.15 var(--display); letter-spacing: -0.025em; }
+.panel p { max-width: 58ch; color: var(--ash); font-size: 15.5px; }
 @media (min-width: 760px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-.posts { margin-top: 36px; }
-.posts li { border-top: 1px solid var(--mortar); }
-.posts a { display: grid; gap: 8px; padding-block: 28px; color: var(--ink); text-decoration: none; }
-.posts time { color: var(--dusk-4); }
-.posts a:hover h3 { color: var(--dusk-4); }
-.posts-none { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--mortar); color: var(--ash); }
 .kit-none { margin-top: 24px; }
 [hidden], html:not(.js) .kit-tools { display: none !important; }

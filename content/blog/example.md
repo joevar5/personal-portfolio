@@ -2,6 +2,8 @@
 title: "Example post"
 summary: "Copy this file, rename it, and set draft to false."
 date: 2026-12-27
+topic: "Coding agents"
+art: "page"
 draft: true
 ---
 

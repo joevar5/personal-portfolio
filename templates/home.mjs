@@ -1,5 +1,5 @@
 import { about, brands, brandsIntro, contact, projects, resourcesIntro, sideProjects, site } from "../content/site.mjs";
-import { guides } from "./content.mjs";
+import { holds, library } from "./content.mjs";
 import { html, pad } from "./html.mjs";
 import { cover, icon, letter, page, ring } from "./layout.mjs";
 
@@ -131,21 +131,21 @@ const resources = (kits) => html`<section class="scene scene-kits" id="resources
 <div class="wrap kits-head">
 <div>
 <p class="eyebrow">Resources</p>
-<h2 class="h2">AI Builder Kit. <em>Pick one and try it.</em></h2>
+<h2 class="h2">Library. <em>Pick one and try it.</em></h2>
 <p class="sec-lead">${resourcesIntro}</p>
 </div>
-<a class="btn btn-ghost btn-sm" href="/kits/">See all ${kits.length} guides ${icon("arrow", "i")}</a>
+<a class="btn btn-ghost btn-sm" href="/library/">See all ${kits.length} ${holds(kits)} ${icon("arrow", "i")}</a>
 </div>
 <div class="kits-view">
 <ul class="kits-ring">
-<li class="kits-count" aria-hidden="true"><span class="kits-num" data-to="${kits.length}">${kits.length}</span><span class="mono kits-label">guides so far</span></li>${kits.slice(0, 14).map((kit) => html`
-<li class="kit"><a href="/kits/${kit.slug}/">
+<li class="kits-count" aria-hidden="true"><span class="kits-num" data-to="${kits.length}">${kits.length}</span><span class="mono kits-label">${holds(kits)} so far</span></li>${kits.slice(0, 14).map((kit) => html`
+<li class="kit"><a href="/${kit.kind}/${kit.slug}/">
 ${cover(kit)}
-<span class="kit-cap"><span class="mono">${kit.tag} · ${kit.time}</span><strong>${kit.title}</strong></span>
+<span class="kit-cap"><span class="mono">${[kit.tag, kit.time].filter(Boolean).join(" · ")}</span><strong>${kit.title}</strong></span>
 </a></li>`)}
 </ul>
 </div>
-<p class="eyebrow kits-tag" aria-hidden="true">AI Builder Kit</p>
+<p class="eyebrow kits-tag" aria-hidden="true">Library</p>
 </div>
 </section>`;
 
@@ -214,7 +214,7 @@ ${hero}
 ${aboutSection}
 ${work}
 ${sides}
-${resources(guides())}
+${resources(library())}
 ${contactSection}
 </main>`,
   });
