@@ -56,9 +56,22 @@ export const howPanels = (list) => html`${list.map((p) => html`<dialog class="ho
 </dialog>
 `)}`;
 
-// The first three projects. The rest are on the Projects page.
+const infraDojo = entries("projects").find((p) => p.slug === "infradojo");
+const dojo = html`
+<article class="floor" id="infradojo" data-tone="dojo">
+<div class="wrap floor-grid">
+<div>
+<h2 class="floor-name">${infraDojo.title}</h2>
+<p class="floor-hook">${infraDojo.summary}</p>
+<p class="floor-btns">${outside("btn-tone", infraDojo.link, `Open ${infraDojo.title}`)}</p>
+</div>
+<a class="floor-shot" href="${infraDojo.link}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${infraDojo.image}" alt="" width="1200" height="750"></a>
+</div>
+</article>`;
+
+// InfraDojo, then the first three projects. The rest are on the Projects page.
 const featured = projects.slice(0, 3);
-const work = html`<section class="floors" id="work" aria-label="Projects">${featured.map((p) => html`
+const work = html`<section class="floors" id="work" aria-label="Projects">${dojo}${featured.map((p) => html`
 <article class="floor" data-tone="${p.scene}">
 <div class="wrap floor-grid">
 <div>
@@ -76,18 +89,6 @@ ${tags(p.skills)}
 </section>
 <div class="floors-more" data-tone="${featured.at(-1).scene}"><a class="btn btn-tone btn-lg" href="/projects/">See all projects ${icon("arrow", "i")}</a></div>
 ${howPanels(featured)}`;
-
-const infraDojo = entries("projects").find((p) => p.slug === "infradojo");
-const dojo = html`<section class="dojo" id="infradojo" aria-labelledby="infradojo-t">
-<div class="wrap dojo-grid">
-<a class="dojo-shot" href="${infraDojo.link}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${infraDojo.image}" alt="" width="1200" height="750" loading="lazy"></a>
-<div data-rise>
-<h2 class="dojo-h" id="infradojo-t">${infraDojo.title}</h2>
-<p class="sec-lead on-dark">${infraDojo.summary}</p>
-<p class="floor-btns">${outside("btn-open", infraDojo.link, `Open ${infraDojo.title}`)}<a class="btn btn-ghost on-dark" href="/projects/infradojo/">Read more<span class="sr-only">: ${infraDojo.title}</span></a></p>
-</div>
-</div>
-</section>`;
 
 const logo = (brand) => (brand.logo ? html`<img src="${brand.logo}" alt="" loading="lazy">` : brand.name[0]);
 // Hidden for now. To show it again, put ${record} back in home() below.
@@ -206,7 +207,6 @@ export const home = () =>
 ${hero}
 ${aboutSection}
 ${work}
-${dojo}
 ${resources(library())}
 ${contactSection}
 </main>`,

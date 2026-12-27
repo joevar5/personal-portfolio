@@ -58,7 +58,8 @@ test("the projects map has every project, and its roads join projects that exist
   const files = Object.keys(pages).filter((f) => /^projects\/.+\/index\.html$/.test(f)).map((f) => f.split("/")[1]);
   assert.deepEqual([...ids].sort(), [...projects.map((p) => p.scene), ...files].sort());
   for (const id of [...projectMap.order, ...projectMap.roads.flatMap(([from, to]) => [from, to])]) assert.ok(ids.includes(id), id);
-  for (const slug of files) assert.ok(map.includes(`href="/projects/${slug}/"`), slug);
+  for (const slug of files) assert.equal(map.includes(`href="/projects/${slug}/"`), slug !== "infradojo", slug);
+  assert.match(pages["projects/infradojo/index.html"], /url=\/projects\/"/);
   assert.doesNotMatch(map, /<p class="d">\s*#/);
 });
 
@@ -66,7 +67,8 @@ test("the home page shows three projects and a button to all of them", () => {
   const home = pages["index.html"];
   assert.deepEqual([...home.matchAll(/data-how="([^"]+)"/g)].map((m) => m[1]), projects.slice(0, 3).map((p) => p.scene));
   assert.match(home, /class="btn[^"]*" href="\/projects\/">See all projects/);
-  assert.match(home, /id="infradojo"/);
+  assert.ok(home.indexOf('id="infradojo"') > 0 && home.indexOf('id="infradojo"') < home.indexOf('data-tone="gradic"'));
+  assert.ok(!home.includes("/projects/infradojo/"));
   assert.doesNotMatch(home, /JSON Trace|Timebox/);
 });
 

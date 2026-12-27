@@ -24,7 +24,7 @@ draft: false
 ---
 ```
 
-Posts and guides can also set `topic` (a filter button) and `art` (the cover drawing, a name from `covers` in `templates/drawings.mjs`). Guides can set `time`, `needs` (a list) and `own: true` (listed first). Projects can set `order`, `status`, `image`, `link` and `repo`.
+Posts and guides can also set `topic` (a filter button) and `art` (the cover drawing, a name from `covers` in `templates/drawings.mjs`). Guides can set `time`, `needs` (a list) and `own: true` (listed first). Projects can set `order`, `status`, `image`, `link` and `repo`, or `page: false` for a project that has no page of its own.
 
 A new project appears on the map at `/projects/`, after the others. To move it or give it a named road, change `projectMap` in `content/site.mjs`. The six main projects are in `projects` in the same file.
 

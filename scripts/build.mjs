@@ -26,7 +26,7 @@ function build() {
     "/404.html": notFound(),
   };
   for (const kit of guides()) pages[`/kits/${kit.slug}/`] = article("kits", kit);
-  for (const project of entries("projects")) pages[`/projects/${project.slug}/`] = article("projects", project);
+  for (const project of entries("projects")) pages[`/projects/${project.slug}/`] = project.page ? article("projects", project) : moved("/projects/");
   for (const post of posts) pages[`/blog/${post.slug}/`] = article("blog", post);
 
   const items = posts.map((p) => {

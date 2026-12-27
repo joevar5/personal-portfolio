@@ -73,7 +73,7 @@ ${group("Side projects", (p) => p.tone === "side")}
 <h2>${p.name}</h2>
 ${p.users && html`<p class="h">${p.users}+ people use it</p>`}
 <p class="d">${p.text}</p>
-<p class="floor-btns">${p.link && outside("btn-tone", p.link, `Open ${p.name}`)}<a class="btn btn-line" href="/projects/${p.slug}/">Read more${also(p.name)}</a></p>`
+<p class="floor-btns">${p.link && outside("btn-tone", p.link, `Open ${p.name}`)}${p.page && html`<a class="btn btn-line" href="/projects/${p.slug}/">Read more${also(p.name)}</a>`}</p>`
     : html`<p class="k">${p.kind}</p>
 <h2>${p.name}</h2>
 <p class="h">${p.hook}</p>

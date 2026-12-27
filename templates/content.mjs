@@ -39,6 +39,7 @@ export function entries(kind) {
       order: Number(data.order ?? 999),
       needs: Array.isArray(data.needs) ? data.needs.map(String) : [],
       own: data.own === true,
+      page: data.page !== false,
       ...Object.fromEntries(["title", "summary", "date", "key", "art", "topic", "time", "status", "image", "link", "repo"].map((k) => [k, text(data[k])])),
     }))
     .sort((a, b) => Number(b.own) - Number(a.own) || a.order - b.order || b.date.localeCompare(a.date));

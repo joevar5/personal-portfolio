@@ -3,6 +3,7 @@ title: "InfraDojo"
 summary: "A free, open-source path into AI infrastructure that you learn by playing: incidents, labs, system design and cheat decks."
 order: 1
 status: "Live"
+page: false
 image: "/images/infradojo.jpg"
 link: "https://infradojo.joel-varghese.top/"
 repo: "https://github.com/joevar5/ML-Nexus-Resource-Hub"

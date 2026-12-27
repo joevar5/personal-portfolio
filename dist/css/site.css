@@ -425,6 +425,7 @@ html:not(.js) {
 /* ---------- Projects: one full screen each ---------- */
 
 [data-tone] { background: var(--bg); color: var(--fg); }
+[data-tone="dojo"] { --bg: var(--dusk-0); --fg: #eceff3; --soft: #c4d3e6; --line: #ffffff40; --btn: #ffb94d; --btn-fg: #0b1a30; }
 [data-tone="gradic"] { --bg: #17406f; --fg: #eceff3; --soft: #d3e0ef; --line: #ffffff4d; --btn: #ffb94d; --btn-fg: #0b1a30; }
 [data-tone="swarm"] { --bg: #9c3d22; --fg: #fff4ee; --soft: #ffe1d6; --line: #ffffff59; --btn: #fff4ee; --btn-fg: #5a1d0d; }
 [data-tone="million"] { --bg: #071a33; --fg: #eceff3; --soft: #c4d3e6; --line: #ffffff40; --btn: #ffb94d; --btn-fg: #0b1a30; }
@@ -453,6 +454,14 @@ html:not(.js) {
 }
 .floors-more { position: relative; z-index: 3; padding: 8px 24px 80px; text-align: center; }
 .floor-grid { display: grid; gap: 26px; }
+.floor-shot {
+  display: block;
+  order: -1;
+  border-radius: 24px;
+  overflow: hidden;
+  img { display: block; width: 100%; height: auto; transition: transform 0.7s var(--settle); }
+  &:hover img { transform: scale(1.03); }
+}
 .floor-kind { color: var(--soft); font-size: 16px; font-weight: 600; }
 .floor-name { margin-top: 6px; font: 600 clamp(52px, 8.4vw, 124px) / 0.92 var(--display); letter-spacing: -0.05em; }
 .floor-hook { margin-top: 14px; font: 600 clamp(23px, 2.1vw, 31px) / 1.12 var(--display); letter-spacing: -0.035em; text-wrap: balance; }
@@ -460,6 +469,7 @@ html:not(.js) {
 .floor-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 @media (min-width: 900px) {
   .floor { display: grid; align-items: center; min-height: max(100svh, 700px); padding: 76px 0 30px; canvas { order: 0; height: min(76svh, 680px); aspect-ratio: auto; } }
+  .floor-shot { order: 0; }
   .floor-grid { grid-template-columns: 0.86fr 1.14fr; align-items: center; gap: 56px; }
   .floor-name { font-size: clamp(64px, min(7.6vw, 14svh), 118px); }
   .floor-did { font-size: 16px; }
@@ -486,20 +496,6 @@ html:not(.js) {
 }
 .how-close { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 50%; background: none; color: inherit; font-size: 26px; line-height: 1; }
 @media (min-width: 600px) { .how li { grid-template-columns: 13rem 1fr; align-items: baseline; gap: 20px; } }
-
-/* ---------- InfraDojo ---------- */
-
-.dojo { position: relative; z-index: 3; padding-block: clamp(72px, 10vw, 130px); background: var(--dusk-0); color: var(--dusk-8); }
-.dojo-h { color: var(--chalk); font: 600 clamp(44px, 5.4vw, 76px) / 1.02 var(--display); letter-spacing: -0.035em; }
-.dojo-grid { display: grid; gap: 32px; }
-.dojo-shot {
-  display: block;
-  border-radius: 24px;
-  overflow: hidden;
-  img { display: block; width: 100%; height: auto; transition: transform 0.7s var(--settle); }
-  &:hover img { transform: scale(1.03); }
-}
-@media (min-width: 900px) { .dojo-grid { grid-template-columns: 1.14fr 0.86fr; align-items: center; gap: 56px; } }
 
 /* ---------- Brands: 3D pile of plates ---------- */
 
