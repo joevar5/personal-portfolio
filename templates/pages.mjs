@@ -1,4 +1,4 @@
-import { workIntro } from "../content/site.mjs";
+import { projectsIntro } from "../content/site.mjs";
 import { entries, guides, render } from "./content.mjs";
 import { html, pad, raw } from "./html.mjs";
 import { cover, icon, kitTile, letter, page, ring } from "./layout.mjs";
@@ -41,12 +41,12 @@ export const projectList = () => {
     description: "Things Joel has built that you can try.",
     main: list(html`<p class="eyebrow">Work · ${projects.length} projects</p>
 <h1 class="page-h1">Things you can <em>try</em></h1>
-<p class="page-lead">${workIntro}</p>
+<p class="page-lead">${projectsIntro}</p>
 <ul class="shots">${projects.map((project) => html`
 <li class="panel"><a href="/projects/${project.slug}/">
 ${project.image && html`<img src="${project.image}" alt="" width="1200" height="750">`}
 <span class="mono">${project.status}</span>
-<h3>${project.title}</h3>
+<h2>${project.title}</h2>
 <p>${project.summary}</p>
 </a></li>`)}
 </ul>`),
@@ -166,7 +166,7 @@ ${related.length > 0 && html`<section class="kp-related" aria-labelledby="kp-rel
 ${ring("kp-wwm-ring ring-loop")}
 <p class="eyebrow on-dark">Contact</p>
 <h2 class="kp-cta-t">Tell me what you are <em>building.</em></h2>
-<div class="kp-cta-row"><a class="btn btn-open btn-lg" href="/#work-with-me">Say hello ${icon("arrow", "i")}</a><a class="kp-cta-link" href="/#doors">What I build</a></div>
+<div class="kp-cta-row"><a class="btn btn-open btn-lg" href="/#work-with-me">Say hello ${icon("arrow", "i")}</a><a class="kp-cta-link" href="/#work">See my projects</a></div>
 </div>
 <div class="kp-cta kp-sub">
 <p class="eyebrow on-dark">Subscribe</p>

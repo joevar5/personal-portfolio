@@ -1,8 +1,13 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
-import { frontMatter } from "./lib/front-matter.ts";
-import { render } from "./lib/markdown.ts";
+import { execFileSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { before, test } from "node:test";
+import { contact } from "../content/site.mjs";
+import { frontMatter, render } from "../templates/content.mjs";
+
+const root = join(import.meta.dirname, "..");
+const dist = join(root, "dist");
 
 test("front matter reads JSON and plain values", () => {
   const { data, body } = frontMatter('---\ntitle: "A: b"\nneeds: ["x"]\ndate: 2026-12-27\n---\nHi');
@@ -11,16 +16,52 @@ test("front matter reads JSON and plain values", () => {
 });
 
 test("markdown does not let raw HTML or script links through", () => {
-  const html = render('<script>alert(1)</script>\n\n[x](javascript:alert(1)) <img src=x onerror=a>');
-  assert.doesNotMatch(html, /<script|javascript:|<img/);
+  const { body } = render('<script>alert(1)</script>\n\n[x](javascript:alert(1)) <img src=x onerror=a>');
+  assert.doesNotMatch(body, /<script|javascript:|<img/);
 });
 
 test("every content file has a title and summary", () => {
   for (const kind of ["blog", "projects", "kits"]) {
-    const dir = new URL(`../content/${kind}/`, import.meta.url);
-    for (const file of readdirSync(dir).filter((f) => f.endsWith(".md"))) {
-      const { data } = frontMatter(readFileSync(new URL(file, dir), "utf8"));
+    for (const file of readdirSync(join(root, "content", kind)).filter((f) => f.endsWith(".md"))) {
+      const { data } = frontMatter(readFileSync(join(root, "content", kind, file), "utf8"));
       assert.ok(data.title && data.summary, `${kind}/${file}`);
     }
   }
+});
+
+let pages;
+before(() => {
+  execFileSync(process.execPath, [join(root, "scripts/build.mjs")]);
+  pages = Object.fromEntries(readdirSync(dist, { recursive: true }).filter((f) => f.endsWith(".html")).map((f) => [f, readFileSync(join(dist, f), "utf8")]));
+});
+
+test("drafts are not published and everything else is", () => {
+  for (const kind of ["blog", "projects", "kits"]) {
+    for (const file of readdirSync(join(root, "content", kind)).filter((f) => f.endsWith(".md"))) {
+      const { data } = frontMatter(readFileSync(join(root, "content", kind, file), "utf8"));
+      assert.equal(`${kind}/${file.slice(0, -3)}/index.html` in pages, data.draft !== true, `${kind}/${file}`);
+    }
+  }
+});
+
+test("links, section links, pictures, styles and scripts all lead somewhere", () => {
+  const broken = [];
+  for (const [file, text] of Object.entries(pages)) {
+    for (const [, link] of text.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      // "#top" works in every browser without an element of that name.
+      if (!/^[/#]/.test(link) || link === "#top") continue;
+      const [path, hash] = link.split("#");
+      const target = path === "" ? file : path.endsWith("/") ? `${path.slice(1)}index.html` : path.slice(1);
+      if (!existsSync(join(dist, target)) || (hash && !pages[target]?.includes(`id="${hash}"`))) broken.push(`${file}: ${link}`);
+    }
+  }
+  assert.deepEqual(broken, []);
+});
+
+test("no page prints a missing value", () => {
+  for (const [file, text] of Object.entries(pages)) assert.doesNotMatch(text.replace(/<pre>[\s\S]*?<\/pre>/g, ""), /\[object Object\]|="undefined"|>undefined</, file);
+});
+
+test("the rolling words in the contact form have five options each, as the CSS animation expects", () => {
+  assert.deepEqual([contact.runs.length, contact.wants.length], [5, 5]);
 });

@@ -1,100 +1,103 @@
-import { about, brands, brandsIntro, contact, doors, orbitText, resourcesIntro, site, workIntro } from "../content/site.mjs";
-import { entries, guides } from "./content.mjs";
+import { about, brands, brandsIntro, contact, projects, resourcesIntro, sideProjects, site } from "../content/site.mjs";
+import { guides } from "./content.mjs";
 import { html, pad } from "./html.mjs";
 import { cover, icon, letter, page, ring } from "./layout.mjs";
-import { week } from "./week.mjs";
 
 const hero = html`<header class="scene scene-hero" id="top">
 <div class="stage">
-<div class="hero-glow" aria-hidden="true"></div>
+<canvas class="hero-art" role="img" aria-label="A row of small robots on a workshop line. Each one is given knowledge, tools, tests, safety and infrastructure, then rolls out through a door marked Live."></canvas>
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<p class="eyebrow on-dark intro"><span class="pulse" aria-hidden="true"></span>${site.name} / ${site.role}</p>
-<h1 class="hero-title"><span class="line"><span>Ship AI.</span></span> <span class="line"><span>Keep it <em>safe.</em></span></span></h1>
-<p class="hero-lead intro">${site.headline} I build the retrieval, agents, evaluation and serving around the model.</p>
+<p class="eyebrow on-dark intro"><span class="pulse" aria-hidden="true"></span>${site.role}</p>
+<h1 class="hero-title"><span class="line"><span>I get AI</span></span> <span class="line"><span>ready for</span></span> <span class="line"><span><em>work.</em></span></span></h1>
+<p class="hero-lead intro">${site.headline}</p>
 <div class="hero-ctas intro">
-<a class="btn btn-open" href="/projects/">See projects ${icon("arrow", "i")}</a>
-<a class="btn btn-ghost on-dark" href="#doors">What I build</a>
+<a class="btn btn-open" href="#work">See projects ${icon("arrow", "i")}</a>
+<a class="btn btn-ghost on-dark" href="#about">About me</a>
 </div>
 </div>
-<div class="hero-ring" aria-hidden="true">${ring("ring-hero")}</div>
 </div>
 <p class="hero-hint intro" aria-hidden="true"><span class="hint-line"></span>Scroll</p>
+<button class="hero-pause" type="button" aria-label="Pause the animation" hidden></button>
 </div>
 </header>`;
 
-const weekScene = html`<section class="scene scene-week" id="week" data-enter aria-label="The 168 hours of a week">
+const outside = (cls, href, label) => html`<a class="btn ${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+const tags = (list) => html`<ul class="tags">${list.map((tag) => html`<li>${tag}</li>`)}</ul>`;
+
+const aboutSection = html`<section class="scene scene-about" id="about" data-enter aria-labelledby="about-t">
 <div class="stage">
-<div class="wrap week-grid">
-<div class="week-copy">
-<p class="eyebrow on-dark">The week, hour by hour</p>
-<div class="week-steps">
-<p class="week-step">A week has <b>168</b> hours.</p>
-<p class="week-step">A working week covers about <b>60</b> of them.</p>
-<p class="week-step">A model in production still answers in the other <b>108</b>.</p>
-<p class="week-step">I build what holds up for all <b>168</b>.</p>
+<div class="wrap pass-grid">
+<div class="pass-hang">
+<span class="pass-strap" aria-hidden="true"></span><span class="pass-clip" aria-hidden="true"></span>
+<button class="pass" type="button" aria-pressed="false" aria-label="Turn the pass over to see my skills">
+<span class="pass-in">
+<span class="pass-side"><span class="pass-slot"></span><span class="pass-photo"><img src="${site.photo}" alt="" width="1800" height="1964"></span><span class="pass-name"><b>${site.firstName}</b>${site.role}</span></span>
+<span class="pass-side pass-back"><b>What I bring to your team</b>${about.skills.map(([name, list]) => html`<span><strong>${name}</strong>${list}</span>`)}</span>
+</span>
+</button>
 </div>
-<p class="week-count" aria-hidden="true"><span class="week-num">168</span>/ 168 hours covered</p>
-</div>
-<div class="week-board" aria-hidden="true">
-<div class="week-windows">${week.map((hour) => (hour.open ? html`<span class="win win-open"></span>` : html`<span class="win win-shut" data-rank="${hour.rank}"></span>`))}</div>
-<div class="week-legend">
-<span><i class="dot-open"></i> Someone watching</span>
-<span><i class="dot-on"></i> Systems running</span>
-<span class="week-days">Mon to Sun, midnight to midnight</span>
-</div>
+<div>
+<p class="sr-only">${site.name}, smiling in front of the Golden Gate Bridge. Skills: ${about.skills.map(([name, list]) => `${name}: ${list}.`).join(" ")}</p>
+<h2 class="pass-h" id="about-t">AI is easy to demo. <em>I keep it running.</em></h2>
+<dl class="pass-what"><div><dt>What I do</dt><dd>${about.does}</dd></div><div><dt>Why it helps you</dt><dd>${about.helps}</dd></div></dl>
+<ul class="pass-facts">${about.facts.map((fact) => html`<li><b>${fact.title}</b>${fact.body}</li>`)}</ul>
+<p class="pass-tip">Tap the pass to see my skills.</p>
 </div>
 </div>
 </div>
 </section>`;
 
-const doorsScene = html`<section class="scene scene-doors" id="doors" data-enter>
-<div class="stage">
-<div class="wrap doors-grid">
-<div class="doors-head">
-<p class="eyebrow">What I build</p>
-<h2 class="h2">Eight doors into <em>what I build.</em></h2>
+const work = html`<section class="floors" id="work" aria-label="Projects">${projects.map((p) => html`
+<article class="floor" data-tone="${p.scene}">
+<div class="wrap floor-grid">
+<div>
+<p class="floor-kind">${p.kind}</p>
+<h2 class="floor-name">${p.name}</h2>
+<p class="floor-hook">${p.hook}</p>
+<p class="floor-did"><b>The problem</b>${p.problem}</p>
+<p class="floor-did"><b>What I did</b>${p.did}</p>
+${tags(p.skills)}
+<p class="floor-btns">${outside("btn-tone", p.link, html`View project<span class="sr-only">: ${p.name}</span>`)}<button class="btn btn-line" type="button" data-how="${p.scene}">How it works<span class="sr-only">: ${p.name}</span></button></p>
 </div>
-<div class="doors-ring" aria-hidden="true">
-<div class="doors-ring-turn">${ring()}</div>
-<div class="doors-index"><span class="doors-now">01</span>/ ${pad(doors.length)}</div>
-</div>
-<ol class="doors-list">${doors.map((door, i) => html`
-<li class="door-panel">
-<div class="door-panel-top"><span class="door-icon">${icon(door.icon)}</span><span class="mono door-no">Door ${pad(i + 1)}</span></div>
-<h3 class="h3">${door.title}</h3>
-<p class="door-body">${door.body}</p>
-<p class="door-after"><span class="mono">Where to see it</span><span>${door.example}</span></p>
-</li>`)}
-</ol>
-<div class="doors-ticks" aria-hidden="true">${doors.map(() => html`<span class="doors-tick"></span>`)}</div>
-</div>
-</div>
-</section>`;
-
-const themes = ["gold", "indigo", "cafe", "red", "purple"];
-const workIcons = ["browser", "flow", "calendar", "posts", "spark"];
-const work = (projects) => html`<section class="work" id="work">
-<div class="wrap">
-<div class="sec-head" data-rise>
-<p class="eyebrow on-dark">Work</p>
-<h2 class="h2 on-dark">Things you can <em>try.</em></h2>
-<p class="sec-lead on-dark">${workIntro}</p>
-</div>
-<div class="stack">${projects.map((project, i) => html`
-<article class="stack-card" data-theme="${themes[i % themes.length]}">
-<div class="stack-inner">
-<div class="stack-top mono"><span class="stack-icon">${icon(workIcons[i % workIcons.length])}</span><span>${project.status}</span><span class="stack-no">${pad(i + 1)} / ${pad(projects.length)}</span></div>
-<h3 class="h3 stack-title">${project.title}</h3>
-<p class="stack-body">${project.summary}</p>
-<a class="stack-link" href="/projects/${project.slug}/">Read about it ${icon("arrow", "i")}</a>
+<canvas data-scene="${p.scene}" role="img" aria-label="Moving picture of ${p.name}, ${p.kind}"></canvas>
 </div>
 </article>`)}
+</section>
+${projects.map((p) => html`<dialog class="how" id="how-${p.scene}" data-tone="${p.scene}" aria-labelledby="how-${p.scene}-t">
+<form method="dialog"><button class="how-close" aria-label="Close">×</button></form>
+<h2 id="how-${p.scene}-t">How ${p.name} works</h2>
+<ol>${p.how.map(([title, body]) => html`<li><b>${title}</b><span>${body}</span></li>`)}</ol>
+<p class="floor-btns">${outside("btn-tone", p.link, "View project")}${p.code && outside("btn-line", p.code, "See the code")}</p>
+</dialog>
+`)}`;
+
+// One small person for each user, 25 to a row.
+const crowd = (n) => html`<svg class="crowd" viewBox="0 0 500 ${Math.ceil(n / 25) * 34}" aria-hidden="true">${Array.from({ length: n }, (_, i) => html`<g transform="translate(${(i % 25) * 20 + 10} ${Math.floor(i / 25) * 34})"><circle cy="6" r="4.6"/><path d="M-7 27v-7a7 7 0 0 1 14 0v7z"/></g>`)}</svg>`;
+
+const sides = html`<section class="sides" id="side-projects">
+<div class="wrap">
+<div data-rise>
+<h2 class="sides-h">Small tools I made <em>for my own day.</em></h2>
+<p class="sec-lead on-dark">My side projects came out of curiosity, and from wanting to get more done. I built them for myself, then other people started using them too.</p>
 </div>
+<div class="sides-grid">${sideProjects.map((p) => html`
+<article>
+<a class="sides-shot" href="${p.link}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${p.image}" alt="" width="1200" height="750" loading="lazy"></a>
+<h3>${p.name}</h3>
+<p>${p.body}</p>
+<p class="sides-users"><b>${p.users}+</b> people use it</p>
+${crowd(p.users)}
+${tags(p.tags)}
+<p class="floor-btns">${outside("btn-open", p.link, `Open ${p.name}`)}</p>
+</article>`)}
+</div>
+<a class="sides-more" href="/projects/">Read how I built these and InfraDojo ${icon("arrow", "i")}</a>
 </div>
 </section>`;
 
 const logo = (brand) => (brand.logo ? html`<img src="${brand.logo}" alt="" loading="lazy">` : brand.name[0]);
+// Hidden for now. To show it again, put ${record} back in home() below.
 const record = html`<section class="scene scene-plates" id="brands">
 <div class="stage">
 <div class="wrap plates-grid">
@@ -119,42 +122,6 @@ const record = html`<section class="scene scene-plates" id="brands">
 </li>`)}
 </ol>
 <div class="plates-pages mono" aria-hidden="true" style="--n:${brands.length}">${brands.map((_, i) => html`<span>${pad(i + 1)}</span>`)}</div>
-</div>
-</div>
-</section>`;
-
-const orbit = [...orbitText.repeat(3)];
-const aboutSection = html`<section class="about" id="about">
-<svg width="0" height="0" aria-hidden="true" style="position:absolute">
-<filter id="dusk-tone" color-interpolation-filters="sRGB"><feComponentTransfer>
-<feFuncR type="table" tableValues="0.08 0.19 0.46 0.75 0.94"></feFuncR>
-<feFuncG type="table" tableValues="0.05 0.12 0.42 0.73 0.93"></feFuncG>
-<feFuncB type="table" tableValues="0.25 0.64 0.72 0.85 0.96"></feFuncB>
-</feComponentTransfer></filter>
-</svg>
-<div class="wrap about-grid">
-<div class="about-scene" data-rise>
-<div class="about-space">
-<span class="about-frame" aria-hidden="true"></span><span class="about-frame" aria-hidden="true"></span><span class="about-frame" aria-hidden="true"></span>
-<div class="about-arch" aria-hidden="true"><span class="about-rays"></span><span class="about-lamp"></span></div>
-<div class="about-figure" style="--photo:url(${site.photo})">
-<img src="${site.photo}" alt="${site.name}" width="452" height="745" loading="lazy">
-<span class="about-dots" aria-hidden="true"></span>
-</div>
-<div class="about-orbit" aria-hidden="true">${orbit.map((letter, i) => html`<span style="--a:${i / orbit.length}">${letter}</span>`)}</div>
-<span class="about-spill" aria-hidden="true"></span>
-</div>
-<p class="mono about-cap"><i class="pulse" aria-hidden="true"></i> ${site.name}</p>
-</div>
-<div>
-<p class="eyebrow on-dark" data-rise>About</p>
-<h2 class="h2 on-dark" data-rise>I build it, then I <em>test it.</em></h2>
-<ul class="about-stats">${about.stats.map((stat) => html`
-<li data-tile><span class="about-stat-n"><b data-to="${stat.value}">${stat.value}</b> <i class="mono">${stat.unit}</i></span><span>${stat.label}</span></li>`)}
-</ul>
-<div class="about-bio">${about.bio.map((paragraph) => html`<p>${paragraph.split(" ").map((word) => html`<span>${word} </span>`)}</p>`)}</div>
-<ul class="about-beliefs">${about.beliefs.map((belief) => html`<li data-rise><b>${belief.title}</b><span>${belief.body}</span></li>`)}</ul>
-<dl class="about-facts" data-rise>${about.facts.map((fact) => html`<div><dt class="mono">${fact.label}</dt><dd>${fact.value}</dd></div>`)}</dl>
 </div>
 </div>
 </section>`;
@@ -197,8 +164,8 @@ const contactSection = html`<section class="wwm" id="work-with-me">
 <h2 class="h2 on-dark">Tell me what you are <em>building.</em></h2>
 </div>
 <div class="ask" data-rise>
-<form class="ask-form" data-form="enquiry">
-${blank("runs", `Hi ${site.firstName}, I am`, contact.runs)}
+<form class="ask-form" data-form="enquiry" action="mailto:${site.email}" method="post" enctype="text/plain">
+${blank("runs", "Hi, I am", contact.runs)}
 ${blank("wants", "I want to talk about", contact.wants, true)}
 <div class="ask-end">
 <div class="ask-line">
@@ -240,14 +207,13 @@ export const home = () =>
   page({
     path: "/",
     description: site.description,
-    scripts: ["vendor/gsap.min", "vendor/ScrollTrigger.min", "home"],
+    scripts: ["vendor/gsap.min", "vendor/ScrollTrigger.min", "draw", "robots", "projects", "home"],
     main: html`<main>
+<div class="loader" aria-hidden="true">${ring()}</div>
 ${hero}
-${weekScene}
-${doorsScene}
-${work(entries("projects"))}
-${record}
 ${aboutSection}
+${work}
+${sides}
 ${resources(guides())}
 ${contactSection}
 </main>`,

@@ -20,7 +20,8 @@ function openDoor(stage, progress) {
     stage.style.clipPath = "none";
     return;
   }
-  const { clientWidth: w, clientHeight: h } = stage;
+  const w = stage.clientWidth;
+  const h = window.innerHeight;
   const rise = clamp(progress / 0.6);
   const widen = clamp((progress - 0.6) / 0.4);
   const height = h * rise * (2 - rise);
@@ -28,7 +29,7 @@ function openDoor(stage, progress) {
   const width = narrow + (w - narrow) * widen * widen;
   const radius = (width / 2) * (1 - widen);
   const side = Math.max(0, (w - width) / 2);
-  stage.style.clipPath = `inset(${h - height}px ${side}px 0 ${side}px round ${radius}px ${radius}px 0 0)`;
+  stage.style.clipPath = `inset(${h - height}px ${side}px ${stage.clientHeight - h}px ${side}px round ${radius}px ${radius}px 0 0)`;
 }
 
 // Scene timelines use scroll units: one unit is 1svh of scrolling through that scene.
@@ -41,123 +42,33 @@ const pinned = (trigger, onRefresh) => ({
   onRefresh,
 });
 
+// The workshop behind the copy zooms by itself, in robots.js.
 function heroScene() {
-  const scene = one("#top");
-  const stage = one(".stage", scene);
-  const ring = one(".hero-ring", scene);
-  const toCentre = (axis) => () => {
-    const s = stage.getBoundingClientRect();
-    const r = ring.getBoundingClientRect();
-    const moved = Number(gsap.getProperty(ring, axis));
-    return axis === "x"
-      ? s.left + s.width / 2 - (r.left + r.width / 2) + moved
-      : s.top + window.innerHeight / 2 - (r.top + r.height / 2) + moved;
-  };
-
   gsap
-    .timeline({ defaults: { ease: "none" }, scrollTrigger: pinned(scene) })
-    .to(".hero-copy", { yPercent: -14, opacity: 0, duration: 46, ease: "power1.in" }, 0)
-    .to(".hero-hint", { opacity: 0, duration: 14 }, 0)
-    .to(ring, { x: toCentre("x"), y: toCentre("y"), duration: 80, ease: "power2.inOut" }, 0)
-    .to(ring, {
-    scale: () => (1.05 * Math.max(window.innerWidth, window.innerHeight)) / (ring.offsetWidth || 1),
-    duration: 170,
-    ease: "power1.in",
-  }, 0)
-    .to(".ring-hero", { rotation: 135, duration: 170, transformOrigin: "50% 50%" }, 0)
-    .to(".hero-glow", { opacity: 0.35, duration: 170 }, 0);
+    .timeline({ defaults: { ease: "none" }, scrollTrigger: pinned(one("#top")) })
+    .to(".hero-copy", { yPercent: -14, autoAlpha: 0, duration: 40, ease: "power1.in" }, 0)
+    .to(".hero-hint, .hero-pause", { autoAlpha: 0, duration: 14 }, 0)
+    .to({}, { duration: 130 }, 40);
 }
 
-function weekScene() {
-  const scene = one("#week");
+// The pass opens through the door at the end of the robot line, then scrolls on like a normal section.
+function aboutScene() {
+  const scene = one("#about");
   const stage = one(".stage", scene);
-  const board = one(".week-board", scene);
-  const count = one(".week-num", scene);
-  const steps = all(".week-step", scene);
-  const open = all(".win-open", scene);
-  const shut = all(".win-shut", scene).sort((a, b) => Number(a.dataset.rank) - Number(b.dataset.rank));
   const door = { p: 0 };
-  let last = -1;
-
-  const draw = () => {
-    const t = timeline.time();
-    openDoor(stage, door.p);
-    const lit = Math.round(open.length * clamp((t - 128) / 44));
-    const on = Math.round(shut.length * clamp((t - 250) / 58));
-    board.classList.toggle("gap", t > 190 && on < shut.length);
-    if (lit + on === last)
-      return;
-    last = lit + on;
-    open.forEach((el, i) => el.classList.toggle("lit", i < lit));
-    shut.forEach((el, i) => el.classList.toggle("lit", i < on));
-    count.textContent = String(last);
-  };
-
-  const timeline = gsap.timeline({ defaults: { ease: "none" }, onUpdate: draw });
-  timeline
-    .to(door, { p: 1, duration: 78 }, 0)
-    .from(board, { y: 40, duration: 78, ease: "power2.out" }, 0);
-  [126, 188, 248].forEach((at, i) => {
-    timeline
-      .to(steps[i], { opacity: 0, y: -18, duration: 11, ease: "power1.in" }, at - 11)
-      .fromTo(steps[i + 1], { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 13, ease: "power2.out" }, at);
-  });
-  timeline.to({}, { duration: 0.01 }, 399.99);
-  ScrollTrigger.create({ ...pinned(scene, draw), animation: timeline });
-  draw();
-}
-
-function doorsScene() {
-  const scene = one("#doors");
-  const stage = one(".stage", scene);
-  const turn = one(".doors-ring-turn", scene);
-  const now = one(".doors-now", scene);
-  const panels = all(".door-panel", scene);
-  const ringDoors = all(".ring-door", turn);
-  const ticks = all(".doors-tick", scene);
-  const startOf = (i) => 84 + 55 * i;
-  const door = { p: 0 };
-  let last = -1;
-
+  let swung = false;
   const draw = () => {
     openDoor(stage, door.p);
-    let active = 0;
-    while (active < panels.length - 1 && timeline.time() >= startOf(active + 1))
-      active++;
-    if (active === last)
-      return;
-    last = active;
-    now.textContent = String(active + 1).padStart(2, "0");
-    [ringDoors, ticks].forEach((list) => list.forEach((el, i) => el.classList.toggle("is-on", i <= active)));
+    if (door.p > 0.8 && !swung) {
+      swung = true;
+      one(".pass-hang", scene).dispatchEvent(new Event("first-swing"));
+    }
   };
-
-  const timeline = gsap.timeline({ defaults: { ease: "none" }, onUpdate: draw });
-  timeline
-    .to(door, { p: 1, duration: 78 }, 0)
-    .from(turn, { scale: 0.7, rotation: 45, duration: 90, ease: "power2.out" }, 0);
-  for (let i = 1; i < panels.length; i++) {
-    const at = startOf(i);
-    timeline
-      .to(panels[i - 1], { autoAlpha: 0, y: -26, duration: 9, ease: "power1.in" }, at - 9)
-      .fromTo(panels[i], { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 11, ease: "power2.out" }, at)
-      .to(turn, { rotation: -45 * i, duration: 22, ease: "power2.inOut" }, at - 11);
-  }
-  timeline.to({}, { duration: 0.01 }, 549.99);
-  ScrollTrigger.create({ ...pinned(scene, draw), animation: timeline });
+  const timeline = gsap.timeline({ onUpdate: draw })
+    .to(door, { p: 1, duration: 78, ease: "none" })
+    .to({}, { duration: 12 });
+  ScrollTrigger.create({ ...pinned(scene, draw), end: () => `+=${one("#top").offsetHeight / 3}`, animation: timeline });
   draw();
-}
-
-function workStack() {
-  const cards = all(".stack-card");
-  // A card taller than the screen sticks higher up, so its last line stays reachable.
-  const place = () => cards.forEach((card, i) => card.style.setProperty("--top", `${Math.min(84 + 12 * i, window.innerHeight - card.offsetHeight - 16)}px`));
-  place();
-  ScrollTrigger.addEventListener("refreshInit", place);
-  cards.slice(0, -1).forEach((card, i) => gsap.to(one(".stack-inner", card), {
-    scale: 1 - (cards.length - 1 - i) * 0.028,
-    ease: "none",
-    scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top 20%", scrub: true },
-  }));
 }
 
 function brandsScene() {
@@ -227,33 +138,6 @@ function countUp(el, duration, trigger) {
     onUpdate: () => void (el.textContent = String(Math.round(counter.n))),
     scrollTrigger: { once: true, ...trigger },
   });
-}
-
-function aboutSection() {
-  const section = one("#about");
-  const space = one(".about-space", section);
-  gsap.fromTo(".about-orbit", { "--spin": "40deg" }, { "--spin": "-320deg", ease: "none", scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 0.6 } });
-  gsap.from(".about-lamp", {
-    yPercent: 34,
-    ease: "none",
-    scrollTrigger: { trigger: space, start: "top 95%", end: "top 25%", scrub: 0.6 },
-  });
-  gsap.from(".about-frame", {
-    scale: 0.86,
-    opacity: 0,
-    duration: 1.2,
-    ease: "power3.out",
-    stagger: 0.09,
-    transformOrigin: "50% 100%",
-    scrollTrigger: { trigger: space, start: "top 80%", once: true },
-  });
-  gsap.fromTo(".about-bio span", { opacity: 0.22 }, {
-    opacity: 1,
-    ease: "none",
-    stagger: 0.4,
-    scrollTrigger: { trigger: ".about-bio", start: "top 82%", end: "bottom 48%", scrub: 0.4 },
-  });
-  all("[data-to]", section).forEach((el) => countUp(el, 1.6, { trigger: el, start: "top 90%" }));
 }
 
 function resourcesScene() {
@@ -368,17 +252,16 @@ function scrollToHash(hash) {
   if (!target)
     return false;
   // Scenes that open through a door start hidden, so land where the door is fully open.
-  const opening = target.hasAttribute("data-enter") ? 92 * (one("#top").offsetHeight / 270) : 0;
+  const opening = target.hasAttribute("data-enter") ? 84 * (one("#top").offsetHeight / 270) : 0;
   const navSpace = target.matches("section, header") ? 0 : 100;
   window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY + opening - navSpace) });
   return true;
 }
 
 function onAnchorClick(event) {
-  const link = event.target.closest('a[href^="#"]');
-  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+  const link = event.target.closest('a[href*="#"]');
+  if (!link || link.origin + link.pathname !== location.origin + location.pathname || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
     return;
-  link.closest("details")?.removeAttribute("open");
   if (scrollToHash(link.hash)) {
     event.preventDefault();
     history.pushState(null, "", link.hash);
@@ -391,15 +274,14 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   ScrollTrigger.config({ ignoreMobileResize: true });
   document.documentElement.classList.add("motion");
   heroScene();
-  weekScene();
-  doorsScene();
-  workStack();
-  brandsScene();
-  aboutSection();
+  aboutScene();
+  if (document.querySelector("#brands")) brandsScene();
   resourcesScene();
   reveals();
   document.addEventListener("click", onAnchorClick);
   ScrollTrigger.refresh();
   scrollToHash(location.hash);
+  // The browser jumps to the link itself once the page has loaded, so go to the right place again.
+  addEventListener("load", () => setTimeout(scrollToHash, 0, location.hash));
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 }

@@ -3,14 +3,13 @@
 export const site = {
   name: "Joel Varghese",
   firstName: "Joel",
-  role: "AI engineer",
-  headline: "I make LLMs fast, affordable and safe to share.",
-  email: "you@example.com",
-  title: "Joel Varghese | AI engineer",
-  description: "Projects, guides and notes from Joel Varghese, an AI engineer working on LLM apps, serving and security.",
+  role: "AI infrastructure engineer",
+  headline: "I give LLMs the knowledge, tools, tests, safety and infrastructure to do real work.",
+  email: "joelvar541@gmail.com",
+  title: "Joel Varghese | AI infrastructure engineer",
+  description: "Projects, guides and notes from Joel Varghese, an AI infrastructure engineer working on LLM serving, agents, GPUs and safety.",
   url: process.env.SITE_URL ?? "http://localhost:3000",
-  // A cut-out photo with a transparent background looks best, about 900 x 1490 px.
-  photo: "/images/me.svg",
+  photo: "/images/joel-bridge.webp",
   social: [
     { label: "GitHub", icon: "flow", href: "https://github.com/joevar5" },
     { label: "LinkedIn", icon: "linkedin", href: "https://linkedin.com/in/joel-eapen" },
@@ -18,7 +17,7 @@ export const site = {
 };
 
 export const nav = [
-  { label: "Projects", href: "/projects/" },
+  { label: "Projects", href: "/#work" },
   { label: "Blog", href: "/blog/" },
   { label: "AI Builder Kit", href: "/kits/" },
   { label: "About", href: "/#about" },
@@ -26,23 +25,140 @@ export const nav = [
 
 const dojo = "https://infradojo.joel-varghese.top/";
 
-export const doors = [
-  { icon: "browser", title: "RAG pipelines", body: "Retrieval that hands the model the right context, with vector search and clear sources.", example: "Lessons on retrieval and context are part of InfraDojo." },
-  { icon: "flow", title: "Multi-agent systems", body: "Agents built with LangGraph, MCP and A2A, with limits, memory and a human in the loop.", example: "Play SwarmOps, a six-level agent orchestration challenge." },
-  { icon: "review", title: "Evaluation and monitoring", body: "Faithfulness, relevance and success measured, so a change can be judged and not guessed.", example: "The evals track in InfraDojo's GenAI Atlas." },
-  { icon: "spark", title: "Fine-tuning", body: "Training, distilling and quantising models so they fit the job and the budget.", example: "A Text2SQL LoRA experiment, still in progress." },
-  { icon: "pin", title: "Serving", body: "Inference services where speed, memory and cost are decided.", example: "Follow one request through the real code behind vLLM." },
-  { icon: "calendar", title: "Cloud deployment", body: "AWS, Docker, Kubernetes and CI/CD, so the model runs somewhere dependable.", example: "A guide: put your app on AWS with Claude." },
-  { icon: "chat", title: "AI security", body: "Threat modelling for agents: prompt injection, guardrail bypass and data exposure.", example: "Guides and lessons on keeping agents contained." },
-  { icon: "posts", title: "Web apps", body: "Small, useful tools people can open in a browser.", example: "JSON Trace and Timebox are live." },
+// The blue section with the pass. `skills` is on the back of the pass.
+export const about = {
+  does: "I build the systems AI runs on: search, agents, GPU serving, testing and safety.",
+  helps: "Your AI gives better answers, stays up when it gets busy, and costs less to run.",
+  facts: [
+    { title: "Engineer at IBM" },
+    { title: "Claude Certified Architect", body: "Professional level, by Anthropic" },
+    { title: "Creator of InfraDojo", body: "A free place to learn AI infrastructure" },
+    { title: "2 research papers", body: "On LLM responses and medical images" },
+  ],
+  skills: [
+    ["AI in production", "LLM serving, vLLM, FastAPI, monitoring"],
+    ["Cloud and MLOps", "AWS, Docker, Kubernetes, Terraform, CI/CD"],
+    ["AI agents and RAG", "LangGraph, MCP, vector search, text-to-SQL"],
+    ["Lower GPU costs", "Autoscaling, quantization, capacity planning"],
+    ["Safe, tested AI", "LLM evaluation, guardrails, AI security"],
+  ],
+};
+
+// The six projects on the home page. `scene` is the moving picture in js/projects.js and the colours in css/site.css.
+export const projects = [
+  {
+    scene: "gradic", name: "Gradic", kind: "Enterprise AI data platform",
+    hook: "Ask your company's data anything.",
+    problem: "Teams wait days for answers that already sit in their own database.",
+    did: "Designed the search, the safe SQL path, the gateway and the model router, then built it as a 12-level playable system.",
+    skills: ["RAG", "Text-to-SQL", "LoRA fine-tuning", "Hybrid search", "LLM gateway", "Model routing", "LLM evaluation", "vLLM", "Redis"],
+    link: `${dojo}#infra/p2/projects/project-108-gradic/arena`,
+    how: [
+      ["Find the tables", "Keyword and vector search look through 2,400 tables, then a reranker keeps the best matches."],
+      ["Check the team", "Each team has its own key, limits and bill behind one gateway."],
+      ["Write safe SQL", "A fine-tuned model writes the query. It can read data but never change it."],
+      ["Pick the model", "A router sends each question to the cheapest model that can answer it well."],
+      ["Guard every change", "No new model, prompt or index ships unless its accuracy holds."],
+    ],
+  },
+  {
+    scene: "swarm", name: "SwarmOps", kind: "Agent orchestration system",
+    hook: "Agents that know when to ask a human.",
+    problem: "One agent in a demo is easy. A team of them needs rules, memory and limits.",
+    did: "Designed a supervisor that hands each ticket to the right agent and stops for a person before any refund over $200.",
+    skills: ["Multi-agent systems", "LangGraph", "Agent orchestration", "Human in the loop", "Agent memory", "Redis", "Celery", "PostgreSQL", "ChromaDB"],
+    link: `${dojo}#atlas/agents/project-arena/agent-orchestration-arena`,
+    how: [
+      ["Supervise", "A LangGraph supervisor receives every ticket and always takes back control."],
+      ["Delegate", "Each ticket goes to the worker agent that can finish it."],
+      ["Queue the tools", "Slow tools run on Redis and Celery, so one stuck tool can't stop the rest."],
+      ["Remember", "PostgreSQL and ChromaDB each hold the facts they are best at finding again."],
+      ["Ask a human", "Risky actions, such as refunds over $200, wait for approval and then continue."],
+    ],
+  },
+  {
+    scene: "million", name: "Millionfold", kind: "Inference for a million users",
+    hook: "One million users a day. One 70B model.",
+    problem: "A chat service must stay fast at peak without paying for peak all day.",
+    did: "Sized and priced the whole service, from the first request to the daily bill.",
+    skills: ["LLM inference", "Capacity planning", "NVIDIA H100", "FP8 quantization", "Tensor parallelism", "Distributed inference", "Cost optimization", "SLOs"],
+    link: `${dojo}#infra/p3/projects/project-204-million-user-inference/arena`,
+    how: [
+      ["Read the brief", "Turn one million daily users into requests per second at peak."],
+      ["Choose the hardware", "A 70B model in FP8 format, split across two H100 GPUs."],
+      ["Design the path", "Requests pass through a gateway to two separate pools of models."],
+      ["Size it", "124 GPUs at peak and 47 on average, with a price for each day."],
+      ["Cut the cost", "Lower the cost of each token, and check that quality holds."],
+    ],
+  },
+  {
+    scene: "flex", name: "FlexFleet", kind: "GPU cluster and autoscaling",
+    hook: "Pay for GPUs only when people need them.",
+    problem: "GPUs sit idle at night, but the bill keeps running.",
+    did: "Designed the cluster and the scaling rules that follow the queue, then made it playable.",
+    skills: ["Kubernetes", "GPU autoscaling", "vLLM", "KEDA", "Terraform", "Prometheus", "Spot instances", "Cost optimization"],
+    link: `${dojo}#infra/p2/projects/project-105-gpu-cluster-autoscaling/arena`,
+    how: [
+      ["Create the GPUs", "Terraform creates GPU nodes that fit the model and the budget."],
+      ["Deploy the model", "vLLM takes traffic only when it has loaded and is ready."],
+      ["Watch the queue", "Waiting requests show when users are being held up. CPU use does not."],
+      ["Scale", "KEDA adds or removes copies of the model as the queue changes."],
+      ["Survive spot", "Cheaper spot GPUs can disappear, so the service keeps running when they do."],
+    ],
+  },
+  {
+    scene: "token", name: "TokenForge", kind: "LLM serving engine",
+    hook: "See what happens inside a model server.",
+    problem: "Most teams use a serving engine as a black box, until it slows down.",
+    did: "Designed an engine for an 8B model on one GPU: memory blocks, scheduling, streaming and overload.",
+    skills: ["LLM serving", "KV cache", "PagedAttention", "Continuous batching", "Chunked prefill", "Token streaming", "Admission control", "GPU memory"],
+    link: `${dojo}#infra/p3/projects/project-203-llm-serving-engine/arena`,
+    how: [
+      ["Check the limits", "Work out what the GPU can do before setting any target."],
+      ["Manage memory", "The KV cache is split into blocks that are always given back."],
+      ["Schedule", "New prompts and running answers share each step, so neither has to stop."],
+      ["Stream", "Every token is sent as soon as it is made, and work stops if the reader leaves."],
+      ["Handle overload", "Extra requests are refused early, so accepted ones stay fast."],
+    ],
+  },
+  {
+    scene: "runwell", name: "Runwell", kind: "Production ML platform",
+    hook: "Break the release. Watch it recover.",
+    problem: "A model that works today can fail with tomorrow's release.",
+    did: "Designed the release path, security, backups and monitoring as one platform.",
+    skills: ["MLOps", "CI/CD", "Kubernetes", "Terraform", "Canary releases", "Model registry", "Prometheus", "Grafana", "Disaster recovery"],
+    link: `${dojo}#infra/p1/projects/project-05-production-ml-capstone/arena`,
+    code: "https://github.com/joevar5/ML-Nexus-Resource-Hub/tree/main/AI%20Infrastructure%20Engineer/Phase%201%20-%20Core%20AI%20Infrastructure%20%26%20Foundations/projects/project-05-production-ml-capstone",
+    how: [
+      ["Join the parts", "The API, model registry, training pipeline and monitoring share one way in."],
+      ["Check every change", "Code is tested and scanned before it becomes a release."],
+      ["Release slowly", "A canary gets a little traffic first, and rolls back if it fails."],
+      ["Lock it down", "HTTPS only, closed networks by default, and no secrets in the files."],
+      ["Recover", "The cluster and databases are backed up, and restores are practised."],
+    ],
+  },
 ];
 
-export const workIntro = "Open them, try them and read how they work.";
+// `users` is how many people use it. The number draws the row of people.
+export const sideProjects = [
+  {
+    name: "JSON Trace", image: "/images/json-trace.jpg", link: "https://json-trace.netlify.app/", users: 50,
+    body: "Raw JSON is hard on the eyes. I wanted to see the shape of the data, so I made a tool that draws it as a map you can search, zoom and edit.",
+    tags: ["Developer tool", "Graph view", "Monaco editor"],
+  },
+  {
+    name: "Timebox", image: "/images/timebox.jpg", link: "https://timebox.joel-varghese.top/", users: 30,
+    body: "I wanted a day I could plan by the hour. Whatever I don't finish moves to tomorrow at midnight, so nothing gets lost.",
+    tags: ["Productivity", "Hourly planner", "No account needed"],
+  },
+];
+
+export const projectsIntro = "Open them, try them and read how they work.";
 
 export const brandsIntro = {
   lead: "Work,",
   accent: "on record.",
-  body: "IBM since 2023, two certifications, a recognition at IBM Tech 2026 and two research papers.",
+  body: "IBM since 2023, two certifications and two research papers.",
 };
 
 // One plate each in the 3D stack. `logo` is optional: without it the first letter is shown.
@@ -50,43 +166,16 @@ export const brands = [
   { name: "IBM", group: "Work", role: "Software Engineer · 2023 to now", what: "Building LLM systems, after an AI/ML internship earlier in 2023.", color: "#0f4fe0" },
   { name: "Claude Architect", group: "Certification", role: "Anthropic", what: "Claude Certified Architect, Professional.", color: "#a3141c" },
   { name: "IBM ML Specialist", group: "Certification", role: "IBM", what: "IBM Machine Learning Specialist, Professional.", color: "#1c160a" },
-  { name: "IBM Tech 2026", group: "Recognition", role: "Technical Excellence", what: "Selected to showcase AI engineering solutions in San Francisco.", color: "#2bb38d" },
   { name: "LLM responses", group: "Research paper", role: "IJARESM", what: "Personalization and customization of LLM responses.", color: "#4f40c9" },
   { name: "Cell images", group: "Research paper", role: "IJARESM", what: "White blood cell image classification with deep learning.", color: "#17553a" },
   { name: "B.Tech, CSE", group: "Study", role: "2019 to 2023", what: "APJ Abdul Kalam Technological University. Minor in VLSI and embedded systems.", color: "#f0c419" },
 ];
 
-export const orbitText = "BUILD · MEASURE · SHARE · ";
-
-export const about = {
-  stats: [
-    { value: 3, unit: "live", label: "projects you can open" },
-    { value: 35, unit: "guides", label: "in the AI Builder Kit" },
-    { value: 2, unit: "papers", label: "published research" },
-  ],
-  bio: [
-    "I am Joel, an AI engineer in India and a software engineer at IBM.",
-    "I work on the parts of LLM systems that decide whether they are useful: retrieval, agents, evaluation, serving and security.",
-    "Outside work I build things people can try, such as InfraDojo. Also freelance: websites for Melody Music Centre and FYTRO.",
-  ],
-  beliefs: [
-    { title: "Show the proof.", body: "A claim is worth more with the command that was run and what it printed." },
-    { title: "Make it playable.", body: "People learn a system faster when they can break it safely." },
-    { title: "Share the recipe.", body: "If something worked, write it down so someone else can copy it." },
-  ],
-  facts: [
-    { label: "Based in", value: "India" },
-    { label: "Day job", value: "IBM" },
-    { label: "Focus", value: "LLM systems" },
-    { label: "Building in public", value: "@joevar5" },
-  ],
-};
-
 export const resourcesIntro = "Step-by-step guides with prompts and commands to copy.";
 
 export const contact = {
   runs: ["a recruiter", "a founder", "an engineer", "a hiring manager", "a student"],
-  wants: ["an AI engineering role", "a RAG system", "agent security", "LLM evaluation", "an open-source idea"],
+  wants: ["an AI infrastructure role", "a RAG system", "agent security", "LLM evaluation", "an open-source idea"],
   claim: "Claude Certified Architect and IBM engineer.",
   claimAccent: "Tell me the problem.",
   names: ["InfraDojo", "JSON Trace", "Timebox", "Software Factory"],

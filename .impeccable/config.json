@@ -29,6 +29,12 @@
         ],
         "createdAt": "2026-12-27T03:53:39.633Z",
         "reason": "Claude: matches the 2px quote rule beside the door examples on the reference site the user asked to clone"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-27T09:06:44.589Z",
+        "reason": "Site's existing body font, set in css/site.css; the preview matches it"
       }
     ]
   }

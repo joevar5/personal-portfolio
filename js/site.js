@@ -1,4 +1,4 @@
-// Every page: the clock in the footer and the two forms.
+// Every page: the clock in the footer, the phone menu and the two forms.
 const clock = document.querySelector("[data-clock]");
 const tick = () => {
   const time = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
@@ -6,6 +6,12 @@ const tick = () => {
 };
 tick();
 setInterval(tick, 30_000);
+
+// The phone menu closes when you pick a section of the page you are on.
+const menu = document.querySelector(".nav-menu");
+menu.addEventListener("click", (event) => {
+  if (event.target.closest("a")) menu.open = false;
+});
 
 // shortcut: opens the visitor's email app instead of sending from a server; switch once you have an email service.
 const { email, firstName } = document.body.dataset;

@@ -25,11 +25,10 @@ ${cover(kit)}
 // The card with the "subscribe" form. js/site.js sends it.
 export const letter = html`<div class="letter">
 <div class="letter-top">
-<p><span class="mono">From</span><b>${site.name}</b></p>
+<p class="letter-hi">Hi. I write when I have built something worth your time.</p>
 <span class="letter-stamp" aria-hidden="true">${ring()}</span>
 </div>
-<p class="letter-hi">Hi. I write when I have built something worth your time.</p>
-<form class="letter-fields" data-form="subscribe">
+<form class="letter-fields" data-form="subscribe" action="mailto:${site.email}?subject=Subscribe%20me" method="post" enctype="text/plain">
 <div class="letter-to">
 <label class="mono" for="s-email">To</label>
 <input id="s-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
@@ -41,7 +40,7 @@ export const letter = html`<div class="letter">
 
 const links = nav.map((link) => html`<a href="${link.href}">${link.label}</a>`);
 
-const header = html`<div class="nav-shell">
+const header = html`<header class="nav-shell">
 <nav class="nav" aria-label="Primary">
 <a href="/" class="nav-brand" aria-label="${site.name}, home">${ring("nav-ring")}<span>${site.name}</span></a>
 <div class="nav-links">${links}</div>
@@ -54,13 +53,13 @@ const header = html`<div class="nav-shell">
 </details>
 </div>
 </nav>
-</div>`;
+</header>`;
 
 const footer = html`<footer class="foot">
 <div class="wrap foot-top">
 <div class="foot-brand">
-<a class="foot-lockup" href="/" aria-label="${site.name}, back to the top">${ring("ring-loop")}<span>${site.name}</span></a>
-<p>AI engineering, projects and guides.</p>
+<a class="foot-lockup" href="/" aria-label="${site.name}, back to the top">${ring("ring-loop")}</a>
+<p>AI infrastructure, projects and guides.</p>
 <ul class="foot-social">
 ${site.social.map((link) => html`<li><a href="${link.href}" target="_blank" rel="noopener noreferrer" aria-label="${link.label}">${icon(link.icon)}</a></li>`)}
 <li><a href="mailto:${site.email}" aria-label="Email ${site.email}">${icon("mail")}</a></li>
@@ -85,15 +84,15 @@ ${links}
 </div>
 <div class="foot-base">
 <div class="wrap mono">
-<span>© ${new Date().getFullYear()} ${site.name}</span>
-<span class="foot-on"><i class="pulse" aria-hidden="true"></i><span data-clock>Running 168 hours a week</span></span>
+<span>© ${new Date().getFullYear()}</span>
+<span class="foot-on"><i class="pulse" aria-hidden="true"></i><span data-clock>This site is up.</span></span>
 <a class="foot-up" href="#top">${icon("up")} Back to top</a>
 </div>
 </div>
 </footer>`;
 
-// Runs before paint: "js" shows the parts that need scripts, "seen" plays the ring's opening once per visit.
-const early = raw(`<script>document.documentElement.classList.add("js");try{var s=sessionStorage;if(s.getItem("ring"))document.documentElement.classList.add("seen");else s.setItem("ring","1")}catch(e){}</script>`);
+// Runs before paint: "js" shows the parts that need scripts, "seen" skips the loading screen for a link to a section.
+const early = raw(`<script>var c=document.documentElement.classList;c.add("js");var n=performance.getEntriesByType("navigation")[0];if(location.hash&&!(n&&n.type==="reload"))c.add("seen")</script>`);
 
 // A whole page. `styles` and `scripts` are extra files from /css and /js.
 export const page = ({ path, title, description, main, styles = [], scripts = [] }) => {
@@ -105,7 +104,7 @@ export const page = ({ path, title, description, main, styles = [], scripts = []
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${name}</title>
 <meta name="description" content="${description}">
-<meta name="theme-color" content="#170d56">
+<meta name="theme-color" content="#081f3b">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="${site.url}${path}">
 <meta property="og:type" content="website">

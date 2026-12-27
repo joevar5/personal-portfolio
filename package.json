@@ -3,22 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "test": "node --test src/content.test.mjs src/week.test.mjs"
+    "dev": "node scripts/build.mjs --serve",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "gsap": "^3.15.1",
-    "marked": "^18.4.4",
-    "next": "^16.5.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "marked": "^18.4.4"
   },
-  "devDependencies": {
-    "@types/node": "^26.6.12",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "typescript": "^5.9.3"
+  "engines": {
+    "node": ">=22"
   }
 }
