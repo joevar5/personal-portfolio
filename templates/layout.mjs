@@ -22,20 +22,24 @@ ${cover(kit)}
 <span class="kit-sum">${kit.summary}</span>
 </a>`;
 
-// The card with the "subscribe" form. js/site.js sends it.
+// The card with the "subscribe" form. Buttondown needs a normal form post, because its page may ask for a human check.
+const subscribe = site.buttondown
+  ? html`<form class="letter-fields" data-form="buttondown" action="https://buttondown.com/api/emails/embed-subscribe/${site.buttondown}" method="post" target="_blank">
+<input type="hidden" name="embed" value="1">`
+  : html`<form class="letter-fields" data-form="subscribe" action="mailto:${site.email}?subject=Subscribe%20me" method="post" enctype="text/plain">`;
 export const letter = html`<div class="letter">
 <div class="letter-top">
 <p class="letter-hi">Hi. I write when I have built something worth your time.</p>
 <span class="letter-stamp" aria-hidden="true">${ring()}</span>
 </div>
-<form class="letter-fields" data-form="subscribe" action="mailto:${site.email}?subject=Subscribe%20me" method="post" enctype="text/plain">
+${subscribe}
 <div class="letter-to">
 <label class="mono" for="s-email">To</label>
 <input id="s-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
 </div>
 <button class="btn btn-dusk" type="submit">${icon("mail", "i")} Subscribe</button>
 </form>
-<p class="letter-done" role="status" hidden>Your email app should have opened. Press send there and you are on the list.</p>
+<p class="letter-done" role="status" hidden>${site.buttondown ? "Almost done. Finish in the new tab, then confirm from the email you get." : "Your email app should have opened. Press send there and you are on the list."}</p>
 </div>`;
 
 const links = nav.map((link) => html`<a href="${link.href}">${link.label}</a>`);

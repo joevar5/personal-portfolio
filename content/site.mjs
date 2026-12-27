@@ -10,6 +10,8 @@ export const site = {
   description: "Projects, guides and notes from Joel Varghese, an AI infrastructure engineer working on LLM serving, agents, GPUs and safety.",
   url: process.env.SITE_URL ?? "http://localhost:3000",
   photo: "/images/joel-bridge.webp",
+  // Your Buttondown username. While it is empty, Subscribe opens the visitor's email app instead.
+  buttondown: "joelvarghese",
   social: [
     { label: "GitHub", icon: "flow", href: "https://github.com/joevar5" },
     { label: "LinkedIn", icon: "linkedin", href: "https://linkedin.com/in/joel-eapen" },
