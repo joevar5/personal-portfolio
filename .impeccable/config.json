@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-27T03:48:18.441Z",
+        "reason": "Matches the footer wordmark of the reference site the user asked to clone"
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(0.2, 1.4, 0.4, 1)",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-27T03:53:39.618Z",
+        "reason": "Claude: matches the ring lamp's one-time pop on the reference site the user asked to clone"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-27T03:53:39.633Z",
+        "reason": "Claude: matches the 2px quote rule beside the door examples on the reference site the user asked to clone"
+      }
+    ]
+  }
+}
