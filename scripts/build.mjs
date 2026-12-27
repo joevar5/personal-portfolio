@@ -40,13 +40,13 @@ function build() {
   for (const [path, text] of Object.entries(pages)) {
     const file = join(dist, path.endsWith("/") ? `${path}index.html` : path);
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, text.replace(/((?:href|src)="|; url=)\/(?!\/)/g, `$1${base}/`));
+    writeFileSync(file, text.replace(/((?:href|src|poster)="|; url=)\/(?!\/)/g, `$1${base}/`));
   }
   for (const dir of sources) cpSync(join(root, dir), join(dist, dir), { recursive: true });
   console.log(`Built ${Object.keys(pages).length} files in dist/`);
 }
 
-const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".pdf": "application/pdf", ".woff2": "font/woff2", ".xml": "application/xml" };
+const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".png": "image/png", ".webp": "image/webp", ".pdf": "application/pdf", ".woff2": "font/woff2", ".xml": "application/xml" };
 
 function serve(port) {
   createServer((request, response) => {
@@ -63,8 +63,14 @@ function serve(port) {
     }
     const found = file.startsWith(dist) && existsSync(file);
     if (!found) file = join(dist, "404.html");
-    response.writeHead(found ? 200 : 404, { "Content-Type": types[extname(file)] ?? "application/octet-stream", "Cache-Control": "no-store" });
-    createReadStream(file).on("error", () => response.end()).pipe(response);
+    const headers = { "Content-Type": types[extname(file)] ?? "application/octet-stream", "Cache-Control": "no-store" };
+    // Video needs this: Safari will not play, and Chrome cannot jump, without byte ranges.
+    const range = found && /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? "");
+    const last = statSync(file).size - 1;
+    const part = range && Number(range[1]) <= last ? { start: Number(range[1]), end: Math.min(last, Number(range[2] || last)) } : undefined;
+    if (part && part.end >= part.start) response.writeHead(206, { ...headers, "Content-Range": `bytes ${part.start}-${part.end}/${last + 1}`, "Content-Length": part.end - part.start + 1 });
+    else response.writeHead(found ? 200 : 404, headers);
+    createReadStream(file, part?.end >= part?.start ? part : undefined).on("error", () => response.end()).pipe(response);
   }).listen(port, "127.0.0.1", () => console.log(`Open http://localhost:${port}  (Ctrl+C stops it)`));
 
   // A new process each time, so changes to the templates are picked up too.

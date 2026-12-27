@@ -41,7 +41,7 @@ export const projectList = () => {
   const main = projects.map((p) => ({ ...p, id: p.scene, tone: p.scene }));
   const side = entries("projects").map((p) => {
     const known = sideProjects.find((s) => s.name === p.title);
-    return { ...p, id: p.slug, tone: "side", name: p.title, users: known?.users, text: known?.body ?? p.summary };
+    return { ...p, id: p.slug, tone: p.slug === "infradojo" ? "dojo" : "side", name: p.title, users: known?.users, text: known?.body ?? p.summary };
   });
   const all = [...main, ...side].sort((a, b) => (place(a) === place(b) ? 0 : place(a) - place(b)));
   const group = (title, test) => html`<h2>${title}</h2><ul>${all.map((p, i) => test(p) && html`<li><button type="button" data-i="${i}"><i data-tone="${p.tone}"></i>${p.name}</button></li>`)}</ul>`;
@@ -55,12 +55,13 @@ export const projectList = () => {
     main: html`<main>
 <section class="map" aria-label="Projects" data-roads="${JSON.stringify(projectMap.roads)}">
 <div class="map-title"><h1>${projectMap.title}</h1><p>${projectMap.intro}</p></div>
-${all.map((p) => html`<button class="spot" type="button" data-id="${p.id}" data-tone="${p.tone}" data-image="${p.tone === "side" ? p.image : ""}" aria-label="${p.name}"></button>
+${all.map((p) => html`<button class="spot" type="button" data-id="${p.id}" data-tone="${p.tone}" data-image="${p.image ?? ""}" aria-label="${p.name}"></button>
 `)}<div class="stage">
 <canvas aria-hidden="true"></canvas>
 <nav class="side" id="side" aria-label="All projects">
-${group("Projects", (p) => p.tone !== "side")}
-${group("Side projects", (p) => p.tone === "side")}
+${group(projectMap.groups.dojo, (p) => p.tone === "dojo")}
+${group(projectMap.groups.main, (p) => !p.slug)}
+${group(projectMap.groups.side, (p) => p.tone === "side")}
 <svg class="rider" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="12" width="28" height="24" rx="9" fill="#eceff3" stroke="#0b1a30" stroke-width="2"></rect><rect x="10" y="18" width="20" height="12" rx="6" fill="#0b1a30"></rect><circle cx="16" cy="24" r="2" fill="#ffb94d"></circle><circle cx="24" cy="24" r="2" fill="#ffb94d"></circle><path d="M8 15a12 12 0 0 1 24 0h3v3H5v-3z" fill="#ffb94d" stroke="#0b1a30" stroke-width="2" stroke-linejoin="round"></path></svg>
 </nav>
 <button class="side-open" type="button" aria-controls="side" aria-expanded="false">All projects</button>
@@ -68,8 +69,8 @@ ${group("Side projects", (p) => p.tone === "side")}
 <div class="bar"><button class="round prev" type="button" aria-label="Previous project">←</button><button class="close" type="button">Back to the map</button><button class="round next" type="button" aria-label="Next project">→</button></div>
 </div>
 <ul class="map-list">${all.map((p) => html`
-<li data-tone="${p.tone}">${p.tone === "side"
-    ? html`<p class="k">Side project</p>
+<li data-tone="${p.tone}">${p.slug
+    ? html`<p class="k">${projectMap.groups[p.tone]}</p>
 <h2>${p.name}</h2>
 ${p.users && html`<p class="h">${p.users}+ people use it</p>`}
 <p class="d">${p.text}</p>

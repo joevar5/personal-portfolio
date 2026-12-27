@@ -41,12 +41,16 @@ const map = (() => {
   const near = (n) => { const [x, y] = at[n], gap = small() ? 12 : 30, left = small() ? gap : info.offsetLeft + info.offsetWidth + gap, up = small() ? 84 : 104, low = small() ? h - info.offsetTop + 14 : 92; const right = small() ? gap : Math.max(gap, info.offsetLeft - edge()); const k = Math.min((w - left - right) / (W + 32), (h - up - low) / (H + 32)); return { x: x - (left - right) / 2 / k, y: y - (up - low) / 2 / k, k }; };
   const target = () => (goal ? near(goal) : far());
   const index = () => P.findIndex((p) => p.scene === goal);
+  // Move the page behind the open project, so closing it lands on the same place in the map.
+  const settle = () => { const y = el.getBoundingClientRect().top + window.scrollY + clamp(top + (at[goal][1] + H / 2) * k0 - h / 2, 0, el.offsetHeight - h); document.documentElement.style.overflow = ""; scrollTo({ top: Math.max(0, y), behavior: "instant" }); document.documentElement.style.overflow = "hidden"; };
   const show = () => {
     lay(); w = cv.clientWidth || 1; h = cv.clientHeight || 1; const L = edge(); el.style.setProperty("--card", `${L + Math.max(28, (w - L - 1200) / 2)}px`);
     const xs = at[P[1].scene][0]; k0 = Math.min((w - L - (small() ? 24 : 120)) / (xs + W + 32), 0.34);
     const title = one(".map-title", el); if (!small()) title.style.paddingLeft = `${(w + L) / 2 - ((xs + W) / 2) * k0}px`; else title.style.paddingLeft = ""; top = title.offsetTop + title.offsetHeight + (small() ? 34 : 56);
     const low = Math.max(...Object.values(at).map((p) => p[1])); el.style.height = `${top + (low + H) * k0 + 110}px`;
     spots.forEach((s, i) => { const [x, y] = at[P[i].scene]; Object.assign(s.style, { left: `${(w + L) / 2 + (x - xs / 2 - W / 2) * k0}px`, top: `${top + y * k0}px`, width: `${W * k0}px`, height: `${H * k0}px`, borderRadius: `${60 * k0}px` }); });
+    // A new screen size changes the map height, so an open project needs its place again.
+    if (goal) settle();
     robot = [...at[home]]; ride = fly = null; cam = target(); mark(); if (goal && !info.childElementCount) fill(info, index());
   };
   const send = (to, extra) => { const pts = [robot, ...path(home, to)], long = clamp(sum(lens(pts)) / 1500, 1.4, 3.8); ride = { pts, t: 0, long, off: goal === home ? 0 : 1, ...extra }; home = to; mark(); };
@@ -55,8 +59,7 @@ const map = (() => {
     const was = goal; goal = i === null ? null : P[i].scene; el.classList.toggle("is-near", !!goal); document.documentElement.style.overflow = goal ? "hidden" : ""; info.replaceChildren();
     if (goal) { info.dataset.tone = P[i].tone; }
     const from = { ...cam };
-    // Move the page behind the open project, so closing it lands on the same place in the map.
-    if (goal) { const y = el.getBoundingClientRect().top + window.scrollY + clamp(top + (at[goal][1] + H / 2) * k0 - h / 2, 0, el.offsetHeight - h); document.documentElement.style.overflow = ""; scrollTo({ top: Math.max(0, y), behavior: "instant" }); document.documentElement.style.overflow = "hidden"; if (!listed) one(".close", bar).focus({ preventScroll: true }); }
+    if (goal) { settle(); if (!listed) one(".close", bar).focus({ preventScroll: true }); }
     else if (was) spots[P.findIndex((p) => p.scene === was)].focus({ preventScroll: true });
     mark();
     if (still) { if (goal) { home = goal; robot = [...at[goal]]; fill(info, i); } cam = target(); return; }

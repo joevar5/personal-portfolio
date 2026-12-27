@@ -60,6 +60,7 @@ test("the projects map has every project, and its roads join projects that exist
   for (const id of [...projectMap.order, ...projectMap.roads.flatMap(([from, to]) => [from, to])]) assert.ok(ids.includes(id), id);
   for (const slug of files) assert.equal(map.includes(`href="/projects/${slug}/"`), slug !== "infradojo", slug);
   assert.match(pages["projects/infradojo/index.html"], /url=\/projects\/"/);
+  assert.equal(ids[0], "infradojo");
   assert.doesNotMatch(map, /<p class="d">\s*#/);
 });
 
@@ -82,7 +83,7 @@ test("a post card links to the post and shows its date", () => {
 test("links, section links, pictures, styles and scripts all lead somewhere", () => {
   const broken = [];
   for (const [file, text] of Object.entries(pages)) {
-    for (const [, link] of text.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    for (const [, link] of text.matchAll(/(?:href|src|poster)="([^"]+)"/g)) {
       // "#top" works in every browser without an element of that name.
       if (!/^[/#]/.test(link) || link === "#top") continue;
       const [path, hash] = link.split("#");
@@ -100,7 +101,7 @@ test("no page prints a missing value", () => {
 test("in a subfolder, every link and file address starts with the folder", () => {
   execFileSync(process.execPath, [join(root, "scripts/build.mjs")], { env: { ...process.env, SITE_URL: "https://example.com/sub" } });
   for (const file of readdirSync(dist, { recursive: true }).filter((f) => f.endsWith(".html"))) {
-    assert.doesNotMatch(readFileSync(join(dist, file), "utf8"), /((href|src)="|; url=)\/(?!sub\/)/, file);
+    assert.doesNotMatch(readFileSync(join(dist, file), "utf8"), /((href|src|poster)="|; url=)\/(?!sub\/)/, file);
   }
   execFileSync(process.execPath, [join(root, "scripts/build.mjs")]);
 });

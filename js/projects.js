@@ -21,6 +21,33 @@ if (still) { const again = () => dispatchEvent(new Event("still")); document.fon
 const heights = new ResizeObserver((list) => list.forEach(({ target }) => target.style.setProperty("--h", `${target.offsetHeight}px`)));
 document.querySelectorAll(".floor").forEach((floor) => heights.observe(floor));
 
+// The InfraDojo arcade machine: a short silent clip on hover, or in view on a touch screen. Start and the four buttons play the full video with sound.
+const cab = document.querySelector(".cab"), video = cab.querySelector("video"), parts = [...cab.querySelectorAll("[data-at]")];
+const full = video.src, touch = matchMedia("(hover: none)");
+let on = false, inView = false, covered = false;
+const demo = () => { on = false; cab.classList.remove("cab-on"); video.controls = false; video.muted = video.loop = true; video.src = video.dataset.src; };
+const silent = () => { if (!on && !still) video.play().catch(() => {}); };
+const start = (at) => {
+  if (!on) { on = true; cab.classList.add("cab-on"); video.controls = true; video.muted = video.loop = false; video.src = full; }
+  const jump = () => { video.currentTime = at; };
+  if (video.readyState) jump(); else video.addEventListener("loadedmetadata", jump, { once: true });
+  video.play().catch(() => {});
+};
+demo();
+cab.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") silent(); });
+cab.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse" && !on && !touch.matches) video.pause(); });
+cab.querySelector(".cab-start").addEventListener("click", () => { start(0); video.focus({ preventScroll: true }); });
+parts.forEach((part) => part.addEventListener("click", () => start(Number(part.dataset.at))));
+video.addEventListener("ended", demo);
+video.addEventListener("timeupdate", () => {
+  const now = video.currentTime < Number(cab.dataset.end) ? parts.findLast((part) => video.currentTime >= Number(part.dataset.at)) : null;
+  parts.forEach((part) => part.classList.toggle("now", part === now));
+});
+// The next card slides over this one, so the video also stops once that card is past the middle of the screen.
+const look = () => { if (!inView || covered) video.pause(); else if (touch.matches) silent(); };
+new IntersectionObserver(([e]) => { inView = e.isIntersecting; look(); }, { threshold: 0.4 }).observe(cab.querySelector(".cab-screen"));
+new IntersectionObserver(([e]) => { covered = e.isIntersecting; look(); }, { rootMargin: "0px 0px -50% 0px" }).observe(cab.closest(".floor").nextElementSibling);
+
 document.querySelectorAll("[data-how]").forEach((button) => button.addEventListener("click", () => document.getElementById(`how-${button.dataset.how}`).showModal()));
 document.querySelectorAll("dialog").forEach((dialog) => dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); }));
 

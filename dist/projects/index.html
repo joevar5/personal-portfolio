@@ -47,8 +47,9 @@
 </nav>
 </header>
 <main>
-<section class="map" aria-label="Projects" data-roads="[[&quot;swarm&quot;,&quot;gradic&quot;,&quot;Smart routing&quot;,&quot;#ff9a7a&quot;],[&quot;gradic&quot;,&quot;flex&quot;,&quot;Cost saving&quot;,&quot;#ffb94d&quot;],[&quot;flex&quot;,&quot;runwell&quot;,&quot;Failure recovery&quot;,&quot;#7ee0cc&quot;],[&quot;flex&quot;,&quot;million&quot;,&quot;GPU scaling&quot;,&quot;#c3b4ff&quot;],[&quot;million&quot;,&quot;token&quot;,&quot;Model serving&quot;,&quot;#8cc4ff&quot;],[&quot;token&quot;,&quot;json-trace&quot;,&quot;Side projects&quot;],[&quot;json-trace&quot;,&quot;timebox&quot;]]">
+<section class="map" aria-label="Projects" data-roads="[[&quot;infradojo&quot;,&quot;swarm&quot;,&quot;Training ground&quot;,&quot;#ffb94d&quot;],[&quot;swarm&quot;,&quot;gradic&quot;,&quot;Smart routing&quot;,&quot;#ff9a7a&quot;],[&quot;gradic&quot;,&quot;flex&quot;,&quot;Cost saving&quot;,&quot;#ffb94d&quot;],[&quot;flex&quot;,&quot;runwell&quot;,&quot;Failure recovery&quot;,&quot;#7ee0cc&quot;],[&quot;flex&quot;,&quot;million&quot;,&quot;GPU scaling&quot;,&quot;#c3b4ff&quot;],[&quot;million&quot;,&quot;token&quot;,&quot;Model serving&quot;,&quot;#8cc4ff&quot;],[&quot;token&quot;,&quot;json-trace&quot;,&quot;Everyday tools&quot;],[&quot;json-trace&quot;,&quot;timebox&quot;]]">
 <div class="map-title"><h1>How my projects connect</h1><p>Each road shows the main job two projects share. Pick one to go inside.</p></div>
+<button class="spot" type="button" data-id="infradojo" data-tone="dojo" data-image="/images/infradojo.jpg" aria-label="InfraDojo"></button>
 <button class="spot" type="button" data-id="swarm" data-tone="swarm" data-image="" aria-label="SwarmOps"></button>
 <button class="spot" type="button" data-id="gradic" data-tone="gradic" data-image="" aria-label="Gradic"></button>
 <button class="spot" type="button" data-id="runwell" data-tone="runwell" data-image="" aria-label="Runwell"></button>
@@ -57,12 +58,12 @@
 <button class="spot" type="button" data-id="million" data-tone="million" data-image="" aria-label="Millionfold"></button>
 <button class="spot" type="button" data-id="json-trace" data-tone="side" data-image="/images/json-trace.jpg" aria-label="JSON Trace"></button>
 <button class="spot" type="button" data-id="timebox" data-tone="side" data-image="/images/timebox.jpg" aria-label="Timebox"></button>
-<button class="spot" type="button" data-id="infradojo" data-tone="side" data-image="/images/infradojo.jpg" aria-label="InfraDojo"></button>
 <div class="stage">
 <canvas aria-hidden="true"></canvas>
 <nav class="side" id="side" aria-label="All projects">
-<h2>Projects</h2><ul><li><button type="button" data-i="0"><i data-tone="swarm"></i>SwarmOps</button></li><li><button type="button" data-i="1"><i data-tone="gradic"></i>Gradic</button></li><li><button type="button" data-i="2"><i data-tone="runwell"></i>Runwell</button></li><li><button type="button" data-i="3"><i data-tone="flex"></i>FlexFleet</button></li><li><button type="button" data-i="4"><i data-tone="token"></i>TokenForge</button></li><li><button type="button" data-i="5"><i data-tone="million"></i>Millionfold</button></li></ul>
-<h2>Side projects</h2><ul><li><button type="button" data-i="6"><i data-tone="side"></i>JSON Trace</button></li><li><button type="button" data-i="7"><i data-tone="side"></i>Timebox</button></li><li><button type="button" data-i="8"><i data-tone="side"></i>InfraDojo</button></li></ul>
+<h2>Home base</h2><ul><li><button type="button" data-i="0"><i data-tone="dojo"></i>InfraDojo</button></li></ul>
+<h2>AI systems</h2><ul><li><button type="button" data-i="1"><i data-tone="swarm"></i>SwarmOps</button></li><li><button type="button" data-i="2"><i data-tone="gradic"></i>Gradic</button></li><li><button type="button" data-i="3"><i data-tone="runwell"></i>Runwell</button></li><li><button type="button" data-i="4"><i data-tone="flex"></i>FlexFleet</button></li><li><button type="button" data-i="5"><i data-tone="token"></i>TokenForge</button></li><li><button type="button" data-i="6"><i data-tone="million"></i>Millionfold</button></li></ul>
+<h2>Everyday tools</h2><ul><li><button type="button" data-i="7"><i data-tone="side"></i>JSON Trace</button></li><li><button type="button" data-i="8"><i data-tone="side"></i>Timebox</button></li></ul>
 <svg class="rider" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="12" width="28" height="24" rx="9" fill="#eceff3" stroke="#0b1a30" stroke-width="2"></rect><rect x="10" y="18" width="20" height="12" rx="6" fill="#0b1a30"></rect><circle cx="16" cy="24" r="2" fill="#ffb94d"></circle><circle cx="24" cy="24" r="2" fill="#ffb94d"></circle><path d="M8 15a12 12 0 0 1 24 0h3v3H5v-3z" fill="#ffb94d" stroke="#0b1a30" stroke-width="2" stroke-linejoin="round"></path></svg>
 </nav>
 <button class="side-open" type="button" aria-controls="side" aria-expanded="false">All projects</button>
@@ -70,6 +71,12 @@
 <div class="bar"><button class="round prev" type="button" aria-label="Previous project">←</button><button class="close" type="button">Back to the map</button><button class="round next" type="button" aria-label="Next project">→</button></div>
 </div>
 <ul class="map-list">
+<li data-tone="dojo"><p class="k">Home base</p>
+<h2>InfraDojo</h2>
+
+<p class="d">A free, open-source path into AI infrastructure that you learn by playing: incidents, labs, system design and cheat decks.</p>
+<p class="floor-btns"><a class="btn btn-tone" href="https://infradojo.joel-varghese.top/" target="_blank" rel="noopener noreferrer">Open InfraDojo</a></p>
+</li>
 <li data-tone="swarm"><p class="k">Agent orchestration system</p>
 <h2>SwarmOps</h2>
 <p class="h">Agents that know when to ask a human.</p>
@@ -106,23 +113,17 @@
 <p class="d">Sized and priced the whole service, from the first request to the daily bill.</p>
 <p class="floor-btns"><a class="btn btn-tone" href="https://infradojo.joel-varghese.top/#infra/p3/projects/project-204-million-user-inference/arena" target="_blank" rel="noopener noreferrer">View project<span class="sr-only">: Millionfold</span></a><button class="btn btn-line" type="button" data-how="million">How it works<span class="sr-only">: Millionfold</span></button></p>
 </li>
-<li data-tone="side"><p class="k">Side project</p>
+<li data-tone="side"><p class="k">Everyday tools</p>
 <h2>JSON Trace</h2>
 <p class="h">50+ people use it</p>
 <p class="d">Raw JSON is hard on the eyes. I wanted to see the shape of the data, so I made a tool that draws it as a map you can search, zoom and edit.</p>
 <p class="floor-btns"><a class="btn btn-tone" href="https://json-trace.netlify.app/" target="_blank" rel="noopener noreferrer">Open JSON Trace</a><a class="btn btn-line" href="/projects/json-trace/">Read more<span class="sr-only">: JSON Trace</span></a></p>
 </li>
-<li data-tone="side"><p class="k">Side project</p>
+<li data-tone="side"><p class="k">Everyday tools</p>
 <h2>Timebox</h2>
 <p class="h">30+ people use it</p>
 <p class="d">I wanted a day I could plan by the hour. Whatever I don't finish moves to tomorrow at midnight, so nothing gets lost.</p>
 <p class="floor-btns"><a class="btn btn-tone" href="https://timebox.joel-varghese.top/" target="_blank" rel="noopener noreferrer">Open Timebox</a><a class="btn btn-line" href="/projects/timebox/">Read more<span class="sr-only">: Timebox</span></a></p>
-</li>
-<li data-tone="side"><p class="k">Side project</p>
-<h2>InfraDojo</h2>
-
-<p class="d">A free, open-source path into AI infrastructure that you learn by playing: incidents, labs, system design and cheat decks.</p>
-<p class="floor-btns"><a class="btn btn-tone" href="https://infradojo.joel-varghese.top/" target="_blank" rel="noopener noreferrer">Open InfraDojo</a></p>
 </li>
 </ul>
 </section>

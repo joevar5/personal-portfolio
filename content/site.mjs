@@ -156,17 +156,29 @@ export const sideProjects = [
 
 // The map on /projects/. `order` places the projects two in a row; a project that is not in it goes at the end.
 // Each road joins two projects: from, to, the main job they share and its colour. A project without a road joins the one above it.
+// The InfraDojo arcade machine on the home page. Each button is a part of the video and the second it starts at.
+export const arcade = {
+  video: "/images/infradojo.mp4",
+  silent: "/images/infradojo-silent.mp4", // the first 22 seconds, small and without sound
+  poster: "/images/infradojo-video.jpg",
+  label: "InfraDojo launch video: go inside a GPU, fight a live outage, fix a broken container setup and face a mock interview",
+  parts: [["See", 6], ["Play", 12], ["Build", 22], ["Prove", 28]],
+  partsEnd: 40,
+};
+
 export const projectMap = {
   title: "How my projects connect",
   intro: "Each road shows the main job two projects share. Pick one to go inside.",
-  order: ["swarm", "gradic", "runwell", "flex", "token", "million", "json-trace", "timebox", "infradojo"],
+  groups: { dojo: "Home base", main: "AI systems", side: "Everyday tools" },
+  order: ["infradojo", "swarm", "gradic", "runwell", "flex", "token", "million", "json-trace", "timebox"],
   roads: [
+    ["infradojo", "swarm", "Training ground", "#ffb94d"],
     ["swarm", "gradic", "Smart routing", "#ff9a7a"],
     ["gradic", "flex", "Cost saving", "#ffb94d"],
     ["flex", "runwell", "Failure recovery", "#7ee0cc"],
     ["flex", "million", "GPU scaling", "#c3b4ff"],
     ["million", "token", "Model serving", "#8cc4ff"],
-    ["token", "json-trace", "Side projects"],
+    ["token", "json-trace", "Everyday tools"],
     ["json-trace", "timebox"],
   ],
 };

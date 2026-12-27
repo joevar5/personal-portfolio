@@ -45,6 +45,11 @@
   .map .info .h { font-size: 20px; }
 }
 
+/* On tablets the card is as wide as the picture above it. */
+@media (min-width: 600px) and (max-width: 899px) and (min-height: 900px) {
+  .map .info { width: calc(var(--pic) * 1.32 - 12px); margin-inline: auto; }
+}
+
 /* The project list: a route line beside the map on wide screens, a sheet behind "All projects" on small ones. */
 .map .side { position: absolute; z-index: 3; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #3f699d #0000; }
 .map .side h2 { color: #b7c8dc; font: 600 14px/1.4 var(--text); }

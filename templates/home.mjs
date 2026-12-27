@@ -1,4 +1,4 @@
-import { about, brands, brandsIntro, contact, projects, resourcesIntro, site } from "../content/site.mjs";
+import { about, arcade, brands, brandsIntro, contact, projects, resourcesIntro, site } from "../content/site.mjs";
 import { entries, holds, library } from "./content.mjs";
 import { html, pad } from "./html.mjs";
 import { cover, icon, letter, page, ring } from "./layout.mjs";
@@ -65,7 +65,11 @@ const dojo = html`
 <p class="floor-hook">${infraDojo.summary}</p>
 <p class="floor-btns">${outside("btn-tone", infraDojo.link, `Open ${infraDojo.title}`)}</p>
 </div>
-<a class="floor-shot" href="${infraDojo.link}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${infraDojo.image}" alt="" width="1200" height="750"></a>
+<div class="cab" data-end="${arcade.partsEnd}">
+<p class="cab-sign" aria-hidden="true">${infraDojo.title}</p>
+<div class="cab-screen"><video src="${arcade.video}" data-src="${arcade.silent}" poster="${arcade.poster}" width="720" height="900" preload="none" playsinline controls aria-label="${arcade.label}"></video><button class="cab-start" type="button">Press start<span class="sr-only"> to play the video with sound</span></button></div>
+<div class="cab-deck"><span class="cab-stick" aria-hidden="true"></span>${arcade.parts.map(([name, at]) => html`<button type="button" data-at="${at}"><i></i><span class="sr-only">Play the video from: </span>${name}</button>`)}</div>
+</div>
 </div>
 </article>`;
 

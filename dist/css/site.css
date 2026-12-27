@@ -419,7 +419,7 @@ html:not(.js) {
   .pass-in { display: block; position: static; }
   .pass-side { position: relative; display: block; aspect-ratio: 0.7; transform: none; }
   .pass-back { margin-top: 16px; }
-  .pass-tip, .floor canvas, [data-how] { display: none; }
+  .pass-tip, .floor canvas, [data-how], .cab-start, .cab-deck { display: none; }
 }
 
 /* ---------- Projects: one full screen each ---------- */
@@ -454,14 +454,74 @@ html:not(.js) {
 }
 .floors-more { position: relative; z-index: 3; padding: 8px 24px 80px; text-align: center; }
 .floor-grid { display: grid; gap: 26px; }
-.floor-shot {
-  display: block;
-  order: -1;
-  border-radius: 24px;
-  overflow: hidden;
-  img { display: block; width: 100%; height: auto; transition: transform 0.7s var(--settle); }
-  &:hover img { transform: scale(1.03); }
+/* The InfraDojo arcade machine. --s is the height of its screen. */
+.cab {
+  --s: min(54svh, 540px);
+  justify-self: center;
+  width: min(var(--s) * 0.8 + 60px, 100vw - 2 * var(--gutter) - 28px);
+  border-radius: 26px 26px 14px 14px;
+  background: #123a68;
+  box-shadow: inset 0 0 0 3px #2a5b94, 0 40px 70px -20px #000000aa;
 }
+.cab-sign { margin: 12px 12px 0; padding: 11px; border-radius: 16px 16px 4px 4px; background: var(--glow); color: #0b1a30; text-align: center; font: 600 28px/1 var(--display); letter-spacing: -0.03em; }
+.cab-screen {
+  position: relative;
+  margin: 12px 30px 16px;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  box-shadow: 0 0 0 8px #050d1a;
+  overflow: hidden;
+  video { display: block; width: 100%; height: 100%; object-fit: cover; background: #02040c; }
+}
+.cab-start {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  translate: -50% 0;
+  min-height: 46px;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--glow);
+  color: #0b1a30;
+  font: 600 16px var(--text);
+  white-space: nowrap;
+  .cab-on & { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cab-start { animation: cab-blink 1.4s steps(2, jump-none) infinite; }
+  @keyframes cab-blink { to { background: #eceff3; } }
+}
+.cab-deck {
+  display: grid;
+  grid-template-columns: 58px repeat(4, 1fr);
+  align-items: end;
+  gap: 4px;
+  margin: 0 -14px;
+  padding: 14px 18px 16px;
+  border-radius: 14px;
+  background: #1b4f8a;
+  box-shadow: 0 12px 0 #0c2a4e;
+  button { display: grid; justify-items: center; gap: 7px; padding: 4px 0; border: 0; background: none; color: #eceff3; font: 600 14px var(--text); }
+  i { width: 40px; height: 34px; border-radius: 50%; background: var(--glow); box-shadow: 0 6px 0 #a86c12; transition: 0.12s; }
+  button:hover i { filter: brightness(1.1); }
+  button:active i, .now i { translate: 0 5px; box-shadow: 0 1px 0 #a86c12; }
+  .now i { background: #7ee0cc; }
+}
+.cab-stick {
+  position: relative;
+  justify-self: center;
+  width: 42px;
+  height: 18px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: #0c2a4e;
+  &::before { content: ""; position: absolute; left: 18px; bottom: 8px; width: 6px; height: 36px; background: #c9ced4; }
+  &::after { content: ""; position: absolute; left: 9px; bottom: 38px; width: 24px; height: 24px; border-radius: 50%; background: #e5533c; }
+}
+/* Phones and tablets: the machine fits the screen in both directions. */
+@media (max-width: 899px) { .cab { --s: clamp(270px, 62svh, 520px); } }
+@media (max-width: 479px) { .cab-screen { margin-inline: 22px; } .cab-deck { grid-template-columns: repeat(4, 1fr); padding-inline: 8px; } .cab-stick { display: none; } }
 .floor-kind { color: var(--soft); font-size: 16px; font-weight: 600; }
 .floor-name { margin-top: 6px; font: 600 clamp(52px, 8.4vw, 124px) / 0.92 var(--display); letter-spacing: -0.05em; }
 .floor-hook { margin-top: 14px; font: 600 clamp(23px, 2.1vw, 31px) / 1.12 var(--display); letter-spacing: -0.035em; text-wrap: balance; }
@@ -469,7 +529,6 @@ html:not(.js) {
 .floor-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 @media (min-width: 900px) {
   .floor { display: grid; align-items: center; min-height: max(100svh, 700px); padding: 76px 0 30px; canvas { order: 0; height: min(76svh, 680px); aspect-ratio: auto; } }
-  .floor-shot { order: 0; }
   .floor-grid { grid-template-columns: 0.86fr 1.14fr; align-items: center; gap: 56px; }
   .floor-name { font-size: clamp(64px, min(7.6vw, 14svh), 118px); }
   .floor-did { font-size: 16px; }
