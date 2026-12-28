@@ -164,6 +164,7 @@ export const arcade = {
   label: "InfraDojo launch video: go inside a GPU, fight a live outage, fix a broken container setup and face a mock interview",
   parts: [["See", 6], ["Play", 12], ["Build", 22], ["Prove", 28]],
   partsEnd: 40,
+  learners: "20+", // the ticket on the side of the machine
 };
 
 export const projectMap = {

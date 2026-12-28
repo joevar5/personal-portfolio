@@ -67,6 +67,10 @@ const dojo = html`
 </div>
 <div class="cab" data-end="${arcade.partsEnd}">
 <p class="cab-sign" aria-hidden="true">${infraDojo.title}</p>
+<div class="cab-ticket">
+<p><b>${arcade.learners}</b> learners <em><svg viewBox="0 0 48 26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 23l12-9 9 5L44 4M33 3h12v11"/></svg>and growing</em></p>
+<p><b>You?</b> play next</p>
+</div>
 <div class="cab-screen"><video src="${arcade.video}" data-src="${arcade.silent}" poster="${arcade.poster}" width="720" height="900" preload="none" playsinline controls aria-label="${arcade.label}"></video><button class="cab-start" type="button">Press start<span class="sr-only"> to play the video with sound</span></button></div>
 <div class="cab-deck"><span class="cab-stick" aria-hidden="true"></span>${arcade.parts.map(([name, at]) => html`<button type="button" data-at="${at}"><i></i><span class="sr-only">Play the video from: </span>${name}</button>`)}</div>
 </div>
