@@ -235,12 +235,6 @@ function reveals() {
     ease: "power3.out",
     scrollTrigger: { trigger: el, start: "top 90%", once: true },
   }));
-  gsap.set("[data-tile]", { opacity: 0, y: 20, scale: 0.96 });
-  ScrollTrigger.batch("[data-tile]", {
-    start: "top 92%",
-    once: true,
-    onEnter: (tiles) => gsap.to(tiles, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out", stagger: 0.09 }),
-  });
   gsap.fromTo(".letter", { yPercent: -94 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".post-box", start: "top 76%", end: "top 20%", scrub: 0.5 } });
   const dawn = { trigger: ".foot-dawn", start: "top bottom", end: "bottom bottom", scrub: true };
   gsap.from(".foot-sun", { yPercent: 62, ease: "none", scrollTrigger: dawn });

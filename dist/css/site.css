@@ -956,17 +956,6 @@ html:not(.js) {
   font: 600 clamp(15px, 1.5vw, 18px) / 1.6 var(--display);
   letter-spacing: -0.02em;
 }
-.steps { display: grid; margin-top: clamp(36px, 5vw, 64px); }
-.step {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  align-content: start;
-  gap: 4px 12px;
-  padding-block: 20px;
-  border-top: 1px solid #d6dde72e;
-  .mono { padding-top: 6px; color: var(--dusk-6); }
-  p { max-width: 44ch; margin-top: 8px; color: var(--dusk-7); font-size: 16px; }
-}
 
 .post { display: grid; gap: 36px; margin-top: clamp(48px, 7vw, 96px); padding-top: clamp(36px, 5vw, 64px); border-top: 1px solid #d6dde72e; }
 .post .h2 { font-size: clamp(34px, 5vw, 64px); }
@@ -1054,11 +1043,8 @@ html:not(.js) {
 .letter-done { color: var(--ink); font-weight: 500; }
 @media (min-width: 720px) {
   .ask-end { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: clamp(24px, 4vw, 64px); .btn { min-width: 220px; margin-bottom: 5px; } }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
 }
 @media (min-width: 980px) {
-  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; }
-  .step { grid-template-columns: minmax(0, 1fr); }
   .post { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: 64px; }
 }
 

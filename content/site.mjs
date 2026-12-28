@@ -207,12 +207,6 @@ export const contact = {
   claim: "Claude Certified Architect and IBM engineer.",
   claimAccent: "Tell me the problem.",
   names: ["InfraDojo", "Gradic", "SwarmOps", "Millionfold"],
-  steps: [
-    { title: "Send a note", body: "Say what you are building or hiring for, and what is hard about it." },
-    { title: "We talk", body: "A short call to understand the problem and what success looks like." },
-    { title: "Start small", body: "A first working version you can try, before anything big." },
-    { title: "Measure it", body: "We check it against the goal and keep what works." },
-  ],
 };
 
 // The Workbench shelves, in order: what a visitor would say, the guide to start with, and the colours.

@@ -184,9 +184,6 @@ ${ring("ask-done-ring")}
 <ul class="ask-names" aria-label="Some of my projects">${contact.names.map((name) => html`<li>${name}</li>`)}</ul>
 </div>
 </div>
-<ol class="steps">${contact.steps.map((step, i) => html`
-<li class="step" data-tile><span class="mono">${pad(i + 1)}</span><div><h3 class="h3 on-dark">${step.title}</h3><p>${step.body}</p></div></li>`)}
-</ol>
 <div class="post" id="subscribe">
 <div data-rise>
 <p class="eyebrow on-dark">Subscribe</p>

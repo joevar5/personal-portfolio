@@ -117,7 +117,8 @@ const map = (() => {
     if (ride) {
       ride.t += dt; const p = clamp(ride.t / ride.long), was = robot; robot = along(ride.pts, ease(p)); roll += (robot[0] - was[0]) / 14;
       if (ride.stroll) cam = far();
-      else { const chase = { x: robot[0], y: robot[1] - 60, k: Math.min(0.55, w / 1700) }, end = near(goal), a = ease(p / 0.35), b = ease((p - 0.68) / 0.32), mix = (q) => { const s = q === "k" ? (x, y, f) => x * Math.pow(y / x, f) : lerp; return s(s(ride.from[q], chase[q], a), end[q], b); }; cam = { x: mix("x"), y: mix("y"), k: mix("k") }; }
+      // The robot fades out from 75% of the open project's zoom, so on short screens the drive stays below that.
+      else { const end = near(goal), chase = { x: robot[0], y: robot[1] - 60, k: Math.min(0.55, w / 1700, end.k * 0.75) }, a = ease(p / 0.35), b = ease((p - 0.68) / 0.32), mix = (q) => { const s = q === "k" ? (x, y, f) => x * Math.pow(y / x, f) : lerp; return s(s(ride.from[q], chase[q], a), end[q], b); }; cam = { x: mix("x"), y: mix("y"), k: mix("k") }; }
       if (p >= 1) { if (!ride.stroll) fill(info, ride.i); ride = null; }
     } else if (fly) { fly.t += dt; const p = ease(fly.t / fly.long), e = target(); cam = { x: lerp(fly.from.x, e.x, p), y: lerp(fly.from.y, e.y, p), k: fly.from.k * Math.pow(e.k / fly.from.k, p) }; if (fly.t >= fly.long) { if (goal) fill(info, fly.i); fly = null; } }
     else if (still || !goal) cam = target();
