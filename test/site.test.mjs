@@ -109,6 +109,13 @@ test("links, section links, pictures, styles and scripts all lead somewhere", ()
   assert.deepEqual(broken, []);
 });
 
+test("the sitemap lists every real page and nothing else", () => {
+  const listed = [...readFileSync(join(dist, "sitemap.xml"), "utf8").matchAll(/<loc>[^<]*?\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => `${m[1].slice(1)}index.html`);
+  const real = Object.keys(pages).filter((f) => f.endsWith("index.html") && !pages[f].includes('http-equiv="refresh"'));
+  assert.deepEqual(listed.sort(), real.sort());
+  assert.match(readFileSync(join(dist, "robots.txt"), "utf8"), /Sitemap: .+\/sitemap\.xml/);
+});
+
 test("no page prints a missing value", () => {
   for (const [file, text] of Object.entries(pages)) assert.doesNotMatch(text.replace(/<pre>[\s\S]*?<\/pre>/g, ""), /\[object Object\]|="undefined"|>undefined</, file);
 });

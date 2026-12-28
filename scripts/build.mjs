@@ -36,6 +36,11 @@ function build() {
   });
   pages["/feed.xml"] = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${esc(site.name)}</title><link>${site.url}</link><description>${esc(site.description)}</description>${items.join("")}</channel></rss>`;
 
+  // Every real page: not the error page, the feed or the pages that only forward.
+  const urls = Object.entries(pages).filter(([path, text]) => path.endsWith("/") && !text.includes('http-equiv="refresh"'));
+  pages["/sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(([path]) => `<url><loc>${site.url}${path}</loc></url>`).join("")}</urlset>`;
+  pages["/robots.txt"] = `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`;
+
   // Everything above worked, so the old build can go.
   rmSync(dist, { recursive: true, force: true });
   for (const [path, text] of Object.entries(pages)) {
