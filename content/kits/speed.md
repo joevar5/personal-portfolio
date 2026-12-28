@@ -3,7 +3,7 @@ order: 10
 key: "SPEED"
 art: "gauge"
 title: "Make your vibe-coded app feel fast"
-topic: "Performance"
+topic: "Coding agents"
 summary: "The full 25-fix speed prompt for Claude, plus how to measure before and after so you know it actually worked."
 name: "The speed prompt"
 what: "25 speed fixes for Claude to work through."

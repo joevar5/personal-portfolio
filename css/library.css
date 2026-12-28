@@ -32,7 +32,7 @@ html:not(.js) :is(.search, .st-nav, .st-at) { display: none; }
   b { grid-column: 1 / -1; font: 600 19px/1.08 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
 }
 @media (min-width: 900px) {
-  .topics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 64px; a { min-height: 132px; padding: 18px; } b { font-size: 23px; } }
+  .topics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 64px; a { min-height: 132px; padding: 18px; } b { font-size: 23px; } }
 }
 
 /* ---------- Tool cards ---------- */

@@ -222,7 +222,5 @@ export const shelves = [
   { topic: "Coding agents", say: "Keep my coding agent in check", start: "rules", bg: "#2c5a92", fg: "#eceff3" },
   { topic: "Design", say: "Make my site look better", start: "design", bg: "#d5623f", fg: "#0b1a30" },
   { topic: "Launch", say: "Launch my app", start: "aws", bg: "#ffb94d", fg: "#0b1a30" },
-  { topic: "Video", say: "Make better videos", start: "free-video-editor", bg: "#5cc6b0", fg: "#0b1a30" },
   { topic: "Local AI", say: "Run AI on my own device", start: "privatelm", bg: "#8fa6c1", fg: "#0b1a30" },
-  { topic: "Performance", say: "Make my app faster", start: "speed", bg: "#ffe9c4", fg: "#0b1a30" },
 ];

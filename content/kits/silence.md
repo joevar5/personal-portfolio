@@ -1,4 +1,5 @@
 ---
+draft: true
 order: 23
 key: "SILENCE"
 art: "wave"
