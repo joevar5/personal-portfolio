@@ -46,10 +46,11 @@ test("drafts are not published and everything else is", () => {
 });
 
 test("the library has every published post and guide, and the old lists lead to it", () => {
-  for (const file of Object.keys(pages).filter((f) => /^(blog|kits)\/.+\/index\.html$/.test(f))) {
+  for (const file of Object.keys(pages).filter((f) => /^(blog|kits)\/.+\/index\.html$/.test(f) && f !== "kits/ultron/index.html")) {
     assert.ok(pages["library/index.html"].includes(`href="/${file.replace("index.html", "")}"`), file);
   }
   for (const old of ["blog", "kits"]) assert.match(pages[`${old}/index.html`], /http-equiv="refresh" content="0; url=\/library\/"/);
+  assert.match(pages["kits/ultron/index.html"], /http-equiv="refresh" content="0; url=\/kits\/fluidvoice\/"/);
 });
 
 test("the projects map has every project, and its roads join projects that exist", () => {

@@ -22,6 +22,7 @@ function build() {
     "/library/": libraryList(),
     "/projects/": projectList(),
     "/kits/": moved("/library/"),
+    "/kits/ultron/": moved("/kits/fluidvoice/"),
     "/blog/": moved("/library/"),
     "/404.html": notFound(),
   };
