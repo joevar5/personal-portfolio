@@ -5,6 +5,10 @@ art: "video"
 title: "Make videos with code (beyond Remotion)"
 topic: "Video"
 summary: "Which of Motion Canvas, Manim and Revideo fits your video, how to start each one, and a ready prompt to hand your coding agent."
+name: "Video from code"
+what: "Motion Canvas, Manim and Revideo, compared."
+problem: "Which tool suits my video?"
+fix: "The right tool and a prompt to start."
 time: "20 min per tool"
 needs: ["Node.js (Motion Canvas, Revideo)", "Python (Manim)", "Claude Code or any coding agent"]
 ---

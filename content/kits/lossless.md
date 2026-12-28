@@ -5,6 +5,10 @@ art: "video"
 title: "Trim, split and fix videos in seconds without re-exporting"
 topic: "Video"
 summary: "How to use LosslessCut for the 5 jobs creators do most, with the exact clicks, and when you still need a real editor."
+name: "LosslessCut"
+what: "A free app that trims video without re-exporting."
+problem: "Trimming two seconds means a full export."
+fix: "Trimmed in seconds, at the same quality."
 time: "10 min"
 needs: ["Mac", "Windows or Linux", "LosslessCut (free download)"]
 ---

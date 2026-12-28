@@ -23,9 +23,11 @@
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/article.css">
+<link rel="stylesheet" href="/css/library.css">
 <script>var c=document.documentElement.classList;c.add("js");var n=performance.getEntriesByType("navigation")[0];if(location.hash&&!(n&&n.type==="reload"))c.add("seen")</script>
 <script defer src="/js/site.js"></script>
 <script defer src="/js/article.js"></script>
+<script defer src="/js/steps.js"></script>
 </head>
 <body data-email="joelvar541@gmail.com" data-first-name="Joel">
 <header class="nav-shell">
@@ -45,64 +47,45 @@
 </nav>
 </header>
 <main class="kp">
-<article>
-<header class="kp-hero">
-<div class="wrap kp-hero-grid">
-<div class="kp-hero-copy">
-<nav class="kp-crumbs" aria-label="Breadcrumb"><ol>
-<li><a href="/">Home</a></li>
-<li><a href="/library/">Workbench</a></li>
-<li aria-current="page">THEME</li>
+<div class="wrap st-grid">
+<div class="st-side">
+<a class="st-home" href="/library/">All guides</a>
+<a class="st-name" href="#start">shadcn themes</a>
+<nav aria-label="In this guide"><ol>
+<li><a href="#the-default-look-problem"><i>1</i><span>The default-look problem</span></a></li>
+<li><a href="#1-tweakcn-build-your-theme-visually-10-min"><i>2</i><span>1. tweakcn: build your theme visually (10 min)</span></a></li>
+<li><a href="#2-magic-ui-add-a-little-motion-10-min"><i>3</i><span>2. Magic UI: add a little motion (10 min)</span></a></li>
+<li><a href="#3-the-21st-mcp-stop-your-agent-inventing-components"><i>4</i><span>3. The 21st MCP: stop your agent inventing components</span></a></li>
+<li><a href="#the-prompt-that-ties-it-together"><i>5</i><span>The prompt that ties it together</span></a></li>
+<li><a href="#common-mistakes"><i>6</i><span>Common mistakes</span></a></li>
+<li><a href="#links"><i>7</i><span>Links</span></a></li>
 </ol></nav>
-<p class="kp-kicker"><span class="pulse" aria-hidden="true"></span>Design · Guide 13</p>
-<h1 class="kp-h1">Make your shadcn site stop looking like every other one</h1>
-<p class="kp-promise">Build a real theme with tweakcn, add motion with Magic UI, stop your agent inventing components with the 21st MCP, plus a prompt that applies it all.</p>
-<dl class="kp-facts"><div><dt>Takes</dt><dd>30 min</dd></div></dl>
-
-<div class="kp-start"><a class="btn btn-chalk" href="#the-default-look-problem">Start the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a></div>
-
 </div>
-<div class="kp-door" aria-hidden="true"><span class="kp-door-arch"></span><span class="kp-door-glow"></span><span class="kit-cover kc-v1 kp-cover" aria-hidden="true">
-<span class="kit-title">Make your shadcn site stop looking like every other one</span>
-<svg class="kit-art" viewBox="0 0 480 344"><circle cx="150" cy="150" r="104" /> <circle cx="290" cy="150" r="104" /> <circle cx="220" cy="246" r="104" /> <circle cx="220" cy="180" r="22" class="art-dot" /> <path d="M390 300h60M390 336h36" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> THEME <b>13</b></span>
-</span><span class="kp-door-floor"></span></div>
+<article class="st-main">
+<section class="st-part st-cover" id="start" style="--bg:#d5623f;--fg:#0b1a30">
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="24" y="36" width="118" height="128" rx="10" fill="#ffffff" /><circle cx="36" cy="47" r="2.6" fill="#b7c0cb" /><circle cx="45" cy="47" r="2.6" fill="#b7c0cb" /><circle cx="54" cy="47" r="2.6" fill="#b7c0cb" /><rect x="36" y="60" width="94" height="40" rx="6" fill="#b7c0cb" /><rect x="36" y="108" width="70" height="6" rx="3" fill="#b7c0cb" /><rect x="36" y="126" width="58" height="22" rx="5" fill="#0b1a30" /><path d="M148 100h22m-8-8l8 8-8 8" fill="none" stroke="#0b1a30" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /><rect x="180" y="36" width="118" height="128" rx="10" fill="#fff3d6" /><circle cx="192" cy="47" r="2.6" fill="#b7c0cb" /><circle cx="201" cy="47" r="2.6" fill="#b7c0cb" /><circle cx="210" cy="47" r="2.6" fill="#b7c0cb" /><rect x="192" y="60" width="94" height="40" rx="16" fill="#ffb94d" /><rect x="192" y="108" width="70" height="6" rx="3" fill="#d5623f" /><rect x="192" y="126" width="58" height="22" rx="11" fill="#2c5a92" /><circle cx="270" cy="137" r="11" fill="#5cc6b0" /></svg>
+<h1>Make your shadcn site stop looking like every other one</h1>
+<p class="st-sum">Build a real theme with tweakcn, add motion with Magic UI, stop your agent inventing components with the 21st MCP, plus a prompt that applies it all.</p>
+<dl class="st-facts"><div><dt>Time</dt><dd>30 min</dd></div><div><dt>You need</dt><dd>A site using shadcn/ui + Tailwind</dd><dd>Claude Code or Cursor</dd><dd>Node.js</dd></div></dl>
 
-</div>
-<div class="wrap"><div class="kp-needs">
-<p>You need</p>
-<ul><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>A site using shadcn/ui + Tailwind</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Claude Code or Cursor</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Node.js</li></ul>
-</div></div>
-</header>
-<div class="wrap kp-main">
-<aside class="kp-rail">
-<span class="kp-bar" aria-hidden="true"></span>
-<details class="kp-toc" open>
-<summary>
-<span class="kp-toc-door" aria-hidden="true"><svg viewBox="0 0 32 38"><path d="M3 35V16a13 13 0 0 1 26 0v19z"></path><path class="kp-toc-read" pathLength="1" d="M3 35V16a13 13 0 0 1 26 0v19z"></path></svg><span>1</span></span>
-<span class="kp-toc-head"><span class="kp-toc-label">In this guide</span><span class="kp-toc-now">The default-look problem</span></span>
-<span class="kp-toc-n">7 parts</span>
-<span class="kp-toc-chev" aria-hidden="true"></span>
-</summary>
-<nav aria-label="In this guide">
-<ol>
-<li><a href="#the-default-look-problem"><span class="kp-toc-no">01</span><span class="kp-toc-t">The default-look problem</span></a></li>
-<li><a href="#1-tweakcn-build-your-theme-visually-10-min"><span class="kp-toc-no">02</span><span class="kp-toc-t">1. tweakcn: build your theme visually (10 min)</span></a></li>
-<li><a href="#2-magic-ui-add-a-little-motion-10-min"><span class="kp-toc-no">03</span><span class="kp-toc-t">2. Magic UI: add a little motion (10 min)</span></a></li>
-<li><a href="#3-the-21st-mcp-stop-your-agent-inventing-components"><span class="kp-toc-no">04</span><span class="kp-toc-t">3. The 21st MCP: stop your agent inventing components</span></a></li>
-<li><a href="#the-prompt-that-ties-it-together"><span class="kp-toc-no">05</span><span class="kp-toc-t">The prompt that ties it together</span></a></li>
-<li><a href="#common-mistakes"><span class="kp-toc-no">06</span><span class="kp-toc-t">Common mistakes</span></a></li>
-<li><a href="#links"><span class="kp-toc-no">07</span><span class="kp-toc-t">Links</span></a></li>
-</ol>
+<nav class="st-nav" aria-label="Parts">
+
+<a class="btn btn-open" href="#the-default-look-problem"><span>Start the guide</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </nav>
-</details>
-</aside>
-<div class="kp-col">
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 1 of 7</p><span class="st-bar"><i style="width:14%"></i></span></div>
 <div class="kit-body"><h2 id="the-default-look-problem">The default-look problem</h2>
 <p>Same grey cards, same black buttons, same rounded corners, on every page your agent ships. That&#39;s not your design, it&#39;s shadcn&#39;s defaults. shadcn is great; the fix is to stop shipping the default theme. These three free tools help (they&#39;re independent projects, not official shadcn tools).</p>
-<h2 id="1-tweakcn-build-your-theme-visually-10-min">1. tweakcn: build your theme visually (10 min)</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#start">Back</a>
+<a class="btn btn-open" href="#1-tweakcn-build-your-theme-visually-10-min"><span>Next: 1. tweakcn: build your theme visually (10 min)</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 2 of 7</p><span class="st-bar"><i style="width:29%"></i></span></div>
+<div class="kit-body"><h2 id="1-tweakcn-build-your-theme-visually-10-min">1. tweakcn: build your theme visually (10 min)</h2>
 <p><strong><a href="https://github.com/jnsahaj/tweakcn">tweakcn</a></strong> is a visual theme editor for shadcn/ui.</p>
 <ol>
 <li>Open the editor (link in the repo), start from a preset close to your vibe.</li>
@@ -111,15 +94,39 @@
 <li>Copy the generated CSS variables into your <code>globals.css</code> (it supports Tailwind v4).</li>
 </ol>
 <p>Rule of thumb: change at least <strong>colour, radius and font</strong>. Those three alone make it look like a different product.</p>
-<h2 id="2-magic-ui-add-a-little-motion-10-min">2. Magic UI: add a little motion (10 min)</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#the-default-look-problem">Back</a>
+<a class="btn btn-open" href="#2-magic-ui-add-a-little-motion-10-min"><span>Next: 2. Magic UI: add a little motion (10 min)</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 3 of 7</p><span class="st-bar"><i style="width:43%"></i></span></div>
+<div class="kit-body"><h2 id="2-magic-ui-add-a-little-motion-10-min">2. Magic UI: add a little motion (10 min)</h2>
 <p><strong><a href="https://github.com/magicuidesign/magicui">Magic UI</a></strong> has animated components and effects you copy and paste: marquees, number tickers, shimmer buttons, animated backgrounds. They&#39;re built for shadcn-style projects, so they install the same way (each component page shows the install command).</p>
 <p>Use <strong>one or two</strong> effects on the landing page (hero, social proof). Not on every section.</p>
-<h2 id="3-the-21st-mcp-stop-your-agent-inventing-components">3. The 21st MCP: stop your agent inventing components</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#1-tweakcn-build-your-theme-visually-10-min">Back</a>
+<a class="btn btn-open" href="#3-the-21st-mcp-stop-your-agent-inventing-components"><span>Next: 3. The 21st MCP: stop your agent inventing components</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 4 of 7</p><span class="st-bar"><i style="width:57%"></i></span></div>
+<div class="kit-body"><h2 id="3-the-21st-mcp-stop-your-agent-inventing-components">3. The 21st MCP: stop your agent inventing components</h2>
 <p>Instead of making up a pricing table from scratch, your agent searches <strong>10,000+ real React + Tailwind components</strong> and pulls one in. Get a free key at <a href="https://21st.dev/mcp">21st.dev/mcp</a>, then:</p>
 <pre><code>npx @21st-dev/cli@latest init --client claude
 </code></pre>
 <p>(Use <code>--client cursor</code> for Cursor.) Then just ask in plain language: <em>&quot;Find a good pricing section component and add it to /pricing.&quot;</em></p>
-<h2 id="the-prompt-that-ties-it-together">The prompt that ties it together</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#2-magic-ui-add-a-little-motion-10-min">Back</a>
+<a class="btn btn-open" href="#the-prompt-that-ties-it-together"><span>Next: The prompt that ties it together</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 5 of 7</p><span class="st-bar"><i style="width:71%"></i></span></div>
+<div class="kit-body"><h2 id="the-prompt-that-ties-it-together">The prompt that ties it together</h2>
 <pre><code>Restyle this shadcn/ui site so it stops looking like the default template.
 
 1. I pasted my new theme from tweakcn into globals.css. Make sure every component uses the CSS variables (no hard-coded colours, radii or shadows). List any that don&#39;t and fix them.
@@ -128,7 +135,15 @@
 4. For any new section I ask for, search the 21st MCP for an existing component first before writing one from scratch.
 Show me screenshots or a summary per page when done.
 </code></pre>
-<h2 id="common-mistakes">Common mistakes</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#3-the-21st-mcp-stop-your-agent-inventing-components">Back</a>
+<a class="btn btn-open" href="#common-mistakes"><span>Next: Common mistakes</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 6 of 7</p><span class="st-bar"><i style="width:86%"></i></span></div>
+<div class="kit-body"><h2 id="common-mistakes">Common mistakes</h2>
 <ul>
 <li><strong>Only changing the primary colour.</strong> Radius, font and spacing matter as much.</li>
 <li><strong>Animations everywhere.</strong> Motion should point at what matters. Two effects is plenty.</li>
@@ -136,56 +151,60 @@ Show me screenshots or a summary per page when done.
 <li><strong>Forgetting dark mode.</strong> Check every page in both themes.</li>
 <li><strong>Copying a component without checking it on mobile.</strong> Test at 390px wide.</li>
 </ul>
-<h2 id="links">Links</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#the-prompt-that-ties-it-together">Back</a>
+<a class="btn btn-open" href="#links"><span>Next: Links</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 7 of 7</p><span class="st-bar"><i style="width:100%"></i></span></div>
+<div class="kit-body"><h2 id="links">Links</h2>
 <ul>
 <li><a href="https://github.com/jnsahaj/tweakcn">tweakcn</a></li>
 <li><a href="https://github.com/magicuidesign/magicui">Magic UI</a></li>
 <li><a href="https://github.com/21st-dev/magic-mcp">21st MCP</a> · <a href="https://21st.dev/mcp">get a key</a></li>
 </ul>
 </div>
-</div>
-</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#common-mistakes">Back</a>
+<a class="btn btn-open" href="/library/"><span>Done. Find another</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+
 </article>
+</div>
 <section class="kp-related" aria-labelledby="kp-related-t">
 <div class="wrap">
 <div class="kp-related-head">
 <div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
 <a class="btn btn-ghost" href="/library/">Open the Workbench <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </div>
-<ul class="kit-grid kp-related-grid"><li><a class="kit-tile" href="/kits/icons/">
-<span class="kit-cover kc-v1 " aria-hidden="true">
-<span class="kit-title">Three free icon sets so your site stops looking like every AI site</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="60" y="20" width="96" height="96" rx="20" /> <circle cx="240" cy="68" r="48" /> <path d="M324 116l48-96 48 96z" /> <circle cx="108" cy="190" r="48" class="art-fill" /> <rect x="192" y="142" width="96" height="96" rx="20" /> <path d="M330 190h84M372 148v84" /> <path d="M60 340l48-96 48 96z" /> <path d="M198 292h84M198 320h56" /> <rect x="324" y="264" width="96" height="76" rx="20" /> <circle cx="372" cy="302" r="10" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> ICONS <b>16</b></span>
-</span>
-<span class="kit-kw">ICONS</span>
-<strong>Three free icon sets so your site stops looking like every AI site</strong>
-<span class="kit-sum">Which set fits your style, the install line for React, a prompt that swaps every icon safely, and how to keep icons consistent.</span>
-</a></li><li><a class="kit-tile" href="/kits/palette/">
-<span class="kit-cover kc-v0 " aria-hidden="true">
-<span class="kit-title">Give your AI-built site a real colour palette</span>
-<svg class="kit-art" viewBox="0 0 480 344"><circle cx="150" cy="150" r="104" /> <circle cx="290" cy="150" r="104" /> <circle cx="220" cy="246" r="104" /> <circle cx="220" cy="180" r="22" class="art-dot" /> <path d="M390 300h60M390 336h36" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> PALETTE <b>18</b></span>
-</span>
-<span class="kit-kw">PALETTE</span>
-<strong>Give your AI-built site a real colour palette</strong>
-<span class="kit-sum">Generate a full palette from one brand colour, tell your agent exactly which shade goes where, and check contrast, with copy-paste prompts.</span>
-</a></li><li><a class="kit-tile" href="/kits/interact/">
-<span class="kit-cover kc-v1 " aria-hidden="true">
-<span class="kit-title">Make your AI-built interface feel right, not just look done</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="40" y="30" width="400" height="290" rx="22" /> <path d="M40 88h400" /> <circle cx="78" cy="59" r="7" class="art-dot" /> <path d="M106 59h2M132 59h2" /> <rect x="76" y="124" width="150" height="160" rx="14" /> <path d="M262 136h140M262 182h140M262 228h84" /> <path d="M318 250l84 30-36 14-14 36z" class="art-fill" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> INTERACT <b>19</b></span>
-</span>
-<span class="kit-kw">INTERACT</span>
-<strong>Make your AI-built interface feel right, not just look done</strong>
-<span class="kit-sum">Use Vercel's 100+ interface rules 3 ways (review, memorise, build-time), with the install command, the rules that matter most, and a review prompt.</span>
-</a></li></ul>
+<ul class="fixes"><li style="--bg:#d5623f;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>My icons are on every AI-built site.</span></p>
+<p class="now"><span class="sr-only">With this: </span>A set that fits your style, swapped safely.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="22" y="34" width="84" height="132" rx="14" fill="#ffffff" /><path transform="translate(43 46) scale(1.75)" d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="#2c5a92" stroke-width="2" stroke-linejoin="round"/><path transform="translate(43 92) scale(1.75)" d="M12 20S3 14.5 3 8.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 9 1.6C21 14.5 12 20 12 20z" fill="none" stroke="#2c5a92" stroke-width="2" stroke-linejoin="round"/><text x="64" y="156" font-size="13" fill="#0b1a30" text-anchor="middle">Tabler</text><rect x="118" y="34" width="84" height="132" rx="14" fill="#ffffff" /><path transform="translate(139 46) scale(1.75)" d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="#0b1a30" stroke="#0b1a30" stroke-width="2" stroke-linejoin="round"/><path transform="translate(139 92) scale(1.75)" d="M12 20S3 14.5 3 8.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 9 1.6C21 14.5 12 20 12 20z" fill="#0b1a30" stroke="#0b1a30" stroke-width="2" stroke-linejoin="round"/><text x="160" y="156" font-size="13" fill="#0b1a30" text-anchor="middle">Phosphor</text><rect x="214" y="34" width="84" height="132" rx="14" fill="#ffffff" /><path transform="translate(235 46) scale(1.75)" d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="#d5623f" stroke-width="2" stroke-linejoin="round"/><path transform="translate(235 92) scale(1.75)" d="M12 20S3 14.5 3 8.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 9 1.6C21 14.5 12 20 12 20z" fill="none" stroke="#d5623f" stroke-width="2" stroke-linejoin="round"/><text x="256" y="156" font-size="13" fill="#0b1a30" text-anchor="middle">Iconoir</text></svg></div>
+<h3>Three icon sets</h3>
+<p>Free icons that most AI-built sites don't use.</p>
+<a href="/kits/icons/" aria-label="Open the guide: Three free icon sets so your site stops looking like every AI site">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">15 min</span>
+</li><li style="--bg:#d5623f;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>A different blue on every page.</span></p>
+<p class="now"><span class="sr-only">With this: </span>One palette, and a job for each shade.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><circle cx="56" cy="100" r="29" fill="#2c5a92" stroke="#ffffff" stroke-width="4"/><path d="M94 100h20m-8-8l8 8-8 8" fill="none" stroke="#0b1a30" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /><rect x="128" y="24" width="164" height="31" rx="0" fill="#e8f0fa" /><text x="140" y="45" font-size="13" fill="#0b1a30" >Page</text><rect x="128" y="55" width="164" height="31" rx="0" fill="#b9cfe9" /><text x="140" y="76" font-size="13" fill="#0b1a30" >Lines</text><rect x="128" y="86" width="164" height="31" rx="0" fill="#7fa6d6" /><text x="140" y="107" font-size="13" fill="#0b1a30" >Hover</text><rect x="128" y="117" width="164" height="31" rx="0" fill="#2c5a92" /><text x="140" y="138" font-size="13" fill="#ffffff" >Buttons</text><rect x="128" y="148" width="164" height="31" rx="0" fill="#0e2f56" /><text x="140" y="169" font-size="13" fill="#ffffff" >Text</text></svg></div>
+<h3>A real palette</h3>
+<p>A full set of shades from one brand colour.</p>
+<a href="/kits/palette/" aria-label="Open the guide: Give your AI-built site a real colour palette">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">20 min</span>
+</li><li style="--bg:#d5623f;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>It looks done, but I keep missing buttons.</span></p>
+<p class="now"><span class="sr-only">With this: </span>Checked against 100+ rules for good feel.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="44" y="16" width="100" height="190" rx="14" fill="#0b1a30" /><rect x="49" y="21" width="90" height="180" rx="10" fill="#ffffff" /><rect x="60" y="44" width="68" height="5" rx="2.5" fill="#b7c0cb" /><rect x="60" y="57" width="50" height="5" rx="2.5" fill="#b7c0cb" /><rect x="84" y="92" width="20" height="11" rx="3" fill="#d5623f" /><circle cx="94" cy="98" r="19" fill="none" stroke="#d5623f" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="134" cy="98" r="9" fill="#d5623f" /><path d="M130.5 94.5l7 7m0-7l-7 7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><rect x="176" y="16" width="100" height="190" rx="14" fill="#0b1a30" /><rect x="181" y="21" width="90" height="180" rx="10" fill="#ffffff" /><rect x="192" y="44" width="68" height="5" rx="2.5" fill="#b7c0cb" /><rect x="192" y="57" width="50" height="5" rx="2.5" fill="#b7c0cb" /><rect x="190" y="80" width="72" height="38" rx="19" fill="#2c5a92" /><text x="226" y="103.5" font-size="13" fill="#ffffff" text-anchor="middle">Buy</text><circle cx="266" cy="99" r="9" fill="#5cc6b0" /><path d="M262 99l3 3.5 5-6.5" fill="none" stroke="#0b1a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+<h3>Vercel's interface rules</h3>
+<p>100+ rules for how an interface should feel.</p>
+<a href="/kits/interact/" aria-label="Open the guide: Make your AI-built interface feel right, not just look done">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">15 min</span>
+</li></ul>
 </div>
 </section>
 <section class="kp-end" aria-label="What next">

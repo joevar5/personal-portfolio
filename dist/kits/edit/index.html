@@ -23,9 +23,11 @@
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/article.css">
+<link rel="stylesheet" href="/css/library.css">
 <script>var c=document.documentElement.classList;c.add("js");var n=performance.getEntriesByType("navigation")[0];if(location.hash&&!(n&&n.type==="reload"))c.add("seen")</script>
 <script defer src="/js/site.js"></script>
 <script defer src="/js/article.js"></script>
+<script defer src="/js/steps.js"></script>
 </head>
 <body data-email="joelvar541@gmail.com" data-first-name="Joel">
 <header class="nav-shell">
@@ -45,64 +47,45 @@
 </nav>
 </header>
 <main class="kp">
-<article>
-<header class="kp-hero">
-<div class="wrap kp-hero-grid">
-<div class="kp-hero-copy">
-<nav class="kp-crumbs" aria-label="Breadcrumb"><ol>
-<li><a href="/">Home</a></li>
-<li><a href="/library/">Workbench</a></li>
-<li aria-current="page">EDIT</li>
+<div class="wrap st-grid">
+<div class="st-side">
+<a class="st-home" href="/library/">All guides</a>
+<a class="st-name" href="#start">Claude video edits</a>
+<nav aria-label="In this guide"><ol>
+<li><a href="#setup-1-minute"><i>1</i><span>Setup (1 minute)</span></a></li>
+<li><a href="#setting-1-stop-claude-guessing-official-skills"><i>2</i><span>Setting 1: Stop Claude guessing (official skills)</span></a></li>
+<li><a href="#setting-2-captions-on-every-word"><i>3</i><span>Setting 2: Captions on every word</span></a></li>
+<li><a href="#setting-3-save-your-taste-once"><i>4</i><span>Setting 3: Save your taste once</span></a></li>
+<li><a href="#common-mistakes"><i>5</i><span>Common mistakes</span></a></li>
+<li><a href="#links"><i>6</i><span>Links</span></a></li>
 </ol></nav>
-<p class="kp-kicker"><span class="pulse" aria-hidden="true"></span>Video · Guide 5</p>
-<h1 class="kp-h1">The 3 settings that make Claude video edits good</h1>
-<p class="kp-promise">Official skills, word-perfect captions and a saved &quot;taste&quot; file. Full commands and my complete taste prompt.</p>
-<dl class="kp-facts"><div><dt>Takes</dt><dd>20 min</dd></div></dl>
-
-<div class="kp-start"><a class="btn btn-chalk" href="#setup-1-minute">Start the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a></div>
-
 </div>
-<div class="kp-door" aria-hidden="true"><span class="kp-door-arch"></span><span class="kp-door-glow"></span><span class="kit-cover kc-v2 kp-cover" aria-hidden="true">
-<span class="kit-title">The 3 settings that make Claude video edits good</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="30" y="40" width="420" height="150" rx="20" /> <path d="M210 82l58 34-58 34z" class="art-fill" /> <path d="M30 236h420" /> <rect x="30" y="262" width="130" height="56" rx="12" /> <rect x="176" y="262" width="84" height="56" rx="12" class="art-fill" /> <rect x="276" y="262" width="174" height="56" rx="12" /> <path d="M218 216v124" /> <circle cx="218" cy="212" r="12" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> EDIT <b>5</b></span>
-</span><span class="kp-door-floor"></span></div>
+<article class="st-main">
+<section class="st-part st-cover" id="start" style="--bg:#5cc6b0;--fg:#0b1a30">
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="30" y="24" width="180" height="152" rx="12" fill="#0b1a30" /><circle cx="120" cy="84" r="24" fill="#ffb94d" /><path d="M80 134a40 32 0 0 1 80 0z" fill="#ffffff"/><rect x="48" y="140" width="144" height="26" rx="6" fill="#ffffff" /><text x="120" y="158" font-size="13" fill="#0b1a30" text-anchor="middle" class="d">Every word right</text><text x="226" y="50" font-size="13" fill="#0b1a30" >Skills</text><rect x="226" y="58" width="70" height="6" rx="3" fill="#2f7f72" /><circle cx="276" cy="61" r="9" fill="#ffffff" /><text x="226" y="98" font-size="13" fill="#0b1a30" >Captions</text><rect x="226" y="106" width="70" height="6" rx="3" fill="#2f7f72" /><circle cx="288" cy="109" r="9" fill="#ffffff" /><text x="226" y="146" font-size="13" fill="#0b1a30" >Taste</text><rect x="226" y="154" width="70" height="6" rx="3" fill="#2f7f72" /><circle cx="262" cy="157" r="9" fill="#ffffff" /></svg>
+<h1>The 3 settings that make Claude video edits good</h1>
+<p class="st-sum">Official skills, word-perfect captions and a saved &quot;taste&quot; file. Full commands and my complete taste prompt.</p>
+<dl class="st-facts"><div><dt>Time</dt><dd>20 min</dd></div><div><dt>You need</dt><dd>Claude desktop app (Code tab) or Claude Code</dd><dd>Node.js 22+</dd><dd>Python 3</dd><dd>FFmpeg</dd></div></dl>
 
-</div>
-<div class="wrap"><div class="kp-needs">
-<p>You need</p>
-<ul><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Claude desktop app (Code tab) or Claude Code</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Node.js 22+</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Python 3</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>FFmpeg</li></ul>
-</div></div>
-</header>
-<div class="wrap kp-main">
-<aside class="kp-rail">
-<span class="kp-bar" aria-hidden="true"></span>
-<details class="kp-toc" open>
-<summary>
-<span class="kp-toc-door" aria-hidden="true"><svg viewBox="0 0 32 38"><path d="M3 35V16a13 13 0 0 1 26 0v19z"></path><path class="kp-toc-read" pathLength="1" d="M3 35V16a13 13 0 0 1 26 0v19z"></path></svg><span>1</span></span>
-<span class="kp-toc-head"><span class="kp-toc-label">In this guide</span><span class="kp-toc-now">Setup (1 minute)</span></span>
-<span class="kp-toc-n">6 parts</span>
-<span class="kp-toc-chev" aria-hidden="true"></span>
-</summary>
-<nav aria-label="In this guide">
-<ol>
-<li><a href="#setup-1-minute"><span class="kp-toc-no">01</span><span class="kp-toc-t">Setup (1 minute)</span></a></li>
-<li><a href="#setting-1-stop-claude-guessing-official-skills"><span class="kp-toc-no">02</span><span class="kp-toc-t">Setting 1: Stop Claude guessing (official skills)</span></a></li>
-<li><a href="#setting-2-captions-on-every-word"><span class="kp-toc-no">03</span><span class="kp-toc-t">Setting 2: Captions on every word</span></a></li>
-<li><a href="#setting-3-save-your-taste-once"><span class="kp-toc-no">04</span><span class="kp-toc-t">Setting 3: Save your taste once</span></a></li>
-<li><a href="#common-mistakes"><span class="kp-toc-no">05</span><span class="kp-toc-t">Common mistakes</span></a></li>
-<li><a href="#links"><span class="kp-toc-no">06</span><span class="kp-toc-t">Links</span></a></li>
-</ol>
+<nav class="st-nav" aria-label="Parts">
+
+<a class="btn btn-open" href="#setup-1-minute"><span>Start the guide</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </nav>
-</details>
-</aside>
-<div class="kp-col">
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 1 of 6</p><span class="st-bar"><i style="width:17%"></i></span></div>
 <div class="kit-body"><h2 id="setup-1-minute">Setup (1 minute)</h2>
 <p>Open the <strong>Claude desktop app → Code tab → Local</strong>, and point it at <strong>one folder</strong> for your footage, references and exports. Everything lives there, so Claude can see your clips and your past edits.</p>
 <p>Don&#39;t have the tools yet? Start with the <strong><a href="/kits/free-video-editor">free stack kit</a></strong>, it installs everything with one prompt.</p>
-<h2 id="setting-1-stop-claude-guessing-official-skills">Setting 1: Stop Claude guessing (official skills)</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#start">Back</a>
+<a class="btn btn-open" href="#setting-1-stop-claude-guessing-official-skills"><span>Next: Setting 1: Stop Claude guessing (official skills)</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 2 of 6</p><span class="st-bar"><i style="width:33%"></i></span></div>
+<div class="kit-body"><h2 id="setting-1-stop-claude-guessing-official-skills">Setting 1: Stop Claude guessing (official skills)</h2>
 <p>Without skills, Claude writes video code from memory, which is often out of date. Install the official ones so it reads the real docs.</p>
 <p>Remotion agent skills (run in your project):</p>
 <pre><code>npx skills add remotion-dev/skills
@@ -112,12 +95,28 @@
 claude plugin install hyperframes@hyperframes
 </code></pre>
 <p>Then in prompts, name them: &quot;Use the Remotion skills&quot; / &quot;Use HyperFrames for the motion graphics.&quot;</p>
-<h2 id="setting-2-captions-on-every-word">Setting 2: Captions on every word</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#setup-1-minute">Back</a>
+<a class="btn btn-open" href="#setting-2-captions-on-every-word"><span>Next: Setting 2: Captions on every word</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 3 of 6</p><span class="st-bar"><i style="width:50%"></i></span></div>
+<div class="kit-body"><h2 id="setting-2-captions-on-every-word">Setting 2: Captions on every word</h2>
 <p>Captions that pop word by word, exactly when you say them, need word-level timestamps:</p>
 <pre><code>whisper footage/clip.mp4 --model small --word_timestamps True --output_format json --output_dir captions
 </code></pre>
 <p>Tips: - <code>--model small</code> or <code>medium</code> is much more accurate than the default for names and tech words. - Add <code>--initial_prompt &quot;Claude, Remotion, HyperFrames&quot;</code> (your own words) so it spells your jargon right. - Then tell Claude: &quot;Use captions/clip.json word timings. Show max 3 words at a time, highlight the current word.&quot;</p>
-<h2 id="setting-3-save-your-taste-once">Setting 3: Save your taste once</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#setting-1-stop-claude-guessing-official-skills">Back</a>
+<a class="btn btn-open" href="#setting-3-save-your-taste-once"><span>Next: Setting 3: Save your taste once</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 4 of 6</p><span class="st-bar"><i style="width:67%"></i></span></div>
+<div class="kit-body"><h2 id="setting-3-save-your-taste-once">Setting 3: Save your taste once</h2>
 <p>This is the one nobody shows. Put 3-5 videos whose editing you love in <code>references/</code> and paste:</p>
 <pre><code>Study the videos in ./references as an expert short-form video editor.
 
@@ -140,7 +139,15 @@ Rules: be inspired by these, never copy them. No copying their exact graphics, m
 From now on, read STYLE.md before every edit, and tell me which rules you applied.
 </code></pre>
 <p>Every future edit starts from your taste instead of Claude&#39;s defaults. Update STYLE.md whenever you like an edit (&quot;add what worked in this one to STYLE.md&quot;).</p>
-<h2 id="common-mistakes">Common mistakes</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#setting-2-captions-on-every-word">Back</a>
+<a class="btn btn-open" href="#common-mistakes"><span>Next: Common mistakes</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 5 of 6</p><span class="st-bar"><i style="width:83%"></i></span></div>
+<div class="kit-body"><h2 id="common-mistakes">Common mistakes</h2>
 <ul>
 <li><strong>Picking references with different styles.</strong> 5 wildly different videos produce mushy rules. Pick ones that share the feel you want.</li>
 <li><strong>Vague style rules.</strong> &quot;Make it dynamic&quot; does nothing. Ask for numbers: seconds, pixels, words per line.</li>
@@ -148,7 +155,15 @@ From now on, read STYLE.md before every edit, and tell me which rules you applie
 <li><strong>Copying another creator.</strong> The rules are for pacing and craft. Your visuals, words and music stay yours.</li>
 <li><strong>Remotion licence.</strong> Free for solo creators and teams up to 3. Bigger companies need a company licence.</li>
 </ul>
-<h2 id="links">Links</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#setting-3-save-your-taste-once">Back</a>
+<a class="btn btn-open" href="#links"><span>Next: Links</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 6 of 6</p><span class="st-bar"><i style="width:100%"></i></span></div>
+<div class="kit-body"><h2 id="links">Links</h2>
 <ul>
 <li><a href="https://github.com/remotion-dev/skills">Remotion agent skills</a></li>
 <li><a href="https://github.com/heygen-com/hyperframes">HyperFrames</a></li>
@@ -156,49 +171,45 @@ From now on, read STYLE.md before every edit, and tell me which rules you applie
 <li><a href="https://code.claude.com/docs/en/desktop">Claude Code desktop docs</a></li>
 </ul>
 </div>
-</div>
-</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#common-mistakes">Back</a>
+<a class="btn btn-open" href="/library/"><span>Done. Find another</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+
 </article>
+</div>
 <section class="kp-related" aria-labelledby="kp-related-t">
 <div class="wrap">
 <div class="kp-related-head">
 <div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
 <a class="btn btn-ghost" href="/library/">Open the Workbench <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </div>
-<ul class="kit-grid kp-related-grid"><li><a class="kit-tile" href="/kits/free-video-editor/">
-<span class="kit-cover kc-v0 " aria-hidden="true">
-<span class="kit-title">The free Claude video editor stack</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="30" y="40" width="420" height="150" rx="20" /> <path d="M210 82l58 34-58 34z" class="art-fill" /> <path d="M30 236h420" /> <rect x="30" y="262" width="130" height="56" rx="12" /> <rect x="176" y="262" width="84" height="56" rx="12" class="art-fill" /> <rect x="276" y="262" width="174" height="56" rx="12" /> <path d="M218 216v124" /> <circle cx="218" cy="212" r="12" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> FREE <b>3</b></span>
-</span>
-<span class="kit-kw">FREE</span>
-<strong>The free Claude video editor stack</strong>
-<span class="kit-sum">Every free tool behind the &quot;Claude video editor&quot; people sell, how to install all of it with one prompt, and your first edit.</span>
-</a></li><li><a class="kit-tile" href="/kits/silence/">
-<span class="kit-cover kc-v0 " aria-hidden="true">
-<span class="kit-title">Cut the silences out of talking videos automatically</span>
-<svg class="kit-art" viewBox="0 0 480 344"><path d="M40 180v0M70 150v60M100 110v140M130 140v80M160 60v240" /> <path d="M250 180h0M280 180h0" /> <path d="M320 120v120M350 80v200M380 140v80M410 160v40M440 180v0" /> <rect x="196" y="40" width="94" height="280" rx="16" class="art-dash" /> <circle cx="243" cy="180" r="12" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> SILENCE <b>12</b></span>
-</span>
-<span class="kit-kw">SILENCE</span>
-<strong>Cut the silences out of talking videos automatically</strong>
-<span class="kit-sum">Install auto-editor, the 3 commands that matter, the settings for natural-sounding cuts, and how to send the result to Premiere, Resolve or Final Cut.</span>
-</a></li><li><a class="kit-tile" href="/kits/animate/">
-<span class="kit-cover kc-v2 " aria-hidden="true">
-<span class="kit-title">Make videos with code (beyond Remotion)</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="30" y="40" width="420" height="150" rx="20" /> <path d="M210 82l58 34-58 34z" class="art-fill" /> <path d="M30 236h420" /> <rect x="30" y="262" width="130" height="56" rx="12" /> <rect x="176" y="262" width="84" height="56" rx="12" class="art-fill" /> <rect x="276" y="262" width="174" height="56" rx="12" /> <path d="M218 216v124" /> <circle cx="218" cy="212" r="12" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> ANIMATE <b>14</b></span>
-</span>
-<span class="kit-kw">ANIMATE</span>
-<strong>Make videos with code (beyond Remotion)</strong>
-<span class="kit-sum">Which of Motion Canvas, Manim and Revideo fits your video, how to start each one, and a ready prompt to hand your coding agent.</span>
-</a></li></ul>
+<ul class="fixes"><li style="--bg:#5cc6b0;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>People charge for a Claude video editor.</span></p>
+<p class="now"><span class="sr-only">With this: </span>The same kind of setup, free, from one prompt.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><path d="M24 34a6 6 0 0 1 6-6h28l8 8h68a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6z" fill="#ffb94d"/><text x="36" y="60" font-size="13" fill="#0b1a30" >Footage</text><path d="M24 82a6 6 0 0 1 6-6h28l8 8h68a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6z" fill="#ffb94d"/><text x="36" y="108" font-size="13" fill="#0b1a30" >References</text><path d="M24 130a6 6 0 0 1 6-6h28l8 8h68a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6z" fill="#ffb94d"/><text x="36" y="156" font-size="13" fill="#0b1a30" >Exports</text><path d="M150 98h26m-8-8l8 8-8 8" fill="none" stroke="#0b1a30" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /><rect x="190" y="48" width="108" height="84" rx="12" fill="#0b1a30" /><circle cx="244" cy="86" r="21" fill="#ffffff" /><path d="M238.12 76.55l16.8 9.450000000000001-16.8 9.450000000000001z" fill="#0b1a30"/><rect x="214" y="144" width="60" height="26" rx="13" fill="#ffffff" /><text x="244" y="161.5" font-size="13" fill="#0b1a30" text-anchor="middle">Free</text></svg></div>
+<h3>Free video editor</h3>
+<p>The free tools behind paid &quot;Claude editors&quot;.</p>
+<a href="/kits/free-video-editor/" aria-label="Open the guide: The free Claude video editor stack">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">30 min</span>
+</li><li style="--bg:#5cc6b0;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>Half an hour spent cutting pauses.</span></p>
+<p class="now"><span class="sr-only">With this: </span>Silences gone in seconds.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="28" y="51" width="4" height="22" rx="2" fill="#0b1a30" /><rect x="35" y="40" width="4" height="44" rx="2" fill="#0b1a30" /><rect x="42" y="47" width="4" height="30" rx="2" fill="#0b1a30" /><rect x="49" y="37" width="4" height="50" rx="2" fill="#0b1a30" /><rect x="56" y="49" width="4" height="26" rx="2" fill="#0b1a30" /><rect x="63" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="70" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="77" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="84" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="91" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="98" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="105" y="44" width="4" height="36" rx="2" fill="#0b1a30" /><rect x="112" y="35" width="4" height="54" rx="2" fill="#0b1a30" /><rect x="119" y="48" width="4" height="28" rx="2" fill="#0b1a30" /><rect x="126" y="39" width="4" height="46" rx="2" fill="#0b1a30" /><rect x="133" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="140" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="147" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="154" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="161" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="168" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="175" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="182" y="47" width="4" height="30" rx="2" fill="#0b1a30" /><rect x="189" y="38" width="4" height="48" rx="2" fill="#0b1a30" /><rect x="196" y="43" width="4" height="38" rx="2" fill="#0b1a30" /><rect x="203" y="36" width="4" height="52" rx="2" fill="#0b1a30" /><rect x="210" y="50" width="4" height="24" rx="2" fill="#0b1a30" /><rect x="217" y="42" width="4" height="40" rx="2" fill="#0b1a30" /><rect x="224" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="231" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="238" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="245" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="252" y="45" width="4" height="34" rx="2" fill="#0b1a30" /><rect x="259" y="37" width="4" height="50" rx="2" fill="#0b1a30" /><rect x="266" y="48" width="4" height="28" rx="2" fill="#0b1a30" /><rect x="273" y="41" width="4" height="42" rx="2" fill="#0b1a30" /><rect x="280" y="52" width="4" height="20" rx="2" fill="#0b1a30" /><rect x="287" y="47" width="4" height="30" rx="2" fill="#0b1a30" /><rect x="60" y="32" width="46" height="60" rx="6" fill="#d5623f" opacity=".5"/><rect x="130" y="32" width="53" height="60" rx="6" fill="#d5623f" opacity=".5"/><rect x="221" y="32" width="32" height="60" rx="6" fill="#d5623f" opacity=".5"/><path d="M160 100v20m-7-7l7 7 7-7" fill="none" stroke="#0b1a30" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /><rect x="80" y="139" width="4" height="22" rx="2" fill="#ffffff" /><rect x="87" y="128" width="4" height="44" rx="2" fill="#ffffff" /><rect x="94" y="135" width="4" height="30" rx="2" fill="#ffffff" /><rect x="101" y="125" width="4" height="50" rx="2" fill="#ffffff" /><rect x="108" y="137" width="4" height="26" rx="2" fill="#ffffff" /><rect x="115" y="132" width="4" height="36" rx="2" fill="#ffffff" /><rect x="122" y="123" width="4" height="54" rx="2" fill="#ffffff" /><rect x="129" y="136" width="4" height="28" rx="2" fill="#ffffff" /><rect x="136" y="127" width="4" height="46" rx="2" fill="#ffffff" /><rect x="143" y="135" width="4" height="30" rx="2" fill="#ffffff" /><rect x="150" y="126" width="4" height="48" rx="2" fill="#ffffff" /><rect x="157" y="131" width="4" height="38" rx="2" fill="#ffffff" /><rect x="164" y="124" width="4" height="52" rx="2" fill="#ffffff" /><rect x="171" y="138" width="4" height="24" rx="2" fill="#ffffff" /><rect x="178" y="130" width="4" height="40" rx="2" fill="#ffffff" /><rect x="185" y="133" width="4" height="34" rx="2" fill="#ffffff" /><rect x="192" y="125" width="4" height="50" rx="2" fill="#ffffff" /><rect x="199" y="136" width="4" height="28" rx="2" fill="#ffffff" /><rect x="206" y="129" width="4" height="42" rx="2" fill="#ffffff" /><rect x="213" y="140" width="4" height="20" rx="2" fill="#ffffff" /><rect x="220" y="135" width="4" height="30" rx="2" fill="#ffffff" /><rect x="227" y="138" width="4" height="24" rx="2" fill="#ffffff" /><rect x="234" y="143" width="4" height="14" rx="2" fill="#ffffff" /></svg></div>
+<h3>auto-editor</h3>
+<p>A free tool that cuts the pauses out of a video.</p>
+<a href="/kits/silence/" aria-label="Open the guide: Cut the silences out of talking videos automatically">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">10 min</span>
+</li><li style="--bg:#5cc6b0;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>Which tool suits my video?</span></p>
+<p class="now"><span class="sr-only">With this: </span>The right tool and a prompt to start.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="22" y="34" width="136" height="132" rx="10" fill="#0b1a30" /><text x="36" y="62" font-size="13" fill="#ffb94d" class="m">circle()</text><text x="36" y="84" font-size="13" fill="#7fb0ee" class="m">.grow(2)</text><text x="36" y="106" font-size="13" fill="#7fb0ee" class="m">.move(80)</text><path d="M166 100h20m-8-8l8 8-8 8" fill="none" stroke="#0b1a30" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /><rect x="196" y="46" width="104" height="108" rx="10" fill="#ffffff" /><circle cx="222" cy="100" r="9" fill="#b7c0cb" /><circle cx="242" cy="90" r="13" fill="#7fb0ee" /><circle cx="270" cy="82" r="19" fill="#2c5a92" /><rect x="206" y="140" width="84" height="5" rx="2" fill="#b7c0cb" /><rect x="206" y="140" width="50" height="5" rx="2" fill="#d5623f" /></svg></div>
+<h3>Video from code</h3>
+<p>Motion Canvas, Manim and Revideo, compared.</p>
+<a href="/kits/animate/" aria-label="Open the guide: Make videos with code (beyond Remotion)">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">20 min per tool</span>
+</li></ul>
 </div>
 </section>
 <section class="kp-end" aria-label="What next">

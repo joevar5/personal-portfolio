@@ -5,6 +5,10 @@ art: "video"
 title: "The free Claude video editor stack"
 topic: "Video"
 summary: "Every free tool behind the \"Claude video editor\" people sell, how to install all of it with one prompt, and your first edit."
+name: "Free video editor"
+what: "The free tools behind paid \"Claude editors\"."
+problem: "People charge for a Claude video editor."
+fix: "The same kind of setup, free, from one prompt."
 time: "30 min"
 needs: ["Claude Code (desktop app or terminal)", "Mac / Windows / Linux", "Node.js 22+"]
 ---

@@ -5,6 +5,10 @@ art: "chip"
 title: "Run the 145B Edge0 model on your own machine"
 topic: "Local AI"
 summary: "Can your computer run it, the setup path step by step, a prompt that makes Claude Code do the build for you, and the licence catch."
+name: "Edge0 145B"
+what: "A very large AI model you run on your own computer."
+problem: "Big AI models live on someone else's server."
+fix: "A 145B model on your own machine."
 time: "1-3 hours (mostly downloads and builds)"
 needs: ["NVIDIA GPU 16 GB+ with CUDA 13 (Linux/Windows) or Apple Silicon Mac", "20 GB+ RAM", "A fast SSD with lots of free space", "Comfort with a terminal"]
 ---

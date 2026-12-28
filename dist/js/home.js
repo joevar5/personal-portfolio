@@ -247,14 +247,29 @@ function reveals() {
   gsap.from(".foot-word", { yPercent: 34, ease: "none", scrollTrigger: dawn });
 }
 
-function scrollToHash(hash) {
+// Slow enough for the door to open as it does when you scroll. Any input from the visitor stops it.
+function glideTo(top) {
+  const at = { y: window.scrollY };
+  const move = gsap.to(at, { y: top, duration: 1.2, ease: "power1.inOut", onUpdate: () => window.scrollTo(0, at.y) });
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((type) => addEventListener(type, () => move.kill(), { once: true, passive: true }));
+}
+
+function scrollToHash(hash, glide) {
   const target = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
   if (!target)
     return false;
   // Scenes that open through a door start hidden, so land where the door is fully open.
   const opening = target.hasAttribute("data-enter") ? 84 * (one("#top").offsetHeight / 270) : 0;
   const navSpace = target.matches("section, header") ? 0 : 100;
-  window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY + opening - navSpace) });
+  const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY + opening - navSpace);
+  if (glide && opening) {
+    glideTo(top);
+    return true;
+  }
+  window.scrollTo({ top });
+  // Arriving from a link lands with the scene in place instead of racing to catch up.
+  ScrollTrigger.update();
+  ScrollTrigger.getAll().forEach((trigger) => trigger.getTween()?.tween?.progress(1));
   return true;
 }
 
@@ -262,7 +277,7 @@ function onAnchorClick(event) {
   const link = event.target.closest('a[href*="#"]');
   if (!link || link.origin + link.pathname !== location.origin + location.pathname || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
     return;
-  if (scrollToHash(link.hash)) {
+  if (scrollToHash(link.hash, true)) {
     event.preventDefault();
     history.pushState(null, "", link.hash);
   }

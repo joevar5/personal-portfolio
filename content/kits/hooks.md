@@ -5,6 +5,10 @@ art: "terminal"
 title: "Three Claude Code hooks that make your rules actually run"
 topic: "Coding agents"
 summary: "Copy-paste settings for auto-formatting, blocking edits to secret files, and reminders after compaction, plus how to test each one."
+name: "Claude Code hooks"
+what: "Commands that run every time, whatever the AI decides."
+problem: "My agent forgets the rules some days."
+fix: "The rule runs every single time."
 time: "15 min"
 needs: ["Claude Code", "jq installed", "Prettier (for hook 1)"]
 ---

@@ -5,6 +5,10 @@ art: "venn"
 title: "Give your AI-built site a real colour palette"
 topic: "Design"
 summary: "Generate a full palette from one brand colour, tell your agent exactly which shade goes where, and check contrast, with copy-paste prompts."
+name: "A real palette"
+what: "A full set of shades from one brand colour."
+problem: "A different blue on every page."
+fix: "One palette, and a job for each shade."
 time: "20 min"
 needs: ["Your brand colour (a hex code)", "A site using Tailwind or CSS variables", "Claude Code", "Cursor", "Lovable or v0"]
 ---

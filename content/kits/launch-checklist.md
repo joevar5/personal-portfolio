@@ -5,6 +5,10 @@ art: "checklist"
 title: "The pre-launch legal checklist for your vibe-coded app"
 topic: "Launch"
 summary: "One prompt that makes Claude audit and fix the 16 things that get small apps in trouble, plus what each one means in plain English."
+name: "Legal checklist"
+what: "One prompt that checks 16 legal basics before launch."
+problem: "What could get my app in trouble?"
+fix: "16 common risks checked and fixed."
 time: "45-90 min"
 needs: ["Claude", "Claude Code", "Cursor or Lovable", "Your app's code"]
 ---

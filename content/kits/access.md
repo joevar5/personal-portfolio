@@ -5,6 +5,10 @@ art: "checklist"
 title: "The accessibility pass to run before every client handoff"
 topic: "Launch"
 summary: "A 10-minute manual check anyone can do, the free agent skills that automate the rest, and a prompt that fixes what they find."
+name: "Accessibility pass"
+what: "A 10-minute check, then an agent for the fixes."
+problem: "Can everyone use the site I built?"
+fix: "Checked by hand, then fixed by the agent."
 time: "10 min manual + 20 min with the agent"
 needs: ["The site running (local or live)", "Claude Code", "Cursor or Codex", "Node.js"]
 ---

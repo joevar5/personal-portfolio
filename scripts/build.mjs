@@ -7,7 +7,7 @@ import { site } from "../content/site.mjs";
 import { entries, guides } from "../templates/content.mjs";
 import { esc } from "../templates/html.mjs";
 import { home } from "../templates/home.mjs";
-import { article, libraryList, moved, notFound, projectList } from "../templates/pages.mjs";
+import { article, guidePage, libraryList, moved, notFound, projectList } from "../templates/pages.mjs";
 
 const root = join(import.meta.dirname, "..");
 const dist = join(root, "dist");
@@ -25,7 +25,7 @@ function build() {
     "/blog/": moved("/library/"),
     "/404.html": notFound(),
   };
-  for (const kit of guides()) pages[`/kits/${kit.slug}/`] = article("kits", kit);
+  for (const kit of guides()) pages[`/kits/${kit.slug}/`] = guidePage(kit);
   for (const project of entries("projects")) pages[`/projects/${project.slug}/`] = project.page ? article("projects", project) : moved("/projects/");
   for (const post of posts) pages[`/blog/${post.slug}/`] = article("blog", post);
 

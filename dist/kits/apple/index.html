@@ -23,9 +23,11 @@
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/article.css">
+<link rel="stylesheet" href="/css/library.css">
 <script>var c=document.documentElement.classList;c.add("js");var n=performance.getEntriesByType("navigation")[0];if(location.hash&&!(n&&n.type==="reload"))c.add("seen")</script>
 <script defer src="/js/site.js"></script>
 <script defer src="/js/article.js"></script>
+<script defer src="/js/steps.js"></script>
 </head>
 <body data-email="joelvar541@gmail.com" data-first-name="Joel">
 <header class="nav-shell">
@@ -45,60 +47,33 @@
 </nav>
 </header>
 <main class="kp">
-<article>
-<header class="kp-hero">
-<div class="wrap kp-hero-grid">
-<div class="kp-hero-copy">
-<nav class="kp-crumbs" aria-label="Breadcrumb"><ol>
-<li><a href="/">Home</a></li>
-<li><a href="/library/">Workbench</a></li>
-<li aria-current="page">APPLE</li>
+<div class="wrap st-grid">
+<div class="st-side">
+<a class="st-home" href="/library/">All guides</a>
+<a class="st-name" href="#start">Apple's design rules</a>
+<nav aria-label="In this guide"><ol>
+<li><a href="#what-you39re-getting"><i>1</i><span>What you&#39;re getting</span></a></li>
+<li><a href="#install-them-by-pasting-one-message"><i>2</i><span>Install them by pasting one message</span></a></li>
+<li><a href="#the-rules-in-plain-english"><i>3</i><span>The rules, in plain English</span></a></li>
+<li><a href="#4-prompts-to-use-them"><i>4</i><span>4 prompts to use them</span></a></li>
+<li><a href="#common-mistakes"><i>5</i><span>Common mistakes</span></a></li>
+<li><a href="#learn-more"><i>6</i><span>Learn more</span></a></li>
 </ol></nav>
-<p class="kp-kicker"><span class="pulse" aria-hidden="true"></span>Design · Guide 23</p>
-<h1 class="kp-h1">Give Claude Apple's design rules</h1>
-<p class="kp-promise">Paste one message to give the Claude or Codex app free design rulebooks, then use 4 prompts that make your app feel polished instead of cheap.</p>
-<dl class="kp-facts"><div><dt>Takes</dt><dd>10 min</dd></div></dl>
-
-<div class="kp-start"><a class="btn btn-chalk" href="#what-you39re-getting">Start the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a></div>
-
 </div>
-<div class="kp-door" aria-hidden="true"><span class="kp-door-arch"></span><span class="kp-door-glow"></span><span class="kit-cover kc-v2 kp-cover" aria-hidden="true">
-<span class="kit-title">Give Claude Apple's design rules</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="40" y="30" width="400" height="290" rx="22" /> <path d="M40 88h400" /> <circle cx="78" cy="59" r="7" class="art-dot" /> <path d="M106 59h2M132 59h2" /> <rect x="76" y="124" width="150" height="160" rx="14" /> <path d="M262 136h140M262 182h140M262 228h84" /> <path d="M318 250l84 30-36 14-14 36z" class="art-fill" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> APPLE <b>23</b></span>
-</span><span class="kp-door-floor"></span></div>
+<article class="st-main">
+<section class="st-part st-cover" id="start" style="--bg:#d5623f;--fg:#0b1a30">
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="32" y="42" width="112" height="116" rx="4" fill="#ffffff" /><rect x="44" y="60" width="84" height="5" rx="2.5" fill="#b7c0cb" /><rect x="44" y="71" width="40" height="5" rx="2.5" fill="#b7c0cb" /><rect x="41" y="122" width="74" height="20" rx="0" fill="#b7c0cb" /><text x="78" y="137" font-size="13" fill="#0b1a30" text-anchor="middle">Save</text><path d="M152 100h20m-8-8l8 8-8 8" fill="none" stroke="#0b1a30" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /><rect x="184" y="42" width="112" height="116" rx="22" fill="#ffffff" style="filter:drop-shadow(0 8px 10px #0004)"/><rect x="202" y="64" width="76" height="5" rx="2.5" fill="#b7c0cb" /><rect x="202" y="78" width="52" height="5" rx="2.5" fill="#b7c0cb" /><rect x="200" y="116" width="80" height="28" rx="14" fill="#2c5a92" /><text x="240" y="134.5" font-size="13" fill="#ffffff" text-anchor="middle">Save</text></svg>
+<h1>Give Claude Apple's design rules</h1>
+<p class="st-sum">Paste one message to give the Claude or Codex app free design rulebooks, then use 4 prompts that make your app feel polished instead of cheap.</p>
+<dl class="st-facts"><div><dt>Time</dt><dd>10 min</dd></div><div><dt>You need</dt><dd>The Claude desktop app (paid plan) or the ChatGPT desktop app with Codex</dd><dd>Your app's folder on your computer</dd></div></dl>
 
-</div>
-<div class="wrap"><div class="kp-needs">
-<p>You need</p>
-<ul><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>The Claude desktop app (paid plan) or the ChatGPT desktop app with Codex</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Your app's folder on your computer</li></ul>
-</div></div>
-</header>
-<div class="wrap kp-main">
-<aside class="kp-rail">
-<span class="kp-bar" aria-hidden="true"></span>
-<details class="kp-toc" open>
-<summary>
-<span class="kp-toc-door" aria-hidden="true"><svg viewBox="0 0 32 38"><path d="M3 35V16a13 13 0 0 1 26 0v19z"></path><path class="kp-toc-read" pathLength="1" d="M3 35V16a13 13 0 0 1 26 0v19z"></path></svg><span>1</span></span>
-<span class="kp-toc-head"><span class="kp-toc-label">In this guide</span><span class="kp-toc-now">What you&#39;re getting</span></span>
-<span class="kp-toc-n">6 parts</span>
-<span class="kp-toc-chev" aria-hidden="true"></span>
-</summary>
-<nav aria-label="In this guide">
-<ol>
-<li><a href="#what-you39re-getting"><span class="kp-toc-no">01</span><span class="kp-toc-t">What you&#39;re getting</span></a></li>
-<li><a href="#install-them-by-pasting-one-message"><span class="kp-toc-no">02</span><span class="kp-toc-t">Install them by pasting one message</span></a></li>
-<li><a href="#the-rules-in-plain-english"><span class="kp-toc-no">03</span><span class="kp-toc-t">The rules, in plain English</span></a></li>
-<li><a href="#4-prompts-to-use-them"><span class="kp-toc-no">04</span><span class="kp-toc-t">4 prompts to use them</span></a></li>
-<li><a href="#common-mistakes"><span class="kp-toc-no">05</span><span class="kp-toc-t">Common mistakes</span></a></li>
-<li><a href="#learn-more"><span class="kp-toc-no">06</span><span class="kp-toc-t">Learn more</span></a></li>
-</ol>
+<nav class="st-nav" aria-label="Parts">
+
+<a class="btn btn-open" href="#what-you39re-getting"><span>Start the guide</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </nav>
-</details>
-</aside>
-<div class="kp-col">
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 1 of 6</p><span class="st-bar"><i style="width:17%"></i></span></div>
 <div class="kit-body"><h2 id="what-you39re-getting">What you&#39;re getting</h2>
 <p>Your AI-built app works but feels a bit cheap, and you can&#39;t say why. Usually it&#39;s dozens of small things: a button that reacts a beat late, an animation you can&#39;t interrupt, spacing that&#39;s almost right.</p>
 <p>Apple publishes how it designs for free (the <a href="https://developer.apple.com/design/human-interface-guidelines">Human Interface Guidelines</a>) and explained motion in the WWDC 2018 talk <em>Designing Fluid Interfaces</em>. People packed those ideas into <strong>skills</strong>: rulebooks Claude reads before it builds.</p>
@@ -119,7 +94,15 @@
 <td>Checking. Scans your code for interface and accessibility problems against Apple&#39;s HIG (SwiftUI/UIKit) or HIG-aligned rules (React, Vue, Flutter, CSS and more).</td>
 </tr>
 </tbody></table></div>
-<h2 id="install-them-by-pasting-one-message">Install them by pasting one message</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#start">Back</a>
+<a class="btn btn-open" href="#install-them-by-pasting-one-message"><span>Next: Install them by pasting one message</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 2 of 6</p><span class="st-bar"><i style="width:33%"></i></span></div>
+<div class="kit-body"><h2 id="install-them-by-pasting-one-message">Install them by pasting one message</h2>
 <p>First open your app&#39;s folder.</p>
 <p><strong>Claude desktop app:</strong> click the <strong>Code</strong> tab, choose <strong>Local</strong> under the message box, then <strong>Open folder</strong> and pick your app&#39;s folder. This needs a paid Claude plan.</p>
 <p><strong>Codex:</strong> open the ChatGPT desktop app, pick <strong>Codex</strong> in the product selector, then open the same folder.</p>
@@ -135,7 +118,15 @@ I&#39;m not technical, so do everything yourself and ask me before you install a
 <blockquote>
 <p>Not possible in a normal Claude or ChatGPT chat, because a chat can&#39;t install these or see your app&#39;s files. Building in Lovable or v0? Copy the rules from the next section into your project&#39;s chat instead.</p>
 </blockquote>
-<h2 id="the-rules-in-plain-english">The rules, in plain English</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#what-you39re-getting">Back</a>
+<a class="btn btn-open" href="#the-rules-in-plain-english"><span>Next: The rules, in plain English</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 3 of 6</p><span class="st-bar"><i style="width:50%"></i></span></div>
+<div class="kit-body"><h2 id="the-rules-in-plain-english">The rules, in plain English</h2>
 <p>These are the ideas the skills push Claude toward:</p>
 <ul>
 <li><strong>React on press, not release.</strong> A button should visibly respond the instant your finger touches it.</li>
@@ -145,7 +136,15 @@ I&#39;m not technical, so do everything yourself and ask me before you install a
 <li><strong>Enter with ease-out</strong>, short durations, and no animation on things you use 100 times a day.</li>
 <li><strong>Clear hierarchy</strong>: consistent spacing, readable text sizes, tap targets at least 44×44 points.</li>
 </ul>
-<h2 id="4-prompts-to-use-them">4 prompts to use them</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#install-them-by-pasting-one-message">Back</a>
+<a class="btn btn-open" href="#4-prompts-to-use-them"><span>Next: 4 prompts to use them</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 4 of 6</p><span class="st-bar"><i style="width:67%"></i></span></div>
+<div class="kit-body"><h2 id="4-prompts-to-use-them">4 prompts to use them</h2>
 <p><strong>1. Build with the rules on</strong></p>
 <pre><code>Use the apple-design skill. Build [the settings screen / onboarding / bottom sheet] so it feels like a native Apple app: responds on press, every animation can be interrupted, gestures follow the finger 1:1 with velocity on release. Explain which rules you applied.
 </code></pre>
@@ -158,7 +157,15 @@ I&#39;m not technical, so do everything yourself and ask me before you install a
 <p><strong>4. Make a web app feel native on phones</strong></p>
 <pre><code>Use the mobile-native skill. Fix the things that make this web app feel like a website on a phone: tap highlight flashes, sticky hover states, the 100vh bug, inputs that zoom the page, safe areas, laggy taps. Test at 390px width.
 </code></pre>
-<h2 id="common-mistakes">Common mistakes</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#the-rules-in-plain-english">Back</a>
+<a class="btn btn-open" href="#common-mistakes"><span>Next: Common mistakes</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 5 of 6</p><span class="st-bar"><i style="width:83%"></i></span></div>
+<div class="kit-body"><h2 id="common-mistakes">Common mistakes</h2>
 <ul>
 <li><strong>Installing and never naming the skill.</strong> Claude often picks skills up on its own, but naming it in the prompt (&quot;use the apple-design skill&quot;) makes it reliable.</li>
 <li><strong>Animating everything.</strong> The rules are as much about removing motion as adding it. Ask the AI what <em>not</em> to animate.</li>
@@ -166,56 +173,60 @@ I&#39;m not technical, so do everything yourself and ask me before you install a
 <li><strong>Fixing all findings at once.</strong> Do one screen at a time and look at it on a real phone after each pass.</li>
 <li><strong>Assuming Apple made these.</strong> They&#39;re community projects based on Apple&#39;s public guidelines. Credit the authors.</li>
 </ul>
-<h2 id="learn-more">Learn more</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#4-prompts-to-use-them">Back</a>
+<a class="btn btn-open" href="#learn-more"><span>Next: Learn more</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 6 of 6</p><span class="st-bar"><i style="width:100%"></i></span></div>
+<div class="kit-body"><h2 id="learn-more">Learn more</h2>
 <ul>
 <li><a href="https://developer.apple.com/design/human-interface-guidelines">Apple Human Interface Guidelines</a>: the free source.</li>
 <li><a href="https://aiforui.dev/skills">aiforui.dev/skills</a>: every one of Emil&#39;s skills with examples and prompts.</li>
 <li>Search &quot;WWDC 2018 Designing Fluid Interfaces&quot; on Apple&#39;s developer site for the original talk.</li>
 </ul>
 </div>
-</div>
-</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#common-mistakes">Back</a>
+<a class="btn btn-open" href="/library/"><span>Done. Find another</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+
 </article>
+</div>
 <section class="kp-related" aria-labelledby="kp-related-t">
 <div class="wrap">
 <div class="kp-related-head">
 <div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
 <a class="btn btn-ghost" href="/library/">Open the Workbench <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </div>
-<ul class="kit-grid kp-related-grid"><li><a class="kit-tile" href="/kits/interact/">
-<span class="kit-cover kc-v1 " aria-hidden="true">
-<span class="kit-title">Make your AI-built interface feel right, not just look done</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="40" y="30" width="400" height="290" rx="22" /> <path d="M40 88h400" /> <circle cx="78" cy="59" r="7" class="art-dot" /> <path d="M106 59h2M132 59h2" /> <rect x="76" y="124" width="150" height="160" rx="14" /> <path d="M262 136h140M262 182h140M262 228h84" /> <path d="M318 250l84 30-36 14-14 36z" class="art-fill" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> INTERACT <b>19</b></span>
-</span>
-<span class="kit-kw">INTERACT</span>
-<strong>Make your AI-built interface feel right, not just look done</strong>
-<span class="kit-sum">Use Vercel's 100+ interface rules 3 ways (review, memorise, build-time), with the install command, the rules that matter most, and a review prompt.</span>
-</a></li><li><a class="kit-tile" href="/kits/palette/">
-<span class="kit-cover kc-v0 " aria-hidden="true">
-<span class="kit-title">Give your AI-built site a real colour palette</span>
-<svg class="kit-art" viewBox="0 0 480 344"><circle cx="150" cy="150" r="104" /> <circle cx="290" cy="150" r="104" /> <circle cx="220" cy="246" r="104" /> <circle cx="220" cy="180" r="22" class="art-dot" /> <path d="M390 300h60M390 336h36" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> PALETTE <b>18</b></span>
-</span>
-<span class="kit-kw">PALETTE</span>
-<strong>Give your AI-built site a real colour palette</strong>
-<span class="kit-sum">Generate a full palette from one brand colour, tell your agent exactly which shade goes where, and check contrast, with copy-paste prompts.</span>
-</a></li><li><a class="kit-tile" href="/kits/inspo/">
-<span class="kit-cover kc-v0 " aria-hidden="true">
-<span class="kit-title">Give your AI a design reference, not a description</span>
-<svg class="kit-art" viewBox="0 0 480 344"><circle cx="150" cy="150" r="104" /> <circle cx="290" cy="150" r="104" /> <circle cx="220" cy="246" r="104" /> <circle cx="220" cy="180" r="22" class="art-dot" /> <path d="M390 300h60M390 336h36" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> INSPO <b>30</b></span>
-</span>
-<span class="kit-kw">INSPO</span>
-<strong>Give your AI a design reference, not a description</strong>
-<span class="kit-sum">Three design galleries, how to pick and crop one section, and the full prompt that turns a screenshot into a page that still looks like yours.</span>
-</a></li></ul>
+<ul class="fixes"><li style="--bg:#d5623f;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>It looks done, but I keep missing buttons.</span></p>
+<p class="now"><span class="sr-only">With this: </span>Checked against 100+ rules for good feel.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="44" y="16" width="100" height="190" rx="14" fill="#0b1a30" /><rect x="49" y="21" width="90" height="180" rx="10" fill="#ffffff" /><rect x="60" y="44" width="68" height="5" rx="2.5" fill="#b7c0cb" /><rect x="60" y="57" width="50" height="5" rx="2.5" fill="#b7c0cb" /><rect x="84" y="92" width="20" height="11" rx="3" fill="#d5623f" /><circle cx="94" cy="98" r="19" fill="none" stroke="#d5623f" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="134" cy="98" r="9" fill="#d5623f" /><path d="M130.5 94.5l7 7m0-7l-7 7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><rect x="176" y="16" width="100" height="190" rx="14" fill="#0b1a30" /><rect x="181" y="21" width="90" height="180" rx="10" fill="#ffffff" /><rect x="192" y="44" width="68" height="5" rx="2.5" fill="#b7c0cb" /><rect x="192" y="57" width="50" height="5" rx="2.5" fill="#b7c0cb" /><rect x="190" y="80" width="72" height="38" rx="19" fill="#2c5a92" /><text x="226" y="103.5" font-size="13" fill="#ffffff" text-anchor="middle">Buy</text><circle cx="266" cy="99" r="9" fill="#5cc6b0" /><path d="M262 99l3 3.5 5-6.5" fill="none" stroke="#0b1a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+<h3>Vercel's interface rules</h3>
+<p>100+ rules for how an interface should feel.</p>
+<a href="/kits/interact/" aria-label="Open the guide: Make your AI-built interface feel right, not just look done">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">15 min</span>
+</li><li style="--bg:#d5623f;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>A different blue on every page.</span></p>
+<p class="now"><span class="sr-only">With this: </span>One palette, and a job for each shade.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><circle cx="56" cy="100" r="29" fill="#2c5a92" stroke="#ffffff" stroke-width="4"/><path d="M94 100h20m-8-8l8 8-8 8" fill="none" stroke="#0b1a30" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /><rect x="128" y="24" width="164" height="31" rx="0" fill="#e8f0fa" /><text x="140" y="45" font-size="13" fill="#0b1a30" >Page</text><rect x="128" y="55" width="164" height="31" rx="0" fill="#b9cfe9" /><text x="140" y="76" font-size="13" fill="#0b1a30" >Lines</text><rect x="128" y="86" width="164" height="31" rx="0" fill="#7fa6d6" /><text x="140" y="107" font-size="13" fill="#0b1a30" >Hover</text><rect x="128" y="117" width="164" height="31" rx="0" fill="#2c5a92" /><text x="140" y="138" font-size="13" fill="#ffffff" >Buttons</text><rect x="128" y="148" width="164" height="31" rx="0" fill="#0e2f56" /><text x="140" y="169" font-size="13" fill="#ffffff" >Text</text></svg></div>
+<h3>A real palette</h3>
+<p>A full set of shades from one brand colour.</p>
+<a href="/kits/palette/" aria-label="Open the guide: Give your AI-built site a real colour palette">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">20 min</span>
+</li><li style="--bg:#d5623f;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>&quot;Modern and clean&quot; looks like every site.</span></p>
+<p class="now"><span class="sr-only">With this: </span>A page built from a design you like.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="24" y="36" width="118" height="128" rx="10" fill="#0b1a30" /><circle cx="36" cy="47" r="2.6" fill="#b7c0cb" /><circle cx="45" cy="47" r="2.6" fill="#b7c0cb" /><circle cx="54" cy="47" r="2.6" fill="#b7c0cb" /><rect x="36" y="60" width="62" height="12" rx="3" fill="#ffb94d" /><rect x="36" y="77" width="44" height="6" rx="3" fill="#b7c0cb" /><rect x="36" y="96" width="94" height="54" rx="6" fill="#5cc6b0" /><rect x="30" y="54" width="106" height="102" rx="4" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M148 100h22m-8-8l8 8-8 8" fill="none" stroke="#0b1a30" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /><rect x="180" y="36" width="118" height="128" rx="10" fill="#ffffff" /><circle cx="192" cy="47" r="2.6" fill="#b7c0cb" /><circle cx="201" cy="47" r="2.6" fill="#b7c0cb" /><circle cx="210" cy="47" r="2.6" fill="#b7c0cb" /><rect x="192" y="60" width="62" height="12" rx="3" fill="#2c5a92" /><rect x="192" y="77" width="44" height="6" rx="3" fill="#b7c0cb" /><rect x="192" y="96" width="94" height="54" rx="6" fill="#7fb0ee" /></svg></div>
+<h3>Design references</h3>
+<p>Show your AI a screenshot instead of describing a style.</p>
+<a href="/kits/inspo/" aria-label="Open the guide: Give your AI a design reference, not a description">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">20-40 min</span>
+</li></ul>
 </div>
 </section>
 <section class="kp-end" aria-label="What next">

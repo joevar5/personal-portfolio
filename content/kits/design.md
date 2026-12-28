@@ -5,6 +5,10 @@ art: "window"
 title: "Make your AI-built site stop looking AI-built"
 topic: "Design"
 summary: "Install Hallmark, build or redesign a page with it, and the checklist of AI design tells to hunt down yourself."
+name: "Hallmark"
+what: "Helps your agent build pages that don't look AI-made."
+problem: "People can tell AI made my site."
+fix: "The usual AI signs, found and removed."
 time: "15 min"
 needs: ["Claude Code", "Codex", "Cursor or OpenCode", "Node.js 18+"]
 ---

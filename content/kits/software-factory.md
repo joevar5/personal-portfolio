@@ -4,6 +4,10 @@ art: "checklist"
 title: "Software Factory: make a coding agent prove its work"
 topic: "Coding agents"
 summary: "A workflow where a change is only marked ready when every requirement has evidence: the command that was run and what it printed."
+name: "Software Factory"
+what: "A workflow that makes a coding agent prove its work."
+problem: "The agent says it's done. Is it?"
+fix: "Every requirement comes with proof."
 time: "Pilot"
 needs: ["Mac or Linux", "A coding agent", "Git", "Python 3.9 or later"]
 own: true

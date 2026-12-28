@@ -5,6 +5,10 @@ art: "chart"
 title: "Set up your Product Hunt launch before you hit the button"
 topic: "Launch"
 summary: "The 3 settings that matter (tagline, gallery, timing), a prompt that writes your launch copy, and a launch-day checklist."
+name: "Product Hunt prep"
+what: "What to set up before your launch day."
+problem: "Launch day is close and nothing is ready."
+fix: "Tagline, gallery and timing, all set."
 time: "2-3 hours prep, then launch day"
 needs: ["A product people can try", "A Product Hunt account", "Screenshots of your product"]
 ---

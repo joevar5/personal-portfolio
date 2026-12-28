@@ -5,6 +5,10 @@ art: "window"
 title: "Replace \"make it look better\" with a real design review"
 topic: "Design"
 summary: "Install Impeccable, run the critique → fix → polish → audit loop, and get the exact commands that work in Claude Code, Cursor and Codex."
+name: "Impeccable"
+what: "A design reviewer for your coding agent."
+problem: "\"Make it better\" just moves some padding."
+fix: "A score and a list of what to fix first."
 time: "15 min setup, 30 min per screen"
 needs: ["Claude Code", "Cursor", "Codex or similar", "Node.js", "A UI that already exists"]
 ---

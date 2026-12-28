@@ -5,6 +5,10 @@ art: "page"
 title: "Get the right words before you prompt"
 topic: "Prompting"
 summary: "One prompt that makes Claude name every part of your screen and teach you the words for it, so your next request is precise instead of \"make it look nicer\"."
+name: "The right words"
+what: "One prompt that names every part of your screen."
+problem: "\"Make it look nicer\" gets me a guess."
+fix: "You know the word, so you get the fix."
 time: "10-15 min"
 needs: ["Claude (or ChatGPT / Gemini)", "A screenshot of your app or site"]
 ---

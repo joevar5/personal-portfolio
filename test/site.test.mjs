@@ -3,9 +3,9 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { before, test } from "node:test";
-import { contact, projectMap, projects } from "../content/site.mjs";
+import { contact, projectMap, projects, shelves } from "../content/site.mjs";
 import { frontMatter, render } from "../templates/content.mjs";
-import { kitTile } from "../templates/layout.mjs";
+import { toolCard } from "../templates/pages.mjs";
 
 const root = join(import.meta.dirname, "..");
 const dist = join(root, "dist");
@@ -73,11 +73,26 @@ test("the home page shows three projects and a button to all of them", () => {
   assert.doesNotMatch(home, /JSON Trace|Timebox/);
 });
 
-test("a post card links to the post and shows its date", () => {
-  const card = String(kitTile({ kind: "blog", slug: "hi", title: "Hello", tag: "Post", n: "27 Dec", time: "27 Dec 2026" }));
+test("each shelf starts with the guide picked for it", () => {
+  const rows = pages["library/index.html"].split('<section class="shelf').slice(1);
+  assert.equal(rows.length, shelves.length);
+  rows.forEach((row, i) => assert.equal(/<b class="start">[\s\S]*?href="\/kits\/([^/]+)\//.exec(row)?.[1], shelves[i].start));
+  for (const row of rows) assert.ok(row.indexOf('class="start"') < row.indexOf("<h3>"));
+});
+
+test("a card without its own wording still shows the title, summary and date", () => {
+  const card = String(toolCard({ kind: "blog", slug: "hi", title: "Hello", summary: "One line.", topic: "", time: "27 Dec 2026" }));
   assert.match(card, /href="\/blog\/hi\/"/);
-  assert.match(card, /kc-v[012] /);
-  assert.match(card, /<b>27 Dec<\/b>[\s\S]*Post · 27 Dec 2026/);
+  assert.match(card, /<h3>Hello<\/h3>\s*<p>One line\.<\/p>[\s\S]*27 Dec 2026/);
+  assert.doesNotMatch(card, /undefined|Problem/);
+});
+
+test("a guide page holds every part, in order, with a way to the next one", () => {
+  const early = pages["kits/early/index.html"];
+  const ids = [...early.matchAll(/<h2 id="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(ids.length > 2);
+  for (const [i, id] of ids.entries()) assert.ok(early.includes(`class="btn btn-open" href="#${id}"`), `${i} ${id}`);
+  assert.equal(early.match(/class="st-part/g).length, ids.length + 1);
 });
 
 test("links, section links, pictures, styles and scripts all lead somewhere", () => {

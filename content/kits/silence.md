@@ -5,6 +5,10 @@ art: "wave"
 title: "Cut the silences out of talking videos automatically"
 topic: "Video"
 summary: "Install auto-editor, the 3 commands that matter, the settings for natural-sounding cuts, and how to send the result to Premiere, Resolve or Final Cut."
+name: "auto-editor"
+what: "A free tool that cuts the pauses out of a video."
+problem: "Half an hour spent cutting pauses."
+fix: "Silences gone in seconds."
 time: "10 min"
 needs: ["Mac", "Windows or Linux", "A talking-head video", "Optional: Premiere / DaVinci Resolve / Final Cut Pro"]
 ---

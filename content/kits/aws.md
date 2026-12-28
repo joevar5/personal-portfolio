@@ -5,6 +5,10 @@ art: "chart"
 title: "Put your app on AWS for free with Claude"
 topic: "Launch"
 summary: "Connect AWS to Claude with one click, paste one short message, and Claude puts your website, database and login on AWS Amplify's free plan for you."
+name: "AWS Amplify"
+what: "Claude puts your app online, on AWS's free plan."
+problem: "My app only runs on my laptop."
+fix: "Website, database and login, all online."
 time: "30-60 min"
 needs: ["The Claude desktop app (paid plan) or the ChatGPT desktop app with Codex", "An email address and a card for your AWS account"]
 ---

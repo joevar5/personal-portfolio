@@ -5,6 +5,10 @@ art: "terminal"
 title: "Fix your coding agent's 4 bad habits"
 topic: "Coding agents"
 summary: "Four free add-ons, the exact install commands for Claude Code, and how to tell each one is working."
+name: "Four agent add-ons"
+what: "Free add-ons that each fix one bad habit."
+problem: "My agent repeats its mistakes."
+fix: "Four bad habits, fixed one by one."
 time: "20 min"
 needs: ["Claude Code (most also work in Cursor/Codex)", "Node.js", "Python 3.11+ for Graphify"]
 ---

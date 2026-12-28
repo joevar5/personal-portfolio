@@ -5,6 +5,10 @@ art: "page"
 title: "One rules file for every coding agent you use"
 topic: "Coding agents"
 summary: "Set up Ruler in 3 commands so Claude Code, Cursor, Copilot and Codex all read the same rules and MCP servers, plus a starter rules file."
+name: "Ruler"
+what: "Write your rules once, for every coding agent."
+problem: "Each agent has a different rules file."
+fix: "One file, and every agent reads it."
 time: "10 min"
 needs: ["Node.js", "Two or more coding agents", "A project folder"]
 ---

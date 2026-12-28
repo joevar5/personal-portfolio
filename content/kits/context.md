@@ -5,6 +5,10 @@ art: "page"
 title: "Stop your agent forgetting halfway through a session"
 topic: "Coding agents"
 summary: "Why it happens, how to install Context Mode, and 6 free habits that keep your agent's context clean even without it."
+name: "Context Mode"
+what: "Keeps your agent's memory from filling up."
+problem: "It forgot what we decided an hour ago."
+fix: "More room, so it remembers for longer."
 time: "10 min"
 needs: ["Claude Code (or another supported agent)", "Node.js 24.15+ for Context Mode"]
 ---

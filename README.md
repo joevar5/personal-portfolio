@@ -13,7 +13,7 @@ Needs Node 22 or newer. Use another port with `PORT=3520 npm run dev`.
 
 ## Publish something
 
-Add one Markdown file to `content/blog/`, `content/projects/` or `content/kits/`. The file name is the address. Posts (`blog`) and guides (`kits`) both appear as cards in the Library, posts first.
+Add one Markdown file to `content/blog/`, `content/projects/` or `content/kits/`. The file name is the address. Posts (`blog`) and guides (`kits`) both appear as cards on the topic shelves of the Library.
 
 ```
 ---
@@ -24,7 +24,7 @@ draft: false
 ---
 ```
 
-Posts and guides can also set `topic` (a filter button) and `art` (the cover drawing, a name from `covers` in `templates/drawings.mjs`). Guides can set `time`, `needs` (a list) and `own: true` (listed first). Projects can set `order`, `status`, `image`, `link` and `repo`, or `page: false` for a project that has no page of its own.
+Posts and guides can also set `topic` (its shelf; the shelves, their colours and the "Start here" picks are in `shelves` in `content/site.mjs`), the card wording `name`, `what`, `problem` and `fix`, and `art` (the cover drawing, a name from `covers` in `templates/drawings.mjs`). Guides can set `time`, `needs` (a list) and `own: true` (listed first), and get their card picture from `templates/scenes.mjs`, or the `art` drawing if they have none there. Projects can set `order`, `status`, `image`, `link` and `repo`, or `page: false` for a project that has no page of its own.
 
 A new project appears on the map at `/projects/`, after the others. To move it or give it a named road, change `projectMap` in `content/site.mjs`. The six main projects are in `projects` in the same file.
 

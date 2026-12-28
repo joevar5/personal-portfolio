@@ -5,6 +5,10 @@ art: "venn"
 title: "Give your AI a design reference, not a description"
 topic: "Design"
 summary: "Three design galleries, how to pick and crop one section, and the full prompt that turns a screenshot into a page that still looks like yours."
+name: "Design references"
+what: "Show your AI a screenshot instead of describing a style."
+problem: "\"Modern and clean\" looks like every site."
+fix: "A page built from a design you like."
 time: "20-40 min"
 needs: ["Lovable, v0, Bolt, Claude or Cursor", "A site or page to improve", "A screenshot tool"]
 ---

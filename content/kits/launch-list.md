@@ -5,6 +5,10 @@ art: "chart"
 title: "Launch your startup in waves (with the 101-place list)"
 topic: "Launch"
 summary: "The free list of 101 places to post, how to pick your first 3, a post template that doesn't get removed, and the wave plan."
+name: "101 places to post"
+what: "A free list of places to share your startup."
+problem: "I launched and nobody saw it."
+fix: "Three waves of posts, in the right places."
 time: "1 hour to plan, then 3 waves over 2-3 weeks"
 needs: ["Something people can try (not just a landing page)", "A spreadsheet or notes app"]
 ---

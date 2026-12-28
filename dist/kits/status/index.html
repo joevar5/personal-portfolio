@@ -23,9 +23,11 @@
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/article.css">
+<link rel="stylesheet" href="/css/library.css">
 <script>var c=document.documentElement.classList;c.add("js");var n=performance.getEntriesByType("navigation")[0];if(location.hash&&!(n&&n.type==="reload"))c.add("seen")</script>
 <script defer src="/js/site.js"></script>
 <script defer src="/js/article.js"></script>
+<script defer src="/js/steps.js"></script>
 </head>
 <body data-email="joelvar541@gmail.com" data-first-name="Joel">
 <header class="nav-shell">
@@ -45,68 +47,57 @@
 </nav>
 </header>
 <main class="kp">
-<article>
-<header class="kp-hero">
-<div class="wrap kp-hero-grid">
-<div class="kp-hero-copy">
-<nav class="kp-crumbs" aria-label="Breadcrumb"><ol>
-<li><a href="/">Home</a></li>
-<li><a href="/library/">Workbench</a></li>
-<li aria-current="page">STATUS</li>
+<div class="wrap st-grid">
+<div class="st-side">
+<a class="st-home" href="/library/">All guides</a>
+<a class="st-name" href="#start">Status line</a>
+<nav aria-label="In this guide"><ol>
+<li><a href="#what-the-status-line-is"><i>1</i><span>What the status line is</span></a></li>
+<li><a href="#the-easy-way-describe-it-in-plain-english"><i>2</i><span>The easy way: describe it in plain English</span></a></li>
+<li><a href="#the-manual-way-a-ready-script"><i>3</i><span>The manual way: a ready script</span></a></li>
+<li><a href="#how-to-read-it"><i>4</i><span>How to read it</span></a></li>
+<li><a href="#common-mistakes"><i>5</i><span>Common mistakes</span></a></li>
+<li><a href="#links"><i>6</i><span>Links</span></a></li>
 </ol></nav>
-<p class="kp-kicker"><span class="pulse" aria-hidden="true"></span>Coding agents · Guide 22</p>
-<h1 class="kp-h1">A Claude Code status line that shows context, PRs and usage limits</h1>
-<p class="kp-promise">The one-line way to set it up, a ready script that shows all three, and how to read it so you stop flying blind.</p>
-<dl class="kp-facts"><div><dt>Takes</dt><dd>5-10 min</dd></div></dl>
-
-<div class="kp-start"><a class="btn btn-chalk" href="#what-the-status-line-is">Start the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a></div>
-
 </div>
-<div class="kp-door" aria-hidden="true"><span class="kp-door-arch"></span><span class="kp-door-glow"></span><span class="kit-cover kc-v1 kp-cover" aria-hidden="true">
-<span class="kit-title">A Claude Code status line that shows context, PRs and usage limits</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="40" y="30" width="400" height="300" rx="22" /> <path d="M40 270h400" /> <path d="M86 96l44 36-44 36M158 168h70" /> <path d="M86 216h210" /> <rect x="76" y="288" width="96" height="24" rx="12" class="art-fill" /> <path d="M196 300h70M290 300h40" /> <circle cx="404" cy="300" r="9" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> STATUS <b>22</b></span>
-</span><span class="kp-door-floor"></span></div>
+<article class="st-main">
+<section class="st-part st-cover" id="start" style="--bg:#2c5a92;--fg:#eceff3">
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="24" y="28" width="272" height="144" rx="12" fill="#0b1a30" /><text x="40" y="58" font-size="13" fill="#ffffff" class="m">> fix the login page</text><text x="40" y="80" font-size="13" fill="#7fb0ee" class="m">Done. Tests pass.</text><rect x="24" y="128" width="272" height="44" rx="12" fill="#ffb94d" /><rect x="24" y="128" width="272" height="14" rx="0" fill="#ffb94d" /><text x="38" y="155" font-size="13" fill="#0b1a30" class="m">Context 42%</text><text x="138" y="155" font-size="13" fill="#0b1a30" class="m">PR open</text><text x="210" y="155" font-size="13" fill="#0b1a30" class="m">Limit 60%</text></svg>
+<h1>A Claude Code status line that shows context, PRs and usage limits</h1>
+<p class="st-sum">The one-line way to set it up, a ready script that shows all three, and how to read it so you stop flying blind.</p>
+<dl class="st-facts"><div><dt>Time</dt><dd>5-10 min</dd></div><div><dt>You need</dt><dd>Claude Code</dd><dd>Optional: jq for the manual script</dd></div></dl>
 
-</div>
-<div class="wrap"><div class="kp-needs">
-<p>You need</p>
-<ul><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Claude Code</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Optional: jq for the manual script</li></ul>
-</div></div>
-</header>
-<div class="wrap kp-main">
-<aside class="kp-rail">
-<span class="kp-bar" aria-hidden="true"></span>
-<details class="kp-toc" open>
-<summary>
-<span class="kp-toc-door" aria-hidden="true"><svg viewBox="0 0 32 38"><path d="M3 35V16a13 13 0 0 1 26 0v19z"></path><path class="kp-toc-read" pathLength="1" d="M3 35V16a13 13 0 0 1 26 0v19z"></path></svg><span>1</span></span>
-<span class="kp-toc-head"><span class="kp-toc-label">In this guide</span><span class="kp-toc-now">What the status line is</span></span>
-<span class="kp-toc-n">6 parts</span>
-<span class="kp-toc-chev" aria-hidden="true"></span>
-</summary>
-<nav aria-label="In this guide">
-<ol>
-<li><a href="#what-the-status-line-is"><span class="kp-toc-no">01</span><span class="kp-toc-t">What the status line is</span></a></li>
-<li><a href="#the-easy-way-describe-it-in-plain-english"><span class="kp-toc-no">02</span><span class="kp-toc-t">The easy way: describe it in plain English</span></a></li>
-<li><a href="#the-manual-way-a-ready-script"><span class="kp-toc-no">03</span><span class="kp-toc-t">The manual way: a ready script</span></a></li>
-<li><a href="#how-to-read-it"><span class="kp-toc-no">04</span><span class="kp-toc-t">How to read it</span></a></li>
-<li><a href="#common-mistakes"><span class="kp-toc-no">05</span><span class="kp-toc-t">Common mistakes</span></a></li>
-<li><a href="#links"><span class="kp-toc-no">06</span><span class="kp-toc-t">Links</span></a></li>
-</ol>
+<nav class="st-nav" aria-label="Parts">
+
+<a class="btn btn-open" href="#what-the-status-line-is"><span>Start the guide</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </nav>
-</details>
-</aside>
-<div class="kp-col">
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 1 of 6</p><span class="st-bar"><i style="width:17%"></i></span></div>
 <div class="kit-body"><h2 id="what-the-status-line-is">What the status line is</h2>
 <p>A bar at the bottom of Claude Code that runs a script you choose and shows whatever it prints. Claude Code feeds the script live session data (model, context used, git/PR info, usage limits). It runs locally, so it <strong>costs no tokens</strong>.</p>
-<h2 id="the-easy-way-describe-it-in-plain-english">The easy way: describe it in plain English</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#start">Back</a>
+<a class="btn btn-open" href="#the-easy-way-describe-it-in-plain-english"><span>Next: The easy way: describe it in plain English</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 2 of 6</p><span class="st-bar"><i style="width:33%"></i></span></div>
+<div class="kit-body"><h2 id="the-easy-way-describe-it-in-plain-english">The easy way: describe it in plain English</h2>
 <p>Inside Claude Code type:</p>
 <pre><code>/statusline show the model name, a 10-block progress bar of context used with the percentage, the git branch, the open PR number with its review state, and my 5-hour and 7-day usage percentages with when they reset
 </code></pre>
 <p>Claude writes the script into <code>~/.claude/</code> and updates your settings. Done. To remove it later: <code>/statusline delete</code>.</p>
-<h2 id="the-manual-way-a-ready-script">The manual way: a ready script</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#what-the-status-line-is">Back</a>
+<a class="btn btn-open" href="#the-manual-way-a-ready-script"><span>Next: The manual way: a ready script</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 3 of 6</p><span class="st-bar"><i style="width:50%"></i></span></div>
+<div class="kit-body"><h2 id="the-manual-way-a-ready-script">The manual way: a ready script</h2>
 <p>Save as <code>~/.claude/statusline.sh</code> (needs <code>jq</code>):</p>
 <pre><code>#!/bin/bash
 input=$(cat)
@@ -135,7 +126,15 @@ echo &quot;$line&quot;
   }
 }
 </code></pre>
-<h2 id="how-to-read-it">How to read it</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#the-easy-way-describe-it-in-plain-english">Back</a>
+<a class="btn btn-open" href="#how-to-read-it"><span>Next: How to read it</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 4 of 6</p><span class="st-bar"><i style="width:67%"></i></span></div>
+<div class="kit-body"><h2 id="how-to-read-it">How to read it</h2>
 <div class="kp-table" role="region" aria-label="Table" tabindex="0" style="--cols:2"><table>
 <thead>
 <tr>
@@ -165,61 +164,73 @@ echo &quot;$line&quot;
 </tr>
 </tbody></table></div>
 <p>Usage-limit fields only show <strong>if your plan reports them</strong>.</p>
-<h2 id="common-mistakes">Common mistakes</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#the-manual-way-a-ready-script">Back</a>
+<a class="btn btn-open" href="#common-mistakes"><span>Next: Common mistakes</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 5 of 6</p><span class="st-bar"><i style="width:83%"></i></span></div>
+<div class="kit-body"><h2 id="common-mistakes">Common mistakes</h2>
 <ul>
 <li><strong>Script prints nothing.</strong> Run it by hand: <code>echo &#39;{}&#39; | ~/.claude/statusline.sh</code>. Missing <code>jq</code> or no <code>chmod +x</code> are the usual causes.</li>
 <li><strong>Slow commands in the script</strong> (like calling an API). It re-runs often; keep it fast and local.</li>
 <li><strong>Cramming in everything.</strong> Three or four things you&#39;ll actually act on beat a wall of numbers.</li>
 <li><strong>Ignoring it.</strong> The point is to glance down before starting a big task.</li>
 </ul>
-<h2 id="links">Links</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#how-to-read-it">Back</a>
+<a class="btn btn-open" href="#links"><span>Next: Links</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 6 of 6</p><span class="st-bar"><i style="width:100%"></i></span></div>
+<div class="kit-body"><h2 id="links">Links</h2>
 <ul>
 <li><a href="https://code.claude.com/docs/en/statusline">Claude Code status line docs</a>: every field the script receives.</li>
 </ul>
 </div>
-</div>
-</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#common-mistakes">Back</a>
+<a class="btn btn-open" href="/library/"><span>Done. Find another</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+
 </article>
+</div>
 <section class="kp-related" aria-labelledby="kp-related-t">
 <div class="wrap">
 <div class="kp-related-head">
 <div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
 <a class="btn btn-ghost" href="/library/">Open the Workbench <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </div>
-<ul class="kit-grid kp-related-grid"><li><a class="kit-tile" href="/kits/ruler/">
-<span class="kit-cover kc-v2 " aria-hidden="true">
-<span class="kit-title">One rules file for every coding agent you use</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="90" y="20" width="230" height="300" rx="18" /> <path d="M130 84h150M130 130h150M130 176h96M130 244h150M130 284h70" /> <rect x="240" y="150" width="170" height="64" rx="14" class="art-fill" /> <path d="M268 182h70" /> <circle cx="376" cy="182" r="9" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> RULER <b>20</b></span>
-</span>
-<span class="kit-kw">RULER</span>
-<strong>One rules file for every coding agent you use</strong>
-<span class="kit-sum">Set up Ruler in 3 commands so Claude Code, Cursor, Copilot and Codex all read the same rules and MCP servers, plus a starter rules file.</span>
-</a></li><li><a class="kit-tile" href="/kits/rust/">
-<span class="kit-cover kc-v0 " aria-hidden="true">
-<span class="kit-title">Let AI rewrite a slow part of your app in Rust, and prove it still works</span>
-<svg class="kit-art" viewBox="0 0 480 344"><path d="M70 290a170 170 0 0 1 340 0" /> <path d="M110 290a130 130 0 0 1 60-110M240 160a130 130 0 0 1 130 130" /> <path d="M240 290l88-112" /> <circle cx="240" cy="290" r="16" class="art-dot" /> <path d="M70 290h28M382 290h28M240 120v26M120 170l18 18M360 170l-18 18" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> RUST <b>27</b></span>
-</span>
-<span class="kit-kw">RUST</span>
-<strong>Let AI rewrite a slow part of your app in Rust, and prove it still works</strong>
-<span class="kit-sum">Paste two messages into the Claude or Codex app. It rewrites one slow part of your app in Rust and proves it still works the same. You only click Allow.</span>
-</a></li><li><a class="kit-tile" href="/kits/hooks/">
-<span class="kit-cover kc-v2 " aria-hidden="true">
-<span class="kit-title">Three Claude Code hooks that make your rules actually run</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="40" y="30" width="400" height="300" rx="22" /> <path d="M40 270h400" /> <path d="M86 96l44 36-44 36M158 168h70" /> <path d="M86 216h210" /> <rect x="76" y="288" width="96" height="24" rx="12" class="art-fill" /> <path d="M196 300h70M290 300h40" /> <circle cx="404" cy="300" r="9" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> HOOKS <b>11</b></span>
-</span>
-<span class="kit-kw">HOOKS</span>
-<strong>Three Claude Code hooks that make your rules actually run</strong>
-<span class="kit-sum">Copy-paste settings for auto-formatting, blocking edits to secret files, and reminders after compaction, plus how to test each one.</span>
-</a></li></ul>
+<ul class="fixes"><li style="--bg:#2c5a92;--fg:#eceff3">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>Each agent has a different rules file.</span></p>
+<p class="now"><span class="sr-only">With this: </span>One file, and every agent reads it.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><path d="M130 100C170 100 160 40 194 40M130 100C170 100 160 80 194 80M130 100C170 100 160 120 194 120M130 100C170 100 160 160 194 160" fill="none" stroke="#ffb94d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M40 42h70l20 20v88a8 8 0 0 1-8 8h-82a8 8 0 0 1-8-8V50a8 8 0 0 1 8-8z" fill="#ffffff"/><path d="M110 42l20 20h-20z" fill="#b7c0cb"/><text x="44" y="72" font-size="16" fill="#0b1a30" class="d">Rules</text><rect x="44" y="86" width="70" height="5" rx="2.5" fill="#626a74" /><rect x="44" y="100" width="56" height="5" rx="2.5" fill="#626a74" /><rect x="44" y="114" width="74" height="5" rx="2.5" fill="#626a74" /><rect x="44" y="128" width="46" height="5" rx="2.5" fill="#626a74" /><rect x="192" y="26" width="104" height="28" rx="14" fill="#ffffff" /><text x="244" y="44.5" font-size="13" fill="#0b1a30" text-anchor="middle">Claude Code</text><rect x="192" y="66" width="104" height="28" rx="14" fill="#ffffff" /><text x="244" y="84.5" font-size="13" fill="#0b1a30" text-anchor="middle">Cursor</text><rect x="192" y="106" width="104" height="28" rx="14" fill="#ffffff" /><text x="244" y="124.5" font-size="13" fill="#0b1a30" text-anchor="middle">Copilot</text><rect x="192" y="146" width="104" height="28" rx="14" fill="#ffffff" /><text x="244" y="164.5" font-size="13" fill="#0b1a30" text-anchor="middle">Codex</text></svg></div>
+<h3>Ruler</h3>
+<p>Write your rules once, for every coding agent.</p>
+<a href="/kits/ruler/" aria-label="Open the guide: One rules file for every coding agent you use">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">10 min</span>
+</li><li style="--bg:#2c5a92;--fg:#eceff3">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>One part of my app is slow.</span></p>
+<p class="now"><span class="sr-only">With this: </span>Rewritten in Rust, with the same results.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="20" y="36" width="116" height="98" rx="10" fill="#ffffff" /><circle cx="32" cy="47" r="2.6" fill="#b7c0cb" /><circle cx="41" cy="47" r="2.6" fill="#b7c0cb" /><circle cx="50" cy="47" r="2.6" fill="#b7c0cb" /><text x="34" y="68" font-size="13" fill="#626a74" >Your code</text><rect x="34" y="80" width="70" height="5" rx="2.5" fill="#b7c0cb" /><rect x="34" y="93" width="86" height="5" rx="2.5" fill="#b7c0cb" /><rect x="34" y="106" width="54" height="5" rx="2.5" fill="#b7c0cb" /><path d="M146 86h26m-8-8l8 8-8 8" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /><rect x="184" y="36" width="116" height="98" rx="10" fill="#0b1a30" /><circle cx="196" cy="47" r="2.6" fill="#b7c0cb" /><circle cx="205" cy="47" r="2.6" fill="#b7c0cb" /><circle cx="214" cy="47" r="2.6" fill="#b7c0cb" /><text x="198" y="68" font-size="13" fill="#ffb94d" >Rust</text><rect x="198" y="80" width="64" height="5" rx="2.5" fill="#7fb0ee" /><rect x="198" y="93" width="80" height="5" rx="2.5" fill="#7fb0ee" /><rect x="198" y="106" width="48" height="5" rx="2.5" fill="#7fb0ee" /><rect x="98" y="150" width="134" height="28" rx="14" fill="#5cc6b0" /><text x="165" y="168.5" font-size="13" fill="#0b1a30" text-anchor="middle">Same answers</text></svg></div>
+<h3>Rust Anything</h3>
+<p>A free checker for code that AI rewrites in Rust.</p>
+<a href="/kits/rust/" aria-label="Open the guide: Let AI rewrite a slow part of your app in Rust, and prove it still works">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">30-60 min for a first try</span>
+</li><li style="--bg:#2c5a92;--fg:#eceff3">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>My agent forgets the rules some days.</span></p>
+<p class="now"><span class="sr-only">With this: </span>The rule runs every single time.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="24" y="26" width="272" height="44" rx="12" fill="#ffffff" /><text x="38" y="53" font-size="13" fill="#0b1a30" >Agent saves a file</text><circle cx="200" cy="48" r="9" fill="#5cc6b0" /><path d="M196 48l3 3.5 5-6.5" fill="none" stroke="#0b1a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="215" y="53" font-size="14" fill="#0b1a30" class="d">Tidied</text><rect x="24" y="78" width="272" height="44" rx="12" fill="#ffffff" /><text x="38" y="105" font-size="13" fill="#0b1a30" >Agent opens .env</text><circle cx="200" cy="100" r="9" fill="#d5623f" /><path d="M196.5 96.5l7 7m0-7l-7 7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="215" y="105" font-size="14" fill="#0b1a30" class="d">Blocked</text><rect x="24" y="130" width="272" height="44" rx="12" fill="#ffffff" /><text x="38" y="157" font-size="13" fill="#0b1a30" >Memory gets trimmed</text><circle cx="200" cy="152" r="9" fill="#5cc6b0" /><path d="M196 152l3 3.5 5-6.5" fill="none" stroke="#0b1a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="215" y="157" font-size="14" fill="#0b1a30" class="d">Reminded</text></svg></div>
+<h3>Claude Code hooks</h3>
+<p>Commands that run every time, whatever the AI decides.</p>
+<a href="/kits/hooks/" aria-label="Open the guide: Three Claude Code hooks that make your rules actually run">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">15 min</span>
+</li></ul>
 </div>
 </section>
 <section class="kp-end" aria-label="What next">

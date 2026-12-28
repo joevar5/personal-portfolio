@@ -5,6 +5,10 @@ art: "gauge"
 title: "Let AI rewrite a slow part of your app in Rust, and prove it still works"
 topic: "Coding agents"
 summary: "Paste two messages into the Claude or Codex app. It rewrites one slow part of your app in Rust and proves it still works the same. You only click Allow."
+name: "Rust Anything"
+what: "A free checker for code that AI rewrites in Rust."
+problem: "One part of my app is slow."
+fix: "Rewritten in Rust, with the same results."
 time: "30-60 min for a first try"
 needs: ["The Claude desktop app (paid plan) or the ChatGPT desktop app with Codex", "Your project in a folder on your computer", "A free afternoon, this one is advanced"]
 ---

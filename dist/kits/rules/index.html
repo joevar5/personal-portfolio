@@ -23,9 +23,11 @@
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/article.css">
+<link rel="stylesheet" href="/css/library.css">
 <script>var c=document.documentElement.classList;c.add("js");var n=performance.getEntriesByType("navigation")[0];if(location.hash&&!(n&&n.type==="reload"))c.add("seen")</script>
 <script defer src="/js/site.js"></script>
 <script defer src="/js/article.js"></script>
+<script defer src="/js/steps.js"></script>
 </head>
 <body data-email="joelvar541@gmail.com" data-first-name="Joel">
 <header class="nav-shell">
@@ -45,71 +47,60 @@
 </nav>
 </header>
 <main class="kp">
-<article>
-<header class="kp-hero">
-<div class="wrap kp-hero-grid">
-<div class="kp-hero-copy">
-<nav class="kp-crumbs" aria-label="Breadcrumb"><ol>
-<li><a href="/">Home</a></li>
-<li><a href="/library/">Workbench</a></li>
-<li aria-current="page">RULES</li>
+<div class="wrap st-grid">
+<div class="st-side">
+<a class="st-home" href="/library/">All guides</a>
+<a class="st-name" href="#start">The 4 rules</a>
+<nav aria-label="In this guide"><ol>
+<li><a href="#the-problem"><i>1</i><span>The problem</span></a></li>
+<li><a href="#option-a-install-as-a-claude-code-plugin"><i>2</i><span>Option A: install as a Claude Code plugin</span></a></li>
+<li><a href="#option-b-paste-into-your-claudemd"><i>3</i><span>Option B: paste into your CLAUDE.md</span></a></li>
+<li><a href="#how-to-tell-it39s-working"><i>4</i><span>How to tell it&#39;s working</span></a></li>
+<li><a href="#make-it-yours"><i>5</i><span>Make it yours</span></a></li>
+<li><a href="#common-mistakes"><i>6</i><span>Common mistakes</span></a></li>
+<li><a href="#links"><i>7</i><span>Links</span></a></li>
 </ol></nav>
-<p class="kp-kicker"><span class="pulse" aria-hidden="true"></span>Coding agents · Guide 2</p>
-<h1 class="kp-h1">Four rules that stop your coding agent overdoing it</h1>
-<p class="kp-promise">The full 4-rule CLAUDE.md, how to install it in 2 minutes, and how to tell it's working.</p>
-<dl class="kp-facts"><div><dt>Takes</dt><dd>5 min</dd></div></dl>
-
-<div class="kp-start"><a class="btn btn-chalk" href="#the-problem">Start the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a></div>
-
 </div>
-<div class="kp-door" aria-hidden="true"><span class="kp-door-arch"></span><span class="kp-door-glow"></span><span class="kit-cover kc-v2 kp-cover" aria-hidden="true">
-<span class="kit-title">Four rules that stop your coding agent overdoing it</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="90" y="20" width="230" height="300" rx="18" /> <path d="M130 84h150M130 130h150M130 176h96M130 244h150M130 284h70" /> <rect x="240" y="150" width="170" height="64" rx="14" class="art-fill" /> <path d="M268 182h70" /> <circle cx="376" cy="182" r="9" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> RULES <b>2</b></span>
-</span><span class="kp-door-floor"></span></div>
+<article class="st-main">
+<section class="st-part st-cover" id="start" style="--bg:#2c5a92;--fg:#eceff3">
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><text x="28" y="42" font-size="14" fill="#ffffff" >You asked: fix this button</text><rect x="28" y="56" width="126" height="112" rx="10" fill="#ffffff" /><text x="42" y="80" font-size="13" fill="#626a74" >No rules</text><rect x="42" y="92" width="98" height="16" rx="4" fill="#d5623f" /><rect x="42" y="114" width="98" height="16" rx="4" fill="#d5623f" /><rect x="42" y="136" width="98" height="16" rx="4" fill="#d5623f" /><rect x="166" y="56" width="126" height="112" rx="10" fill="#ffffff" /><text x="180" y="80" font-size="13" fill="#626a74" >With rules</text><rect x="180" y="92" width="98" height="16" rx="4" fill="#5cc6b0" /><rect x="180" y="114" width="98" height="16" rx="4" fill="#eceff3" /><rect x="180" y="136" width="98" height="16" rx="4" fill="#eceff3" /></svg>
+<h1>Four rules that stop your coding agent overdoing it</h1>
+<p class="st-sum">The full 4-rule CLAUDE.md, how to install it in 2 minutes, and how to tell it's working.</p>
+<dl class="st-facts"><div><dt>Time</dt><dd>5 min</dd></div><div><dt>You need</dt><dd>Claude Code (or Cursor/Codex with an AGENTS.md)</dd><dd>A project folder</dd></div></dl>
 
-</div>
-<div class="wrap"><div class="kp-needs">
-<p>You need</p>
-<ul><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Claude Code (or Cursor/Codex with an AGENTS.md)</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>A project folder</li></ul>
-</div></div>
-</header>
-<div class="wrap kp-main">
-<aside class="kp-rail">
-<span class="kp-bar" aria-hidden="true"></span>
-<details class="kp-toc" open>
-<summary>
-<span class="kp-toc-door" aria-hidden="true"><svg viewBox="0 0 32 38"><path d="M3 35V16a13 13 0 0 1 26 0v19z"></path><path class="kp-toc-read" pathLength="1" d="M3 35V16a13 13 0 0 1 26 0v19z"></path></svg><span>1</span></span>
-<span class="kp-toc-head"><span class="kp-toc-label">In this guide</span><span class="kp-toc-now">The problem</span></span>
-<span class="kp-toc-n">7 parts</span>
-<span class="kp-toc-chev" aria-hidden="true"></span>
-</summary>
-<nav aria-label="In this guide">
-<ol>
-<li><a href="#the-problem"><span class="kp-toc-no">01</span><span class="kp-toc-t">The problem</span></a></li>
-<li><a href="#option-a-install-as-a-claude-code-plugin"><span class="kp-toc-no">02</span><span class="kp-toc-t">Option A: install as a Claude Code plugin</span></a></li>
-<li><a href="#option-b-paste-into-your-claudemd"><span class="kp-toc-no">03</span><span class="kp-toc-t">Option B: paste into your CLAUDE.md</span></a></li>
-<li><a href="#how-to-tell-it39s-working"><span class="kp-toc-no">04</span><span class="kp-toc-t">How to tell it&#39;s working</span></a></li>
-<li><a href="#make-it-yours"><span class="kp-toc-no">05</span><span class="kp-toc-t">Make it yours</span></a></li>
-<li><a href="#common-mistakes"><span class="kp-toc-no">06</span><span class="kp-toc-t">Common mistakes</span></a></li>
-<li><a href="#links"><span class="kp-toc-no">07</span><span class="kp-toc-t">Links</span></a></li>
-</ol>
+<nav class="st-nav" aria-label="Parts">
+
+<a class="btn btn-open" href="#the-problem"><span>Start the guide</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </nav>
-</details>
-</aside>
-<div class="kp-col">
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 1 of 7</p><span class="st-bar"><i style="width:14%"></i></span></div>
 <div class="kit-body"><h2 id="the-problem">The problem</h2>
 <p>Ask your agent to fix one button and it guesses what you meant, rewrites three files, adds settings nobody asked for, and says &quot;done&quot; without a single test. That&#39;s not a dumb model, it&#39;s a model with no rules.</p>
 <p>Andrej Karpathy wrote publicly about exactly these pitfalls: wrong silent assumptions, overcomplicated code, side-effect edits. Someone turned his observations into <strong><a href="https://github.com/multica-ai/andrej-karpathy-skills">one CLAUDE.md file with four rules</a></strong>. (Inspired by Karpathy, not made by him.)</p>
-<h2 id="option-a-install-as-a-claude-code-plugin">Option A: install as a Claude Code plugin</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#start">Back</a>
+<a class="btn btn-open" href="#option-a-install-as-a-claude-code-plugin"><span>Next: Option A: install as a Claude Code plugin</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 2 of 7</p><span class="st-bar"><i style="width:29%"></i></span></div>
+<div class="kit-body"><h2 id="option-a-install-as-a-claude-code-plugin">Option A: install as a Claude Code plugin</h2>
 <p>Inside Claude Code:</p>
 <pre><code>/plugin marketplace add forrestchang/andrej-karpathy-skills
 /plugin install andrej-karpathy-skills@karpathy-skills
 </code></pre>
 <p>This applies the rules across all your projects.</p>
-<h2 id="option-b-paste-into-your-claudemd">Option B: paste into your CLAUDE.md</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#the-problem">Back</a>
+<a class="btn btn-open" href="#option-b-paste-into-your-claudemd"><span>Next: Option B: paste into your CLAUDE.md</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 3 of 7</p><span class="st-bar"><i style="width:43%"></i></span></div>
+<div class="kit-body"><h2 id="option-b-paste-into-your-claudemd">Option B: paste into your CLAUDE.md</h2>
 <p>Put this in <code>CLAUDE.md</code> at the root of your project (for Cursor/Codex, use <code>AGENTS.md</code>):</p>
 <pre><code>## How to work in this repo
 
@@ -135,14 +126,30 @@
 - Before starting, write down what &quot;done&quot; means (a passing test, a specific behaviour I can check).
 - Loop until it&#39;s true. Then show me the proof, not just &quot;done&quot;.
 </code></pre>
-<h2 id="how-to-tell-it39s-working">How to tell it&#39;s working</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#option-a-install-as-a-claude-code-plugin">Back</a>
+<a class="btn btn-open" href="#how-to-tell-it39s-working"><span>Next: How to tell it&#39;s working</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 4 of 7</p><span class="st-bar"><i style="width:57%"></i></span></div>
+<div class="kit-body"><h2 id="how-to-tell-it39s-working">How to tell it&#39;s working</h2>
 <p>Try these three tests the day you add it:</p>
 <ol>
 <li><strong>Vague request:</strong> &quot;Make the dashboard better.&quot; It should ask what &quot;better&quot; means instead of redesigning everything.</li>
 <li><strong>Small fix:</strong> &quot;Change the Save button colour to green.&quot; The diff should touch one or two lines.</li>
 <li><strong>Bug fix:</strong> &quot;Fix the login error.&quot; It should say how it will verify (a test or a repro) and show the result.</li>
 </ol>
-<h2 id="make-it-yours">Make it yours</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#option-b-paste-into-your-claudemd">Back</a>
+<a class="btn btn-open" href="#make-it-yours"><span>Next: Make it yours</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 5 of 7</p><span class="st-bar"><i style="width:71%"></i></span></div>
+<div class="kit-body"><h2 id="make-it-yours">Make it yours</h2>
 <p>Add 2-3 project-specific rules underneath, for example:</p>
 <pre><code>5. PROJECT RULES
 - Run `npm test` before saying done.
@@ -150,62 +157,74 @@
 - Use the existing Button component; never create a new one.
 </code></pre>
 <p>Keep the whole file short. Every rule should be one the agent actually broke at least once.</p>
-<h2 id="common-mistakes">Common mistakes</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#how-to-tell-it39s-working">Back</a>
+<a class="btn btn-open" href="#common-mistakes"><span>Next: Common mistakes</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 6 of 7</p><span class="st-bar"><i style="width:86%"></i></span></div>
+<div class="kit-body"><h2 id="common-mistakes">Common mistakes</h2>
 <ul>
 <li><strong>A 500-line CLAUDE.md.</strong> Long files get skimmed. Four strong rules beat forty weak ones.</li>
 <li><strong>Rules that fight each other.</strong> &quot;Be thorough&quot; + &quot;keep changes minimal&quot; confuses it. Pick one.</li>
 <li><strong>Never updating it.</strong> When the agent does something annoying, add one line so it never happens again.</li>
 <li><strong>Putting it in the wrong place.</strong> Project rules go in the project root <code>CLAUDE.md</code>. Personal rules for every project go in <code>~/.claude/CLAUDE.md</code>.</li>
 </ul>
-<h2 id="links">Links</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#make-it-yours">Back</a>
+<a class="btn btn-open" href="#links"><span>Next: Links</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 7 of 7</p><span class="st-bar"><i style="width:100%"></i></span></div>
+<div class="kit-body"><h2 id="links">Links</h2>
 <ul>
 <li><a href="https://github.com/multica-ai/andrej-karpathy-skills">The repo with the full guidelines</a></li>
 <li><a href="https://code.claude.com/docs/en/memory">Claude Code memory docs (where CLAUDE.md files go)</a></li>
 </ul>
 </div>
-</div>
-</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#common-mistakes">Back</a>
+<a class="btn btn-open" href="/library/"><span>Done. Find another</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+
 </article>
+</div>
 <section class="kp-related" aria-labelledby="kp-related-t">
 <div class="wrap">
 <div class="kp-related-head">
 <div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
 <a class="btn btn-ghost" href="/library/">Open the Workbench <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </div>
-<ul class="kit-grid kp-related-grid"><li><a class="kit-tile" href="/kits/context/">
-<span class="kit-cover kc-v0 " aria-hidden="true">
-<span class="kit-title">Stop your agent forgetting halfway through a session</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="90" y="20" width="230" height="300" rx="18" /> <path d="M130 84h150M130 130h150M130 176h96M130 244h150M130 284h70" /> <rect x="240" y="150" width="170" height="64" rx="14" class="art-fill" /> <path d="M268 182h70" /> <circle cx="376" cy="182" r="9" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> CONTEXT <b>6</b></span>
-</span>
-<span class="kit-kw">CONTEXT</span>
-<strong>Stop your agent forgetting halfway through a session</strong>
-<span class="kit-sum">Why it happens, how to install Context Mode, and 6 free habits that keep your agent's context clean even without it.</span>
-</a></li><li><a class="kit-tile" href="/kits/stack/">
-<span class="kit-cover kc-v0 " aria-hidden="true">
-<span class="kit-title">Fix your coding agent's 4 bad habits</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="40" y="30" width="400" height="300" rx="22" /> <path d="M40 270h400" /> <path d="M86 96l44 36-44 36M158 168h70" /> <path d="M86 216h210" /> <rect x="76" y="288" width="96" height="24" rx="12" class="art-fill" /> <path d="M196 300h70M290 300h40" /> <circle cx="404" cy="300" r="9" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> STACK <b>9</b></span>
-</span>
-<span class="kit-kw">STACK</span>
-<strong>Fix your coding agent's 4 bad habits</strong>
-<span class="kit-sum">Four free add-ons, the exact install commands for Claude Code, and how to tell each one is working.</span>
-</a></li><li><a class="kit-tile" href="/kits/hooks/">
-<span class="kit-cover kc-v2 " aria-hidden="true">
-<span class="kit-title">Three Claude Code hooks that make your rules actually run</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="40" y="30" width="400" height="300" rx="22" /> <path d="M40 270h400" /> <path d="M86 96l44 36-44 36M158 168h70" /> <path d="M86 216h210" /> <rect x="76" y="288" width="96" height="24" rx="12" class="art-fill" /> <path d="M196 300h70M290 300h40" /> <circle cx="404" cy="300" r="9" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> HOOKS <b>11</b></span>
-</span>
-<span class="kit-kw">HOOKS</span>
-<strong>Three Claude Code hooks that make your rules actually run</strong>
-<span class="kit-sum">Copy-paste settings for auto-formatting, blocking edits to secret files, and reminders after compaction, plus how to test each one.</span>
-</a></li></ul>
+<ul class="fixes"><li style="--bg:#2c5a92;--fg:#eceff3">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>It forgot what we decided an hour ago.</span></p>
+<p class="now"><span class="sr-only">With this: </span>More room, so it remembers for longer.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><text x="28" y="48" font-size="14" fill="#ffffff" >Memory, before</text><rect x="28" y="58" width="264" height="32" rx="8" fill="#0b1a30" /><rect x="32" y="62" width="30" height="24" rx="4" fill="#d5623f" /><rect x="64.2" y="62" width="30" height="24" rx="4" fill="#d5623f" /><rect x="96.4" y="62" width="30" height="24" rx="4" fill="#ffb94d" /><rect x="128.60000000000002" y="62" width="30" height="24" rx="4" fill="#d5623f" /><rect x="160.8" y="62" width="30" height="24" rx="4" fill="#ffb94d" /><rect x="193" y="62" width="30" height="24" rx="4" fill="#d5623f" /><rect x="225.20000000000002" y="62" width="30" height="24" rx="4" fill="#d5623f" /><rect x="257.40000000000003" y="62" width="30" height="24" rx="4" fill="#ffb94d" /><text x="28" y="124" font-size="14" fill="#ffffff" >Memory, after</text><rect x="28" y="134" width="264" height="32" rx="8" fill="#0b1a30" /><rect x="32" y="138" width="30" height="24" rx="4" fill="#5cc6b0" /><rect x="64.2" y="138" width="30" height="24" rx="4" fill="#5cc6b0" /><text x="192" y="155" font-size="13" fill="#ffffff" text-anchor="middle">Room to think</text></svg></div>
+<h3>Context Mode</h3>
+<p>Keeps your agent's memory from filling up.</p>
+<a href="/kits/context/" aria-label="Open the guide: Stop your agent forgetting halfway through a session">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">10 min</span>
+</li><li style="--bg:#2c5a92;--fg:#eceff3">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>My agent repeats its mistakes.</span></p>
+<p class="now"><span class="sr-only">With this: </span>Four bad habits, fixed one by one.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="56" y="22" width="200" height="36" rx="8" fill="#ffb94d" /><text x="74" y="45" font-size="14" fill="#0b1a30" >Smaller changes</text><rect x="64" y="62" width="200" height="36" rx="8" fill="#5cc6b0" /><text x="82" y="85" font-size="14" fill="#0b1a30" >Finds code faster</text><rect x="56" y="102" width="200" height="36" rx="8" fill="#7fb0ee" /><text x="74" y="125" font-size="14" fill="#0b1a30" >Remembers more</text><rect x="64" y="142" width="200" height="36" rx="8" fill="#ffffff" /><text x="82" y="165" font-size="14" fill="#0b1a30" >Better design</text></svg></div>
+<h3>Four agent add-ons</h3>
+<p>Free add-ons that each fix one bad habit.</p>
+<a href="/kits/stack/" aria-label="Open the guide: Fix your coding agent's 4 bad habits">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">20 min</span>
+</li><li style="--bg:#2c5a92;--fg:#eceff3">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>My agent forgets the rules some days.</span></p>
+<p class="now"><span class="sr-only">With this: </span>The rule runs every single time.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="24" y="26" width="272" height="44" rx="12" fill="#ffffff" /><text x="38" y="53" font-size="13" fill="#0b1a30" >Agent saves a file</text><circle cx="200" cy="48" r="9" fill="#5cc6b0" /><path d="M196 48l3 3.5 5-6.5" fill="none" stroke="#0b1a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="215" y="53" font-size="14" fill="#0b1a30" class="d">Tidied</text><rect x="24" y="78" width="272" height="44" rx="12" fill="#ffffff" /><text x="38" y="105" font-size="13" fill="#0b1a30" >Agent opens .env</text><circle cx="200" cy="100" r="9" fill="#d5623f" /><path d="M196.5 96.5l7 7m0-7l-7 7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="215" y="105" font-size="14" fill="#0b1a30" class="d">Blocked</text><rect x="24" y="130" width="272" height="44" rx="12" fill="#ffffff" /><text x="38" y="157" font-size="13" fill="#0b1a30" >Memory gets trimmed</text><circle cx="200" cy="152" r="9" fill="#5cc6b0" /><path d="M196 152l3 3.5 5-6.5" fill="none" stroke="#0b1a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="215" y="157" font-size="14" fill="#0b1a30" class="d">Reminded</text></svg></div>
+<h3>Claude Code hooks</h3>
+<p>Commands that run every time, whatever the AI decides.</p>
+<a href="/kits/hooks/" aria-label="Open the guide: Three Claude Code hooks that make your rules actually run">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">15 min</span>
+</li></ul>
 </div>
 </section>
 <section class="kp-end" aria-label="What next">

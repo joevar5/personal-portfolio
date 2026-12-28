@@ -15,13 +15,6 @@ export const cover = ({ title, tag, art, n }, cls = "") => html`<span class="kit
 <span class="kit-foot mono">${ring()} ${tag} ${n && html`<b>${n}</b>`}</span>
 </span>`;
 
-export const kitTile = (kit) => html`<a class="kit-tile" href="/${kit.kind}/${kit.slug}/">
-${cover(kit)}
-<span class="kit-kw">${kit.tag}${kit.kind === "blog" && kit.time && html` · ${kit.time}`}</span>
-<strong>${kit.title}</strong>
-<span class="kit-sum">${kit.summary}</span>
-</a>`;
-
 // The card with the "subscribe" form. Buttondown needs a normal form post, because its page may ask for a human check.
 const subscribe = site.buttondown
   ? html`<form class="letter-fields" data-form="buttondown" action="https://buttondown.com/api/emails/embed-subscribe/${site.buttondown}" method="post" target="_blank">

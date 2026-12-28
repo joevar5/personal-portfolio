@@ -23,9 +23,11 @@
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/article.css">
+<link rel="stylesheet" href="/css/library.css">
 <script>var c=document.documentElement.classList;c.add("js");var n=performance.getEntriesByType("navigation")[0];if(location.hash&&!(n&&n.type==="reload"))c.add("seen")</script>
 <script defer src="/js/site.js"></script>
 <script defer src="/js/article.js"></script>
+<script defer src="/js/steps.js"></script>
 </head>
 <body data-email="joelvar541@gmail.com" data-first-name="Joel">
 <header class="nav-shell">
@@ -45,139 +47,148 @@
 </nav>
 </header>
 <main class="kp">
-<article>
-<header class="kp-hero">
-<div class="wrap kp-hero-grid">
-<div class="kp-hero-copy">
-<nav class="kp-crumbs" aria-label="Breadcrumb"><ol>
-<li><a href="/">Home</a></li>
-<li><a href="/library/">Workbench</a></li>
-<li aria-current="page">LOSSLESS</li>
+<div class="wrap st-grid">
+<div class="st-side">
+<a class="st-home" href="/library/">All guides</a>
+<a class="st-name" href="#start">LosslessCut</a>
+<nav aria-label="In this guide"><ol>
+<li><a href="#why-it39s-fast"><i>1</i><span>Why it&#39;s fast</span></a></li>
+<li><a href="#the-5-jobs-it39s-perfect-for"><i>2</i><span>The 5 jobs it&#39;s perfect for</span></a></li>
+<li><a href="#pro-tips"><i>3</i><span>Pro tips</span></a></li>
+<li><a href="#let-claude-code-batch-it"><i>4</i><span>Let Claude Code batch it</span></a></li>
+<li><a href="#common-mistakes"><i>5</i><span>Common mistakes</span></a></li>
+<li><a href="#links"><i>6</i><span>Links</span></a></li>
 </ol></nav>
-<p class="kp-kicker"><span class="pulse" aria-hidden="true"></span>Video · Guide 15</p>
-<h1 class="kp-h1">Trim, split and fix videos in seconds without re-exporting</h1>
-<p class="kp-promise">How to use LosslessCut for the 5 jobs creators do most, with the exact clicks, and when you still need a real editor.</p>
-<dl class="kp-facts"><div><dt>Takes</dt><dd>10 min</dd></div></dl>
-
-<div class="kp-start"><a class="btn btn-chalk" href="#why-it39s-fast">Start the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a></div>
-
 </div>
-<div class="kp-door" aria-hidden="true"><span class="kp-door-arch"></span><span class="kp-door-glow"></span><span class="kit-cover kc-v0 kp-cover" aria-hidden="true">
-<span class="kit-title">Trim, split and fix videos in seconds without re-exporting</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="30" y="40" width="420" height="150" rx="20" /> <path d="M210 82l58 34-58 34z" class="art-fill" /> <path d="M30 236h420" /> <rect x="30" y="262" width="130" height="56" rx="12" /> <rect x="176" y="262" width="84" height="56" rx="12" class="art-fill" /> <rect x="276" y="262" width="174" height="56" rx="12" /> <path d="M218 216v124" /> <circle cx="218" cy="212" r="12" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> LOSSLESS <b>15</b></span>
-</span><span class="kp-door-floor"></span></div>
+<article class="st-main">
+<section class="st-part st-cover" id="start" style="--bg:#5cc6b0;--fg:#0b1a30">
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="24" y="72" width="272" height="56" rx="8" fill="#2f7f72" /><rect x="92" y="72" width="134" height="56" rx="0" fill="#ffffff" /><rect x="98" y="80" width="38" height="40" rx="4" fill="#7fb0ee" /><rect x="139" y="80" width="38" height="40" rx="4" fill="#ffb94d" /><rect x="180" y="80" width="38" height="40" rx="4" fill="#d5623f" /><rect x="84" y="64" width="10" height="72" rx="5" fill="#0b1a30" /><rect x="224" y="64" width="10" height="72" rx="5" fill="#0b1a30" /><text x="159" y="50" font-size="14" fill="#0b1a30" text-anchor="middle">Keep this part</text><text x="159" y="164" font-size="14" fill="#0b1a30" text-anchor="middle">Same quality</text></svg>
+<h1>Trim, split and fix videos in seconds without re-exporting</h1>
+<p class="st-sum">How to use LosslessCut for the 5 jobs creators do most, with the exact clicks, and when you still need a real editor.</p>
+<dl class="st-facts"><div><dt>Time</dt><dd>10 min</dd></div><div><dt>You need</dt><dd>Mac</dd><dd>Windows or Linux</dd><dd>LosslessCut (free download)</dd></div></dl>
 
-</div>
-<div class="wrap"><div class="kp-needs">
-<p>You need</p>
-<ul><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Mac</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Windows or Linux</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>LosslessCut (free download)</li></ul>
-</div></div>
-</header>
-<div class="wrap kp-main">
-<aside class="kp-rail">
-<span class="kp-bar" aria-hidden="true"></span>
-<details class="kp-toc" open>
-<summary>
-<span class="kp-toc-door" aria-hidden="true"><svg viewBox="0 0 32 38"><path d="M3 35V16a13 13 0 0 1 26 0v19z"></path><path class="kp-toc-read" pathLength="1" d="M3 35V16a13 13 0 0 1 26 0v19z"></path></svg><span>1</span></span>
-<span class="kp-toc-head"><span class="kp-toc-label">In this guide</span><span class="kp-toc-now">Why it&#39;s fast</span></span>
-<span class="kp-toc-n">6 parts</span>
-<span class="kp-toc-chev" aria-hidden="true"></span>
-</summary>
-<nav aria-label="In this guide">
-<ol>
-<li><a href="#why-it39s-fast"><span class="kp-toc-no">01</span><span class="kp-toc-t">Why it&#39;s fast</span></a></li>
-<li><a href="#the-5-jobs-it39s-perfect-for"><span class="kp-toc-no">02</span><span class="kp-toc-t">The 5 jobs it&#39;s perfect for</span></a></li>
-<li><a href="#pro-tips"><span class="kp-toc-no">03</span><span class="kp-toc-t">Pro tips</span></a></li>
-<li><a href="#let-claude-code-batch-it"><span class="kp-toc-no">04</span><span class="kp-toc-t">Let Claude Code batch it</span></a></li>
-<li><a href="#common-mistakes"><span class="kp-toc-no">05</span><span class="kp-toc-t">Common mistakes</span></a></li>
-<li><a href="#links"><span class="kp-toc-no">06</span><span class="kp-toc-t">Links</span></a></li>
-</ol>
+<nav class="st-nav" aria-label="Parts">
+
+<a class="btn btn-open" href="#why-it39s-fast"><span>Start the guide</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </nav>
-</details>
-</aside>
-<div class="kp-col">
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 1 of 6</p><span class="st-bar"><i style="width:17%"></i></span></div>
 <div class="kit-body"><h2 id="why-it39s-fast">Why it&#39;s fast</h2>
 <p>A normal editor <strong>re-encodes</strong> every frame when you export, even to trim two seconds. That&#39;s slow and loses a bit of quality each time.</p>
 <p><strong><a href="https://github.com/mifi/lossless-cut">LosslessCut</a></strong> does an almost direct data copy using FFmpeg: no re-rendering. A 2-hour recording trims in seconds at the original quality. It&#39;s free on GitHub for Mac, Windows and Linux (GPL-2.0).</p>
 <p>Download: go to the repo → <strong>Releases</strong> → pick your OS.</p>
-<h2 id="the-5-jobs-it39s-perfect-for">The 5 jobs it&#39;s perfect for</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#start">Back</a>
+<a class="btn btn-open" href="#the-5-jobs-it39s-perfect-for"><span>Next: The 5 jobs it&#39;s perfect for</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 2 of 6</p><span class="st-bar"><i style="width:33%"></i></span></div>
+<div class="kit-body"><h2 id="the-5-jobs-it39s-perfect-for">The 5 jobs it&#39;s perfect for</h2>
 <p><strong>1. Trim the start and end</strong> Open the file → set the start (press <code>I</code>) → set the end (press <code>O</code>) → Export. Done.</p>
 <p><strong>2. Keep only the good parts</strong> Mark several segments (<code>I</code> / <code>O</code>, then add a new segment with <code>+</code>). On export, choose to <strong>merge</strong> the segments into one file, or export each as a separate clip.</p>
 <p><strong>3. Split a long recording into clips</strong> Use <strong>scene detection</strong> (in the Edit / tools menu): it finds scene changes and creates segments, one file per scene. Also works with <strong>silence</strong> and <strong>black frame</strong> detection. Great for chopping a livestream or a podcast into clips.</p>
 <p><strong>4. Pull the audio out (or replace it)</strong> Open the <strong>Tracks</strong> panel: turn off the video track to export audio only, or add/replace/remove audio and subtitle tracks, without re-encoding the video.</p>
 <p><strong>5. Change the container</strong> MKV from OBS that won&#39;t play on your phone? Export as <strong>MP4</strong>. It just repackages the same video (remux), in seconds.</p>
-<h2 id="pro-tips">Pro tips</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#why-it39s-fast">Back</a>
+<a class="btn btn-open" href="#pro-tips"><span>Next: Pro tips</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 3 of 6</p><span class="st-bar"><i style="width:50%"></i></span></div>
+<div class="kit-body"><h2 id="pro-tips">Pro tips</h2>
 <ul>
 <li><strong>Cuts snap to keyframes.</strong> Because it doesn&#39;t re-encode, a cut may start a fraction of a second earlier than where you clicked. Leave a little room, or use a real editor for frame-exact cuts.</li>
 <li><strong>Merge needs matching files.</strong> Joining whole files losslessly only works when they share the same codec and settings (e.g. clips from the same camera).</li>
 <li><strong>Batch it.</strong> It has a CLI and an HTTP API, so a script (or Claude Code) can process a folder of files.</li>
 </ul>
-<h2 id="let-claude-code-batch-it">Let Claude Code batch it</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#the-5-jobs-it39s-perfect-for">Back</a>
+<a class="btn btn-open" href="#let-claude-code-batch-it"><span>Next: Let Claude Code batch it</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 4 of 6</p><span class="st-bar"><i style="width:67%"></i></span></div>
+<div class="kit-body"><h2 id="let-claude-code-batch-it">Let Claude Code batch it</h2>
 <pre><code>I have a folder of OBS recordings in ./recordings (MKV). For each file:
 1. Remux to MP4 without re-encoding (use FFmpeg with -c copy, the same lossless approach LosslessCut uses).
 2. Trim the first 5 seconds and the last 3 seconds.
 3. Save to ./clean with the same name.
 Show me the commands before running them, and report each file&#39;s duration before/after.
 </code></pre>
-<h2 id="common-mistakes">Common mistakes</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#pro-tips">Back</a>
+<a class="btn btn-open" href="#common-mistakes"><span>Next: Common mistakes</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 5 of 6</p><span class="st-bar"><i style="width:83%"></i></span></div>
+<div class="kit-body"><h2 id="common-mistakes">Common mistakes</h2>
 <ul>
 <li><strong>Expecting frame-perfect cuts.</strong> Lossless means keyframe-based. For precise cuts, finish in a normal editor.</li>
 <li><strong>Merging clips from different sources.</strong> Different resolutions or codecs won&#39;t join losslessly.</li>
 <li><strong>Using it for edits that change pixels.</strong> Text, colour, zooms, captions all need a real editor (or the <a href="/kits/edit">EDIT kit</a> setup).</li>
 <li><strong>Deleting the original right away.</strong> Check the exported file plays fully first.</li>
 </ul>
-<h2 id="links">Links</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#let-claude-code-batch-it">Back</a>
+<a class="btn btn-open" href="#links"><span>Next: Links</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 6 of 6</p><span class="st-bar"><i style="width:100%"></i></span></div>
+<div class="kit-body"><h2 id="links">Links</h2>
 <ul>
 <li><a href="https://github.com/mifi/lossless-cut">LosslessCut on GitHub</a></li>
 <li>Cutting silences out of talking videos? See the <strong><a href="/kits/silence">SILENCE kit</a></strong>.</li>
 </ul>
 </div>
-</div>
-</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#common-mistakes">Back</a>
+<a class="btn btn-open" href="/library/"><span>Done. Find another</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+
 </article>
+</div>
 <section class="kp-related" aria-labelledby="kp-related-t">
 <div class="wrap">
 <div class="kp-related-head">
 <div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
 <a class="btn btn-ghost" href="/library/">Open the Workbench <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </div>
-<ul class="kit-grid kp-related-grid"><li><a class="kit-tile" href="/kits/animate/">
-<span class="kit-cover kc-v2 " aria-hidden="true">
-<span class="kit-title">Make videos with code (beyond Remotion)</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="30" y="40" width="420" height="150" rx="20" /> <path d="M210 82l58 34-58 34z" class="art-fill" /> <path d="M30 236h420" /> <rect x="30" y="262" width="130" height="56" rx="12" /> <rect x="176" y="262" width="84" height="56" rx="12" class="art-fill" /> <rect x="276" y="262" width="174" height="56" rx="12" /> <path d="M218 216v124" /> <circle cx="218" cy="212" r="12" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> ANIMATE <b>14</b></span>
-</span>
-<span class="kit-kw">ANIMATE</span>
-<strong>Make videos with code (beyond Remotion)</strong>
-<span class="kit-sum">Which of Motion Canvas, Manim and Revideo fits your video, how to start each one, and a ready prompt to hand your coding agent.</span>
-</a></li><li><a class="kit-tile" href="/kits/demo/">
-<span class="kit-cover kc-v2 " aria-hidden="true">
-<span class="kit-title">Record an app demo that doesn't look like a raw screen grab</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="30" y="40" width="420" height="150" rx="20" /> <path d="M210 82l58 34-58 34z" class="art-fill" /> <path d="M30 236h420" /> <rect x="30" y="262" width="130" height="56" rx="12" /> <rect x="176" y="262" width="84" height="56" rx="12" class="art-fill" /> <rect x="276" y="262" width="174" height="56" rx="12" /> <path d="M218 216v124" /> <circle cx="218" cy="212" r="12" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> DEMO <b>17</b></span>
-</span>
-<span class="kit-kw">DEMO</span>
-<strong>Record an app demo that doesn't look like a raw screen grab</strong>
-<span class="kit-sum">Set up Cap, a free shot list for a 60-second launch demo, and the settings that make it look polished.</span>
-</a></li><li><a class="kit-tile" href="/kits/silence/">
-<span class="kit-cover kc-v0 " aria-hidden="true">
-<span class="kit-title">Cut the silences out of talking videos automatically</span>
-<svg class="kit-art" viewBox="0 0 480 344"><path d="M40 180v0M70 150v60M100 110v140M130 140v80M160 60v240" /> <path d="M250 180h0M280 180h0" /> <path d="M320 120v120M350 80v200M380 140v80M410 160v40M440 180v0" /> <rect x="196" y="40" width="94" height="280" rx="16" class="art-dash" /> <circle cx="243" cy="180" r="12" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> SILENCE <b>12</b></span>
-</span>
-<span class="kit-kw">SILENCE</span>
-<strong>Cut the silences out of talking videos automatically</strong>
-<span class="kit-sum">Install auto-editor, the 3 commands that matter, the settings for natural-sounding cuts, and how to send the result to Premiere, Resolve or Final Cut.</span>
-</a></li></ul>
+<ul class="fixes"><li style="--bg:#5cc6b0;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>Which tool suits my video?</span></p>
+<p class="now"><span class="sr-only">With this: </span>The right tool and a prompt to start.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="22" y="34" width="136" height="132" rx="10" fill="#0b1a30" /><text x="36" y="62" font-size="13" fill="#ffb94d" class="m">circle()</text><text x="36" y="84" font-size="13" fill="#7fb0ee" class="m">.grow(2)</text><text x="36" y="106" font-size="13" fill="#7fb0ee" class="m">.move(80)</text><path d="M166 100h20m-8-8l8 8-8 8" fill="none" stroke="#0b1a30" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /><rect x="196" y="46" width="104" height="108" rx="10" fill="#ffffff" /><circle cx="222" cy="100" r="9" fill="#b7c0cb" /><circle cx="242" cy="90" r="13" fill="#7fb0ee" /><circle cx="270" cy="82" r="19" fill="#2c5a92" /><rect x="206" y="140" width="84" height="5" rx="2" fill="#b7c0cb" /><rect x="206" y="140" width="50" height="5" rx="2" fill="#d5623f" /></svg></div>
+<h3>Video from code</h3>
+<p>Motion Canvas, Manim and Revideo, compared.</p>
+<a href="/kits/animate/" aria-label="Open the guide: Make videos with code (beyond Remotion)">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">20 min per tool</span>
+</li><li style="--bg:#5cc6b0;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>My demo looks like a raw screen grab.</span></p>
+<p class="now"><span class="sr-only">With this: </span>A polished 60-second launch demo.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="30" y="24" width="260" height="152" rx="16" fill="#d5623f" /><rect x="58" y="44" width="204" height="112" rx="10" fill="#ffffff" /><circle cx="70" cy="55" r="2.6" fill="#b7c0cb" /><circle cx="79" cy="55" r="2.6" fill="#b7c0cb" /><circle cx="88" cy="55" r="2.6" fill="#b7c0cb" /><rect x="74" y="74" width="84" height="5" rx="2.5" fill="#b7c0cb" /><rect x="74" y="87" width="60" height="5" rx="2.5" fill="#b7c0cb" /><rect x="74" y="104" width="76" height="36" rx="6" fill="#7fb0ee" /><rect x="166" y="74" width="80" height="66" rx="6" fill="#b7c0cb" /><rect x="196" y="28" width="86" height="25" rx="12.5" fill="#0b1a30" /><circle cx="212" cy="40.5" r="5" fill="#ff6b4a" /><text x="224" y="45" font-size="13" fill="#ffffff" class="m">0:42</text><path d="M140 118l0 28 8-7 6 12 6-3-6-12 10-1z" fill="#0b1a30" stroke="#ffffff" stroke-width="2.5"/></svg></div>
+<h3>Cap</h3>
+<p>A free, open-source screen recorder.</p>
+<a href="/kits/demo/" aria-label="Open the guide: Record an app demo that doesn't look like a raw screen grab">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">30 min</span>
+</li><li style="--bg:#5cc6b0;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>Half an hour spent cutting pauses.</span></p>
+<p class="now"><span class="sr-only">With this: </span>Silences gone in seconds.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="28" y="51" width="4" height="22" rx="2" fill="#0b1a30" /><rect x="35" y="40" width="4" height="44" rx="2" fill="#0b1a30" /><rect x="42" y="47" width="4" height="30" rx="2" fill="#0b1a30" /><rect x="49" y="37" width="4" height="50" rx="2" fill="#0b1a30" /><rect x="56" y="49" width="4" height="26" rx="2" fill="#0b1a30" /><rect x="63" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="70" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="77" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="84" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="91" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="98" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="105" y="44" width="4" height="36" rx="2" fill="#0b1a30" /><rect x="112" y="35" width="4" height="54" rx="2" fill="#0b1a30" /><rect x="119" y="48" width="4" height="28" rx="2" fill="#0b1a30" /><rect x="126" y="39" width="4" height="46" rx="2" fill="#0b1a30" /><rect x="133" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="140" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="147" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="154" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="161" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="168" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="175" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="182" y="47" width="4" height="30" rx="2" fill="#0b1a30" /><rect x="189" y="38" width="4" height="48" rx="2" fill="#0b1a30" /><rect x="196" y="43" width="4" height="38" rx="2" fill="#0b1a30" /><rect x="203" y="36" width="4" height="52" rx="2" fill="#0b1a30" /><rect x="210" y="50" width="4" height="24" rx="2" fill="#0b1a30" /><rect x="217" y="42" width="4" height="40" rx="2" fill="#0b1a30" /><rect x="224" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="231" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="238" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="245" y="60" width="4" height="4" rx="2" fill="#0b1a30" /><rect x="252" y="45" width="4" height="34" rx="2" fill="#0b1a30" /><rect x="259" y="37" width="4" height="50" rx="2" fill="#0b1a30" /><rect x="266" y="48" width="4" height="28" rx="2" fill="#0b1a30" /><rect x="273" y="41" width="4" height="42" rx="2" fill="#0b1a30" /><rect x="280" y="52" width="4" height="20" rx="2" fill="#0b1a30" /><rect x="287" y="47" width="4" height="30" rx="2" fill="#0b1a30" /><rect x="60" y="32" width="46" height="60" rx="6" fill="#d5623f" opacity=".5"/><rect x="130" y="32" width="53" height="60" rx="6" fill="#d5623f" opacity=".5"/><rect x="221" y="32" width="32" height="60" rx="6" fill="#d5623f" opacity=".5"/><path d="M160 100v20m-7-7l7 7 7-7" fill="none" stroke="#0b1a30" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /><rect x="80" y="139" width="4" height="22" rx="2" fill="#ffffff" /><rect x="87" y="128" width="4" height="44" rx="2" fill="#ffffff" /><rect x="94" y="135" width="4" height="30" rx="2" fill="#ffffff" /><rect x="101" y="125" width="4" height="50" rx="2" fill="#ffffff" /><rect x="108" y="137" width="4" height="26" rx="2" fill="#ffffff" /><rect x="115" y="132" width="4" height="36" rx="2" fill="#ffffff" /><rect x="122" y="123" width="4" height="54" rx="2" fill="#ffffff" /><rect x="129" y="136" width="4" height="28" rx="2" fill="#ffffff" /><rect x="136" y="127" width="4" height="46" rx="2" fill="#ffffff" /><rect x="143" y="135" width="4" height="30" rx="2" fill="#ffffff" /><rect x="150" y="126" width="4" height="48" rx="2" fill="#ffffff" /><rect x="157" y="131" width="4" height="38" rx="2" fill="#ffffff" /><rect x="164" y="124" width="4" height="52" rx="2" fill="#ffffff" /><rect x="171" y="138" width="4" height="24" rx="2" fill="#ffffff" /><rect x="178" y="130" width="4" height="40" rx="2" fill="#ffffff" /><rect x="185" y="133" width="4" height="34" rx="2" fill="#ffffff" /><rect x="192" y="125" width="4" height="50" rx="2" fill="#ffffff" /><rect x="199" y="136" width="4" height="28" rx="2" fill="#ffffff" /><rect x="206" y="129" width="4" height="42" rx="2" fill="#ffffff" /><rect x="213" y="140" width="4" height="20" rx="2" fill="#ffffff" /><rect x="220" y="135" width="4" height="30" rx="2" fill="#ffffff" /><rect x="227" y="138" width="4" height="24" rx="2" fill="#ffffff" /><rect x="234" y="143" width="4" height="14" rx="2" fill="#ffffff" /></svg></div>
+<h3>auto-editor</h3>
+<p>A free tool that cuts the pauses out of a video.</p>
+<a href="/kits/silence/" aria-label="Open the guide: Cut the silences out of talking videos automatically">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">10 min</span>
+</li></ul>
 </div>
 </section>
 <section class="kp-end" aria-label="What next">

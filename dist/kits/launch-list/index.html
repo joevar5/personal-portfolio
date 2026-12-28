@@ -23,9 +23,11 @@
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/article.css">
+<link rel="stylesheet" href="/css/library.css">
 <script>var c=document.documentElement.classList;c.add("js");var n=performance.getEntriesByType("navigation")[0];if(location.hash&&!(n&&n.type==="reload"))c.add("seen")</script>
 <script defer src="/js/site.js"></script>
 <script defer src="/js/article.js"></script>
+<script defer src="/js/steps.js"></script>
 </head>
 <body data-email="joelvar541@gmail.com" data-first-name="Joel">
 <header class="nav-shell">
@@ -45,65 +47,46 @@
 </nav>
 </header>
 <main class="kp">
-<article>
-<header class="kp-hero">
-<div class="wrap kp-hero-grid">
-<div class="kp-hero-copy">
-<nav class="kp-crumbs" aria-label="Breadcrumb"><ol>
-<li><a href="/">Home</a></li>
-<li><a href="/library/">Workbench</a></li>
-<li aria-current="page">LAUNCH</li>
+<div class="wrap st-grid">
+<div class="st-side">
+<a class="st-home" href="/library/">All guides</a>
+<a class="st-name" href="#start">101 places to post</a>
+<nav aria-label="In this guide"><ol>
+<li><a href="#the-list"><i>1</i><span>The list</span></a></li>
+<li><a href="#step-1-pick-your-first-3-places"><i>2</i><span>Step 1: Pick your first 3 places</span></a></li>
+<li><a href="#step-2-read-the-rules-seriously"><i>3</i><span>Step 2: Read the rules (seriously)</span></a></li>
+<li><a href="#step-3-post-something-people-can-try"><i>4</i><span>Step 3: Post something people can try</span></a></li>
+<li><a href="#step-4-launch-in-waves-the-step-everyone-skips"><i>5</i><span>Step 4: Launch in waves (the step everyone skips)</span></a></li>
+<li><a href="#common-mistakes"><i>6</i><span>Common mistakes</span></a></li>
+<li><a href="#links"><i>7</i><span>Links</span></a></li>
 </ol></nav>
-<p class="kp-kicker"><span class="pulse" aria-hidden="true"></span>Launch · Guide 4</p>
-<h1 class="kp-h1">Launch your startup in waves (with the 101-place list)</h1>
-<p class="kp-promise">The free list of 101 places to post, how to pick your first 3, a post template that doesn't get removed, and the wave plan.</p>
-<dl class="kp-facts"><div><dt>Takes</dt><dd>1 hour to plan, then 3 waves over 2-3 weeks</dd></div></dl>
-
-<div class="kp-start"><a class="btn btn-chalk" href="#the-list">Start the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a></div>
-
 </div>
-<div class="kp-door" aria-hidden="true"><span class="kp-door-arch"></span><span class="kp-door-glow"></span><span class="kit-cover kc-v1 kp-cover" aria-hidden="true">
-<span class="kit-title">Launch your startup in waves (with the 101-place list)</span>
-<svg class="kit-art" viewBox="0 0 480 344"><path d="M40 320h400" /> <rect x="70" y="230" width="76" height="90" rx="10" /> <rect x="182" y="160" width="76" height="160" rx="10" /> <rect x="294" y="70" width="76" height="250" rx="10" class="art-fill" /> <path d="M70 180c70-10 150-50 220-130M290 50h-56M290 50v56" /> <circle cx="420" cy="50" r="12" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> LAUNCH <b>4</b></span>
-</span><span class="kp-door-floor"></span></div>
+<article class="st-main">
+<section class="st-part st-cover" id="start" style="--bg:#ffb94d;--fg:#0b1a30">
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><circle cx="44" cy="92" r="13" fill="#0b1a30" /><circle cx="104" cy="71" r="8" fill="#ffffff" /><circle cx="104" cy="92" r="8" fill="#ffffff" /><circle cx="104" cy="113" r="8" fill="#ffffff" /><text x="104" y="191" font-size="13" fill="#0b1a30" text-anchor="middle">Wave 1</text><circle cx="168" cy="50" r="8" fill="#d5623f" /><circle cx="168" cy="71" r="8" fill="#d5623f" /><circle cx="168" cy="92" r="8" fill="#d5623f" /><circle cx="168" cy="113" r="8" fill="#d5623f" /><circle cx="168" cy="134" r="8" fill="#d5623f" /><text x="168" y="191" font-size="13" fill="#0b1a30" text-anchor="middle">Wave 2</text><circle cx="232" cy="29" r="8" fill="#2c5a92" /><circle cx="232" cy="50" r="8" fill="#2c5a92" /><circle cx="232" cy="71" r="8" fill="#2c5a92" /><circle cx="232" cy="92" r="8" fill="#2c5a92" /><circle cx="232" cy="113" r="8" fill="#2c5a92" /><circle cx="232" cy="134" r="8" fill="#2c5a92" /><circle cx="232" cy="155" r="8" fill="#2c5a92" /><text x="232" y="191" font-size="13" fill="#0b1a30" text-anchor="middle">Wave 3</text></svg>
+<h1>Launch your startup in waves (with the 101-place list)</h1>
+<p class="st-sum">The free list of 101 places to post, how to pick your first 3, a post template that doesn't get removed, and the wave plan.</p>
+<dl class="st-facts"><div><dt>Time</dt><dd>1 hour to plan, then 3 waves over 2-3 weeks</dd></div><div><dt>You need</dt><dd>Something people can try (not just a landing page)</dd><dd>A spreadsheet or notes app</dd></div></dl>
 
-</div>
-<div class="wrap"><div class="kp-needs">
-<p>You need</p>
-<ul><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Something people can try (not just a landing page)</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>A spreadsheet or notes app</li></ul>
-</div></div>
-</header>
-<div class="wrap kp-main">
-<aside class="kp-rail">
-<span class="kp-bar" aria-hidden="true"></span>
-<details class="kp-toc" open>
-<summary>
-<span class="kp-toc-door" aria-hidden="true"><svg viewBox="0 0 32 38"><path d="M3 35V16a13 13 0 0 1 26 0v19z"></path><path class="kp-toc-read" pathLength="1" d="M3 35V16a13 13 0 0 1 26 0v19z"></path></svg><span>1</span></span>
-<span class="kp-toc-head"><span class="kp-toc-label">In this guide</span><span class="kp-toc-now">The list</span></span>
-<span class="kp-toc-n">7 parts</span>
-<span class="kp-toc-chev" aria-hidden="true"></span>
-</summary>
-<nav aria-label="In this guide">
-<ol>
-<li><a href="#the-list"><span class="kp-toc-no">01</span><span class="kp-toc-t">The list</span></a></li>
-<li><a href="#step-1-pick-your-first-3-places"><span class="kp-toc-no">02</span><span class="kp-toc-t">Step 1: Pick your first 3 places</span></a></li>
-<li><a href="#step-2-read-the-rules-seriously"><span class="kp-toc-no">03</span><span class="kp-toc-t">Step 2: Read the rules (seriously)</span></a></li>
-<li><a href="#step-3-post-something-people-can-try"><span class="kp-toc-no">04</span><span class="kp-toc-t">Step 3: Post something people can try</span></a></li>
-<li><a href="#step-4-launch-in-waves-the-step-everyone-skips"><span class="kp-toc-no">05</span><span class="kp-toc-t">Step 4: Launch in waves (the step everyone skips)</span></a></li>
-<li><a href="#common-mistakes"><span class="kp-toc-no">06</span><span class="kp-toc-t">Common mistakes</span></a></li>
-<li><a href="#links"><span class="kp-toc-no">07</span><span class="kp-toc-t">Links</span></a></li>
-</ol>
+<nav class="st-nav" aria-label="Parts">
+
+<a class="btn btn-open" href="#the-list"><span>Start the guide</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </nav>
-</details>
-</aside>
-<div class="kp-col">
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 1 of 7</p><span class="st-bar"><i style="width:14%"></i></span></div>
 <div class="kit-body"><h2 id="the-list">The list</h2>
 <p><strong><a href="https://github.com/mmccaff/PlacesToPostYourStartup">PlacesToPostYourStartup</a></strong> is a free, public-domain list of <strong>101 places</strong>: 19 subreddits and 82 websites (Product Hunt, Indie Hackers, Show HN, BetaList and more). It started from a 2014 Hacker News thread, so a few links are dead: skip those.</p>
 <p><strong>The trap:</strong> pasting the same link into all of them. It gets ignored or removed, and some communities ban you.</p>
-<h2 id="step-1-pick-your-first-3-places">Step 1: Pick your first 3 places</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#start">Back</a>
+<a class="btn btn-open" href="#step-1-pick-your-first-3-places"><span>Next: Step 1: Pick your first 3 places</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 2 of 7</p><span class="st-bar"><i style="width:29%"></i></span></div>
+<div class="kit-body"><h2 id="step-1-pick-your-first-3-places">Step 1: Pick your first 3 places</h2>
 <p>Only pick places where your users <em>already</em> hang out:</p>
 <div class="kp-table" role="region" aria-label="Table" tabindex="0" style="--cols:2"><table>
 <thead>
@@ -136,9 +119,25 @@ Pick the 9 best places for me and split them into 3 waves of 3 (warmest audience
 For each: why it fits, its self-promotion rules if you know them, and the best day/time to post.
 Flag any that are likely dead or irrelevant.
 </code></pre>
-<h2 id="step-2-read-the-rules-seriously">Step 2: Read the rules (seriously)</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#the-list">Back</a>
+<a class="btn btn-open" href="#step-2-read-the-rules-seriously"><span>Next: Step 2: Read the rules (seriously)</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 3 of 7</p><span class="st-bar"><i style="width:43%"></i></span></div>
+<div class="kit-body"><h2 id="step-2-read-the-rules-seriously">Step 2: Read the rules (seriously)</h2>
 <p>Many communities limit self-promotion: some require a flair, some only allow it on certain days, some need account history. Read the sidebar/rules of each place before posting. Show HN, for example, is for &quot;something you&#39;ve made that other people can play with&quot;, not landing pages.</p>
-<h2 id="step-3-post-something-people-can-try">Step 3: Post something people can try</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#step-1-pick-your-first-3-places">Back</a>
+<a class="btn btn-open" href="#step-3-post-something-people-can-try"><span>Next: Step 3: Post something people can try</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 4 of 7</p><span class="st-bar"><i style="width:57%"></i></span></div>
+<div class="kit-body"><h2 id="step-3-post-something-people-can-try">Step 3: Post something people can try</h2>
 <p>Template that works across communities (adapt the tone to each):</p>
 <pre><code>Title: I built [what it does] because [the problem you had]
 
@@ -150,14 +149,30 @@ Body:
 - What I&#39;d love feedback on: [1 specific question]
 </code></pre>
 <p>The honest limitation and the specific question are what get real replies instead of silence.</p>
-<h2 id="step-4-launch-in-waves-the-step-everyone-skips">Step 4: Launch in waves (the step everyone skips)</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#step-2-read-the-rules-seriously">Back</a>
+<a class="btn btn-open" href="#step-4-launch-in-waves-the-step-everyone-skips"><span>Next: Step 4: Launch in waves (the step everyone skips)</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 5 of 7</p><span class="st-bar"><i style="width:71%"></i></span></div>
+<div class="kit-body"><h2 id="step-4-launch-in-waves-the-step-everyone-skips">Step 4: Launch in waves (the step everyone skips)</h2>
 <ol>
 <li><strong>Wave 1:</strong> post to your 3 warmest places. Reply to <em>every</em> comment in the first few hours.</li>
 <li><strong>Learn:</strong> what did people ask? What did they misunderstand? What landed? Fix the top issue and rewrite your one-liner.</li>
 <li><strong>Wave 2</strong> a week later with the better pitch. Then <strong>Wave 3</strong>.</li>
 </ol>
 <p>Track it in a simple sheet: place, date, link, upvotes, comments, sign-ups, what you learned.</p>
-<h2 id="common-mistakes">Common mistakes</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#step-3-post-something-people-can-try">Back</a>
+<a class="btn btn-open" href="#common-mistakes"><span>Next: Common mistakes</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 6 of 7</p><span class="st-bar"><i style="width:86%"></i></span></div>
+<div class="kit-body"><h2 id="common-mistakes">Common mistakes</h2>
 <ul>
 <li><strong>Same post everywhere, same day.</strong> Looks like spam; you can&#39;t reply to everyone; you learn nothing.</li>
 <li><strong>Posting a landing page with a waitlist</strong> where people expect something to try.</li>
@@ -165,55 +180,59 @@ Body:
 <li><strong>Using a brand-new account</strong> on Reddit. Many subs filter new accounts. Participate first.</li>
 <li><strong>Measuring upvotes instead of sign-ups.</strong> Track what actually matters.</li>
 </ul>
-<h2 id="links">Links</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#step-4-launch-in-waves-the-step-everyone-skips">Back</a>
+<a class="btn btn-open" href="#links"><span>Next: Links</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 7 of 7</p><span class="st-bar"><i style="width:100%"></i></span></div>
+<div class="kit-body"><h2 id="links">Links</h2>
 <ul>
 <li><a href="https://github.com/mmccaff/PlacesToPostYourStartup">The 101-place list on GitHub</a></li>
 <li><a href="https://news.ycombinator.com/showhn.html">Show HN rules</a></li>
 </ul>
 </div>
-</div>
-</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#common-mistakes">Back</a>
+<a class="btn btn-open" href="/library/"><span>Done. Find another</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+
 </article>
+</div>
 <section class="kp-related" aria-labelledby="kp-related-t">
 <div class="wrap">
 <div class="kp-related-head">
 <div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
 <a class="btn btn-ghost" href="/library/">Open the Workbench <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </div>
-<ul class="kit-grid kp-related-grid"><li><a class="kit-tile" href="/kits/access/">
-<span class="kit-cover kc-v2 " aria-hidden="true">
-<span class="kit-title">The accessibility pass to run before every client handoff</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="70" y="20" width="340" height="320" rx="22" /> <path d="M112 96l18 18 34-36M112 180l18 18 34-36" /> <rect x="108" y="244" width="52" height="52" rx="12" /> <path d="M200 98h160M200 182h160M200 270h100" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> ACCESS <b>8</b></span>
-</span>
-<span class="kit-kw">ACCESS</span>
-<strong>The accessibility pass to run before every client handoff</strong>
-<span class="kit-sum">A 10-minute manual check anyone can do, the free agent skills that automate the rest, and a prompt that fixes what they find.</span>
-</a></li><li><a class="kit-tile" href="/kits/hunt/">
-<span class="kit-cover kc-v1 " aria-hidden="true">
-<span class="kit-title">Set up your Product Hunt launch before you hit the button</span>
-<svg class="kit-art" viewBox="0 0 480 344"><path d="M40 320h400" /> <rect x="70" y="230" width="76" height="90" rx="10" /> <rect x="182" y="160" width="76" height="160" rx="10" /> <rect x="294" y="70" width="76" height="250" rx="10" class="art-fill" /> <path d="M70 180c70-10 150-50 220-130M290 50h-56M290 50v56" /> <circle cx="420" cy="50" r="12" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> HUNT <b>10</b></span>
-</span>
-<span class="kit-kw">HUNT</span>
-<strong>Set up your Product Hunt launch before you hit the button</strong>
-<span class="kit-sum">The 3 settings that matter (tagline, gallery, timing), a prompt that writes your launch copy, and a launch-day checklist.</span>
-</a></li><li><a class="kit-tile" href="/kits/launch-checklist/">
-<span class="kit-cover kc-v0 " aria-hidden="true">
-<span class="kit-title">The pre-launch legal checklist for your vibe-coded app</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="70" y="20" width="340" height="320" rx="22" /> <path d="M112 96l18 18 34-36M112 180l18 18 34-36" /> <rect x="108" y="244" width="52" height="52" rx="12" /> <path d="M200 98h160M200 182h160M200 270h100" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> LAUNCH <b>24</b></span>
-</span>
-<span class="kit-kw">LAUNCH</span>
-<strong>The pre-launch legal checklist for your vibe-coded app</strong>
-<span class="kit-sum">One prompt that makes Claude audit and fix the 16 things that get small apps in trouble, plus what each one means in plain English.</span>
-</a></li></ul>
+<ul class="fixes"><li style="--bg:#ffb94d;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>Can everyone use the site I built?</span></p>
+<p class="now"><span class="sr-only">With this: </span>Checked by hand, then fixed by the agent.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="28" y="28" width="190" height="144" rx="10" fill="#ffffff" /><circle cx="40" cy="39" r="2.6" fill="#b7c0cb" /><circle cx="49" cy="39" r="2.6" fill="#b7c0cb" /><circle cx="58" cy="39" r="2.6" fill="#b7c0cb" /><rect x="46" y="56" width="110" height="5" rx="2.5" fill="#b7c0cb" /><rect x="46" y="69" width="80" height="5" rx="2.5" fill="#b7c0cb" /><rect x="46" y="88" width="152" height="26" rx="6" fill="#ffffff" stroke="#b7c0cb" stroke-width="2"/><text x="56" y="106" font-size="13" fill="#626a74" >Your email</text><rect x="46" y="126" width="84" height="30" rx="15" fill="#2c5a92" /><text x="88" y="146" font-size="13" fill="#ffffff" text-anchor="middle">Send</text><rect x="40" y="120" width="96" height="42" rx="21" fill="none" stroke="#d5623f" stroke-width="4"/><rect x="222" y="116" width="74" height="46" rx="9" fill="#0b1a30" /><rect x="222" y="112" width="74" height="44" rx="9" fill="#ffffff" /><text x="259" y="139" font-size="16" fill="#0b1a30" text-anchor="middle" class="d">Tab</text></svg></div>
+<h3>Accessibility pass</h3>
+<p>A 10-minute check, then an agent for the fixes.</p>
+<a href="/kits/access/" aria-label="Open the guide: The accessibility pass to run before every client handoff">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">10 min manual + 20 min with the agent</span>
+</li><li style="--bg:#ffb94d;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>Launch day is close and nothing is ready.</span></p>
+<p class="now"><span class="sr-only">With this: </span>Tagline, gallery and timing, all set.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="28" y="40" width="264" height="120" rx="14" fill="#ffffff" /><rect x="44" y="58" width="52" height="52" rx="12" fill="#d5623f" /><path d="M70 70l12 20h-24z" fill="#ffffff"/><text x="110" y="78" font-size="18" fill="#0b1a30" class="d">Your app</text><text x="110" y="98" font-size="13" fill="#626a74" >One clear line about it</text><circle cx="54" cy="136" r="9" fill="#5cc6b0" /><path d="M50 136l3 3.5 5-6.5" fill="none" stroke="#0b1a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="68" y="141" font-size="13" fill="#0b1a30" >Tagline</text><circle cx="134" cy="136" r="9" fill="#5cc6b0" /><path d="M130 136l3 3.5 5-6.5" fill="none" stroke="#0b1a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="148" y="141" font-size="13" fill="#0b1a30" >Gallery</text><circle cx="214" cy="136" r="9" fill="#5cc6b0" /><path d="M210 136l3 3.5 5-6.5" fill="none" stroke="#0b1a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="228" y="141" font-size="13" fill="#0b1a30" >Timing</text></svg></div>
+<h3>Product Hunt prep</h3>
+<p>What to set up before your launch day.</p>
+<a href="/kits/hunt/" aria-label="Open the guide: Set up your Product Hunt launch before you hit the button">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">2-3 hours prep, then launch day</span>
+</li><li style="--bg:#ffb94d;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>What could get my app in trouble?</span></p>
+<p class="now"><span class="sr-only">With this: </span>16 common risks checked and fixed.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><path d="M60 20h188l20 20v132a8 8 0 0 1-8 8h-200a8 8 0 0 1-8-8V28a8 8 0 0 1 8-8z" fill="#ffffff"/><path d="M248 20l20 20h-20z" fill="#b7c0cb"/><text x="70" y="46" font-size="15" fill="#0b1a30" class="d">Before you launch</text><circle cx="80" cy="70" r="9" fill="#5cc6b0" /><path d="M76 70l3 3.5 5-6.5" fill="none" stroke="#0b1a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="98" y="75" font-size="14" fill="#0b1a30" >Privacy policy</text><circle cx="80" cy="97" r="9" fill="#5cc6b0" /><path d="M76 97l3 3.5 5-6.5" fill="none" stroke="#0b1a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="98" y="102" font-size="14" fill="#0b1a30" >Cookie consent</text><circle cx="80" cy="124" r="9" fill="#5cc6b0" /><path d="M76 124l3 3.5 5-6.5" fill="none" stroke="#0b1a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="98" y="129" font-size="14" fill="#0b1a30" >Refund policy</text><circle cx="80" cy="151" r="9" fill="#5cc6b0" /><path d="M76 151l3 3.5 5-6.5" fill="none" stroke="#0b1a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="98" y="156" font-size="14" fill="#0b1a30" >Easy to cancel</text></svg></div>
+<h3>Legal checklist</h3>
+<p>One prompt that checks 16 legal basics before launch.</p>
+<a href="/kits/launch-checklist/" aria-label="Open the guide: The pre-launch legal checklist for your vibe-coded app">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">45-90 min</span>
+</li></ul>
 </div>
 </section>
 <section class="kp-end" aria-label="What next">

@@ -5,6 +5,10 @@ art: "wave"
 title: "Set up OpenUltron, a free voice AI for your PC"
 topic: "Local AI"
 summary: "Give the Claude desktop app one link and a short message, and it installs OpenUltron on your Windows PC for you. With a safe first test."
+name: "OpenUltron"
+what: "A free voice AI for your Windows PC."
+problem: "I have to type everything."
+fix: "Say \"Ultron\", ask, and it talks back."
 time: "45-90 min"
 needs: ["A Windows 10 or 11 PC", "A microphone", "The Claude or Codex desktop app", "A free NVIDIA account"]
 ---

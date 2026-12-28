@@ -1,8 +1,10 @@
-import { projectMap, projects, resourcesIntro, sideProjects, site } from "../content/site.mjs";
+import { projectMap, projects, resourcesIntro, shelves, sideProjects, site } from "../content/site.mjs";
 import { entries, guides, holds, library, render } from "./content.mjs";
+import { covers } from "./drawings.mjs";
 import { howPanels } from "./home.mjs";
 import { html, pad, raw } from "./html.mjs";
-import { cover, icon, kitTile, letter, page, ring } from "./layout.mjs";
+import { icon, letter, page, ring } from "./layout.mjs";
+import scenes from "./scenes.mjs";
 
 const list = (inner) => html`<main class="lists">
 <div class="wrap page">
@@ -10,28 +12,59 @@ ${inner}
 </div>
 </main>`;
 
+// Topics with no shelf in content/site.mjs still get one, at the end.
+const shelfOf = (topic) => shelves.find((shelf) => shelf.topic === topic) ?? { topic, say: topic || "More", bg: "#0e2f56", fg: "#eceff3" };
+const tone = ({ bg, fg }) => `--bg:${bg};--fg:${fg}`;
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const scene = (item, cls) => scenes[item.slug]
+  ? html`<svg class="tool-pic ${cls}" viewBox="0 0 320 200" aria-hidden="true">${raw(scenes[item.slug])}</svg>`
+  : html`<svg class="tool-pic is-art ${cls}" viewBox="0 0 480 344" aria-hidden="true">${raw(covers[item.art] ?? covers.page)}</svg>`;
+
+// A card shows the problem, then what the tool does about it. Without that wording it shows its title.
+export const toolCard = (item, start) => {
+  const kind = item.kind === "blog" ? "post" : "guide";
+  return html`<li style="${tone(shelfOf(item.topic))}">
+<div class="fix"><i></i>${start && html`<b class="start">Start here</b>`}
+${item.problem && html`<p class="was"><span class="sr-only">Problem: </span><span>${item.problem}</span></p>`}
+<p class="now">${item.problem && html`<span class="sr-only">With this: </span>`}${item.fix || item.title}</p>
+${scene(item)}</div>
+<h3>${item.name || item.title}</h3>
+<p>${item.what || item.summary}</p>
+<a href="/${item.kind}/${item.slug}/" aria-label="Open the ${kind}: ${item.title}">Open the ${kind} ${icon("arrow", "i")}</a><span class="t">${item.time}</span>
+</li>`;
+};
+
 export const libraryList = () => {
   const items = library();
-  const posts = items.some((item) => item.kind === "blog");
-  const topics = ["All", ...(posts ? ["Posts"] : []), ...new Set(items.map((item) => item.topic).filter(Boolean))];
-  const count = `${items.length} ${holds(items)}`;
+  const topics = new Set([...shelves.map((shelf) => shelf.topic), ...items.map((item) => item.topic)]);
+  const rows = [...topics]
+    .map((topic) => {
+      const shelf = shelfOf(topic);
+      const all = items.filter((item) => item.topic === topic).sort((a, b) => Number(b.slug === shelf.start) - Number(a.slug === shelf.start));
+      return { ...shelf, all, id: `shelf-${shelf.say.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, count: plural(all.length, all.some((item) => item.kind === "blog") ? "item" : "guide") };
+    })
+    .filter((shelf) => shelf.all.length > 0);
   return page({
     path: "/library/",
     title: "Workbench",
     description: resourcesIntro,
-    scripts: ["kits"],
-    main: list(html`<p class="eyebrow">Resources · ${count}</p>
-<h1 class="page-h1">Workbench. <em>What I use every day.</em></h1>
-<p class="page-lead">${resourcesIntro}</p>
-<div class="kit-tools">
-<div class="chips" role="group" aria-label="Filter by topic">${topics.map((topic, i) => html`<button type="button" aria-pressed="${String(i === 0)}">${topic}</button>`)}</div>
-<input class="search" type="search" aria-label="Search the workbench" placeholder="Search">
+    styles: ["library"],
+    scripts: ["library"],
+    main: list(html`<div class="bench-top">
+<h1 class="page-h1">Workbench. <em>What do you want help with?</em></h1>
+<input class="search" type="search" aria-label="Search the workbench" placeholder="Search ${items.length} ${holds(items)}">
 </div>
-<p class="sr-only" role="status">${count}</p>
-<ul class="kit-grid">${items.map((item) => html`
-<li data-topic="${item.topic}" data-kind="${item.kind === "blog" ? "Posts" : "Guides"}">${kitTile(item)}</li>`)}
-</ul>
-<p class="kit-none" hidden>Nothing matches that. Try another word.</p>`),
+<p class="sr-only" role="status"></p>
+<nav class="topics" aria-label="Topics">${rows.map((shelf) => html`
+<a href="#${shelf.id}" style="${tone(shelf)}"><b>${shelf.say}</b><span>${shelf.topic}</span><span>${shelf.count}</span></a>`)}
+</nav>
+${rows.map((shelf) => html`<section class="shelf${shelf.all.length === 1 && " is-one"}" id="${shelf.id}" aria-labelledby="${shelf.id}-t">
+<header><div><h2 id="${shelf.id}-t">${shelf.say}</h2><p>${shelf.topic && `${shelf.topic}, `}${shelf.count}</p></div>
+<div class="nudge" hidden><button type="button" aria-label="Back along the shelf">←</button><button type="button" aria-label="Further along the shelf">→</button></div></header>
+<ul class="fixes">${shelf.all.map((item) => toolCard(item, item.slug === shelf.start))}</ul>
+</section>
+`)}
+<p class="bench-none" hidden>Nothing matches that. Try another word.</p>`),
   });
 };
 
@@ -130,17 +163,28 @@ const contents = (parts, label) => html`<aside class="kp-rail">
 const fact = (name, value) => html`<dl class="kp-facts"><div><dt>${name}</dt><dd>${value}</dd></div></dl>`;
 const outside = (cls, href, label) => html`<a class="btn ${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 
-// One guide, project or post.
+const closing = html`<section class="kp-end" aria-label="What next">
+<div class="wrap kp-end-grid">
+<div class="kp-cta kp-wwm">
+${ring("kp-wwm-ring ring-loop")}
+<p class="eyebrow on-dark">Contact</p>
+<h2 class="kp-cta-t">Tell me what you are <em>building.</em></h2>
+<div class="kp-cta-row"><a class="btn btn-open btn-lg" href="/#work-with-me">Say hello ${icon("arrow", "i")}</a><a class="kp-cta-link" href="/#work">See my projects</a></div>
+</div>
+<div class="kp-cta kp-sub">
+<p class="eyebrow on-dark">Subscribe</p>
+<h2 class="kp-cta-t">New guides, <em>by email.</em></h2>
+<p class="kp-cta-s">New guides and build notes, sent when there is something worth reading. You can leave any time.</p>
+${letter}
+</div>
+</div>
+</section>`;
+
+// One project or post.
 export function article(kind, entry) {
   const { body, parts } = render(entry.body);
-  const guide = kind === "kits";
   const [listHref, listName] = kind === "projects" ? ["/projects/", "Projects"] : ["/library/", "Workbench"];
-  const kits = guide ? guides() : [];
-  const related = kits
-    .filter((kit) => kit.slug !== entry.slug)
-    .sort((a, b) => Number(a.topic !== entry.topic) - Number(b.topic !== entry.topic) || Math.abs(a.n - entry.n) - Math.abs(b.n - entry.n))
-    .slice(0, 3);
-  const kicker = guide ? [entry.topic, `Guide ${entry.n}`].filter(Boolean).join(" · ") : kind === "blog" ? "Post" : entry.status;
+  const kicker = kind === "blog" ? "Post" : entry.status;
   const hasContents = parts.length > 2;
 
   return page({
@@ -157,17 +201,14 @@ export function article(kind, entry) {
 <nav class="kp-crumbs" aria-label="Breadcrumb"><ol>
 <li><a href="/">Home</a></li>
 <li><a href="${listHref}">${listName}</a></li>
-<li aria-current="page">${(guide && entry.key) || entry.title}</li>
+<li aria-current="page">${entry.title}</li>
 </ol></nav>
 ${kicker && html`<p class="kp-kicker"><span class="pulse" aria-hidden="true"></span>${kicker}</p>`}
 <h1 class="kp-h1">${entry.title}</h1>
 ${entry.summary && html`<p class="kp-promise">${entry.summary}</p>`}
-${guide && entry.time && fact("Takes", entry.time)}
 ${kind === "blog" && entry.date && fact("Published", html`<time datetime="${entry.date}">${entry.date}</time>`)}
-${guide && parts.length > 0 && html`<div class="kp-start"><a class="btn btn-chalk" href="#${raw(parts[0].id)}">Start the guide ${icon("arrow", "i")}</a></div>`}
 ${kind === "projects" && (entry.link || entry.repo) && html`<div class="kp-start">${entry.link && outside("btn-chalk", entry.link, "Open it")}${entry.repo && outside("btn-ghost on-dark", entry.repo, "Source")}</div>`}
 </div>
-${guide && html`<div class="kp-door" aria-hidden="true"><span class="kp-door-arch"></span><span class="kp-door-glow"></span>${cover(entry, "kp-cover")}<span class="kp-door-floor"></span></div>`}
 ${kind === "projects" && entry.image && html`<img class="kp-shot" src="${entry.image}" alt="Screenshot of ${entry.title}" width="1200" height="750">`}
 </div>
 ${entry.needs.length > 0 && html`<div class="wrap"><div class="kp-needs">
@@ -176,37 +217,77 @@ ${entry.needs.length > 0 && html`<div class="wrap"><div class="kp-needs">
 </div></div>`}
 </header>
 <div class="wrap kp-main${!hasContents && " is-solo"}">
-${hasContents && contents(parts, guide ? "In this guide" : "On this page")}
+${hasContents && contents(parts, "On this page")}
 <div class="kp-col">
 <div class="kit-body">${raw(body)}</div>
 </div>
 </div>
 </article>
-${related.length > 0 && html`<section class="kp-related" aria-labelledby="kp-related-t">
+${closing}
+</main>`,
+  });
+}
+
+// One guide. The whole guide is on the page; js/steps.js shows it one part at a time.
+export function guidePage(guide) {
+  const { body, parts } = render(guide.body);
+  const bits = body.split(/(?=<h2 id=")/);
+  // Text before the first heading belongs on the cover.
+  const intro = bits.length > parts.length ? bits.shift() : "";
+  const near = guides()
+    .filter((kit) => kit.slug !== guide.slug)
+    .sort((a, b) => Number(a.topic !== guide.topic) - Number(b.topic !== guide.topic) || Math.abs(a.n - guide.n) - Math.abs(b.n - guide.n))
+    .slice(0, 3);
+  const id = (i) => (i < 0 ? "start" : parts[i].id);
+  const steps = (i) => html`<nav class="st-nav" aria-label="Parts">
+${i >= 0 && html`<a class="btn btn-ghost" href="#${raw(id(i - 1))}">Back</a>`}
+${parts[i + 1]
+    ? html`<a class="btn btn-open" href="#${raw(id(i + 1))}"><span>${i < 0 ? "Start the guide" : html`Next: ${raw(parts[i + 1].title)}`}</span>${icon("arrow", "i")}</a>`
+    : html`<a class="btn btn-open" href="/library/"><span>${i < 0 ? "All guides" : "Done. Find another"}</span>${icon("arrow", "i")}</a>`}
+</nav>`;
+
+  return page({
+    path: `/kits/${guide.slug}/`,
+    title: guide.title,
+    description: guide.summary,
+    styles: ["article", "library"],
+    scripts: ["article", "steps"],
+    main: html`<main class="kp">
+<div class="wrap st-grid">
+<div class="st-side">
+<a class="st-home" href="/library/">All guides</a>
+<a class="st-name" href="#start">${guide.name || guide.title}</a>
+<nav aria-label="In this guide"><ol>${parts.map((part, i) => html`
+<li><a href="#${raw(part.id)}"><i>${i + 1}</i><span>${raw(part.title)}</span></a></li>`)}
+</ol></nav>
+</div>
+<article class="st-main">
+<section class="st-part st-cover" id="start" style="${tone(shelfOf(guide.topic))}">
+${scene(guide)}
+<h1>${guide.title}</h1>
+<p class="st-sum">${guide.summary}</p>
+<dl class="st-facts">${guide.time && html`<div><dt>Time</dt><dd>${guide.time}</dd></div>`}${guide.needs.length > 0 && html`<div><dt>You need</dt>${guide.needs.map((need) => html`<dd>${need}</dd>`)}</div>`}</dl>
+${intro && html`<div class="kit-body">${raw(intro)}</div>`}
+${steps(-1)}
+</section>
+${parts.map((_, i) => html`<section class="st-part">
+<div class="st-at"><p>Part ${i + 1} of ${parts.length}</p><span class="st-bar"><i style="width:${Math.round(((i + 1) / parts.length) * 100)}%"></i></span></div>
+<div class="kit-body">${raw(bits[i])}</div>
+${steps(i)}
+</section>
+`)}
+</article>
+</div>
+${near.length > 0 && html`<section class="kp-related" aria-labelledby="kp-related-t">
 <div class="wrap">
 <div class="kp-related-head">
 <div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
 <a class="btn btn-ghost" href="/library/">Open the Workbench ${icon("arrow", "i")}</a>
 </div>
-<ul class="kit-grid kp-related-grid">${related.map((kit) => html`<li>${kitTile(kit)}</li>`)}</ul>
+<ul class="fixes">${near.map((kit) => toolCard(kit))}</ul>
 </div>
 </section>`}
-<section class="kp-end" aria-label="What next">
-<div class="wrap kp-end-grid">
-<div class="kp-cta kp-wwm">
-${ring("kp-wwm-ring ring-loop")}
-<p class="eyebrow on-dark">Contact</p>
-<h2 class="kp-cta-t">Tell me what you are <em>building.</em></h2>
-<div class="kp-cta-row"><a class="btn btn-open btn-lg" href="/#work-with-me">Say hello ${icon("arrow", "i")}</a><a class="kp-cta-link" href="/#work">See my projects</a></div>
-</div>
-<div class="kp-cta kp-sub">
-<p class="eyebrow on-dark">Subscribe</p>
-<h2 class="kp-cta-t">New guides, <em>by email.</em></h2>
-<p class="kp-cta-s">New guides and build notes, sent when there is something worth reading. You can leave any time.</p>
-${letter}
-</div>
-</div>
-</section>
+${closing}
 </main>`,
   });
 }

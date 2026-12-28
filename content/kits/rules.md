@@ -5,6 +5,10 @@ art: "page"
 title: "Four rules that stop your coding agent overdoing it"
 topic: "Coding agents"
 summary: "The full 4-rule CLAUDE.md, how to install it in 2 minutes, and how to tell it's working."
+name: "The 4 rules"
+what: "A short rules file that keeps an agent on task."
+problem: "I asked for one button. It changed three files."
+fix: "It does what you asked, and tests it."
 time: "5 min"
 needs: ["Claude Code (or Cursor/Codex with an AGENTS.md)", "A project folder"]
 ---

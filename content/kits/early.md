@@ -5,6 +5,10 @@ art: "chart"
 title: "10 things you're not late to start with AI"
 topic: "Getting started"
 summary: "Ten things you can still start early with AI, each with niches, tools, a first step for today and a full prompt to copy. You only need one."
+name: "10 early AI ideas"
+what: "Ten things you can still start early with AI."
+problem: "I think I'm too late for AI."
+fix: "One idea and a first step for today."
 time: "10-20 min"
 needs: ["ChatGPT, Claude or any AI chat", "One free hour this week"]
 ---

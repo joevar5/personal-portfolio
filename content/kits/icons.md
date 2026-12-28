@@ -5,6 +5,10 @@ art: "shapes"
 title: "Three free icon sets so your site stops looking like every AI site"
 topic: "Design"
 summary: "Which set fits your style, the install line for React, a prompt that swaps every icon safely, and how to keep icons consistent."
+name: "Three icon sets"
+what: "Free icons that most AI-built sites don't use."
+problem: "My icons are on every AI-built site."
+fix: "A set that fits your style, swapped safely."
 time: "15 min"
 needs: ["A React / Next.js / Vue site (others work too)", "Claude Code", "Cursor", "Lovable or v0"]
 ---

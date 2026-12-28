@@ -5,6 +5,10 @@ art: "video"
 title: "Record an app demo that doesn't look like a raw screen grab"
 topic: "Video"
 summary: "Set up Cap, a free shot list for a 60-second launch demo, and the settings that make it look polished."
+name: "Cap"
+what: "A free, open-source screen recorder."
+problem: "My demo looks like a raw screen grab."
+fix: "A polished 60-second launch demo."
 time: "30 min"
 needs: ["Mac", "Windows or Linux", "Cap (free, open source)", "Your app running"]
 ---

@@ -5,6 +5,10 @@ art: "gauge"
 title: "Make your vibe-coded app feel fast"
 topic: "Performance"
 summary: "The full 25-fix speed prompt for Claude, plus how to measure before and after so you know it actually worked."
+name: "The speed prompt"
+what: "25 speed fixes for Claude to work through."
+problem: "Blank screens, spinners, laggy search."
+fix: "Biggest fixes first, each one measured."
 time: "30-60 min"
 needs: ["Claude", "Claude Code", "Cursor or Lovable", "Your app's code"]
 ---

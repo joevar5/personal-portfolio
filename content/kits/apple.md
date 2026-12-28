@@ -5,6 +5,10 @@ art: "window"
 title: "Give Claude Apple's design rules"
 topic: "Design"
 summary: "Paste one message to give the Claude or Codex app free design rulebooks, then use 4 prompts that make your app feel polished instead of cheap."
+name: "Apple's design rules"
+what: "Free design rulebooks for your AI to follow."
+problem: "My app works but feels a bit cheap."
+fix: "Small details fixed, so it feels polished."
 time: "10 min"
 needs: ["The Claude desktop app (paid plan) or the ChatGPT desktop app with Codex", "Your app's folder on your computer"]
 ---

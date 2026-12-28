@@ -5,6 +5,10 @@ art: "chat"
 title: "Build your own villain AI (or any AI character) in Claude"
 topic: "Prompting"
 summary: "The full Lord Deadline instructions, a fill-in template for any character, and 5 ready-made characters to steal."
+name: "Villain AI"
+what: "Instructions that give Claude a character."
+problem: "Every chat sounds the same."
+fix: "Every new chat starts in character."
 time: "5 min"
 needs: ["Claude (free works)", "No code"]
 ---

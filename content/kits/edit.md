@@ -5,6 +5,10 @@ art: "video"
 title: "The 3 settings that make Claude video edits good"
 topic: "Video"
 summary: "Official skills, word-perfect captions and a saved \"taste\" file. Full commands and my complete taste prompt."
+name: "Claude video edits"
+what: "Three settings for better video edits with Claude."
+problem: "Claude's edits don't look like mine."
+fix: "Accurate captions, and it knows your taste."
 time: "20 min"
 needs: ["Claude desktop app (Code tab) or Claude Code", "Node.js 22+", "Python 3", "FFmpeg"]
 ---

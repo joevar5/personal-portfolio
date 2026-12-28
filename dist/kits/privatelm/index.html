@@ -23,9 +23,11 @@
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/article.css">
+<link rel="stylesheet" href="/css/library.css">
 <script>var c=document.documentElement.classList;c.add("js");var n=performance.getEntriesByType("navigation")[0];if(location.hash&&!(n&&n.type==="reload"))c.add("seen")</script>
 <script defer src="/js/site.js"></script>
 <script defer src="/js/article.js"></script>
+<script defer src="/js/steps.js"></script>
 </head>
 <body data-email="joelvar541@gmail.com" data-first-name="Joel">
 <header class="nav-shell">
@@ -45,64 +47,37 @@
 </nav>
 </header>
 <main class="kp">
-<article>
-<header class="kp-hero">
-<div class="wrap kp-hero-grid">
-<div class="kp-hero-copy">
-<nav class="kp-crumbs" aria-label="Breadcrumb"><ol>
-<li><a href="/">Home</a></li>
-<li><a href="/library/">Workbench</a></li>
-<li aria-current="page">PHONE</li>
+<div class="wrap st-grid">
+<div class="st-side">
+<a class="st-home" href="/library/">All guides</a>
+<a class="st-name" href="#start">PrivateLM</a>
+<nav aria-label="In this guide"><ol>
+<li><a href="#what-you39ll-have-at-the-end"><i>1</i><span>What you&#39;ll have at the end</span></a></li>
+<li><a href="#before-you-start-check-your-phone-2-min"><i>2</i><span>Before you start: check your phone (2 min)</span></a></li>
+<li><a href="#step-1-install-the-app-android"><i>3</i><span>Step 1: Install the app (Android)</span></a></li>
+<li><a href="#step-2-pick-a-model-that-fits-your-phone"><i>4</i><span>Step 2: Pick a model that fits your phone</span></a></li>
+<li><a href="#step-3-make-a-small-model-actually-useful"><i>5</i><span>Step 3: Make a small model actually useful</span></a></li>
+<li><a href="#step-4-optional-use-your-phone39s-ai-from-your-laptop"><i>6</i><span>Step 4 (optional): Use your phone&#39;s AI from your laptop</span></a></li>
+<li><a href="#step-5-the-phone-cluster"><i>7</i><span>Step 5: The phone cluster</span></a></li>
+<li><a href="#common-mistakes-and-honest-catches"><i>8</i><span>Common mistakes and honest catches</span></a></li>
+<li><a href="#quick-fixes"><i>9</i><span>Quick fixes</span></a></li>
+<li><a href="#links"><i>10</i><span>Links</span></a></li>
 </ol></nav>
-<p class="kp-kicker"><span class="pulse" aria-hidden="true"></span>Local AI · Guide 28</p>
-<h1 class="kp-h1">Turn an old phone into a private, offline AI</h1>
-<p class="kp-promise">The full setup for PrivateLM. Install it safely, pick a model your phone can actually run, then set up offline chat, the phone AI server and the phone cluster, with a test for every step.</p>
-<dl class="kp-facts"><div><dt>Takes</dt><dd>20-40 min</dd></div></dl>
-
-<div class="kp-start"><a class="btn btn-chalk" href="#what-you39ll-have-at-the-end">Start the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a></div>
-
 </div>
-<div class="kp-door" aria-hidden="true"><span class="kp-door-arch"></span><span class="kp-door-glow"></span><span class="kit-cover kc-v1 kp-cover" aria-hidden="true">
-<span class="kit-title">Turn an old phone into a private, offline AI</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="150" y="10" width="180" height="340" rx="30" /> <path d="M216 40h48" /> <rect x="196" y="130" width="88" height="88" rx="14" /> <path d="M216 130v-22M240 130v-22M264 130v-22M216 240v-22M240 240v-22M264 240v-22M196 152h-22M196 196h-22M306 152h-22M306 196h-22" /> <circle cx="240" cy="174" r="12" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> PHONE <b>28</b></span>
-</span><span class="kp-door-floor"></span></div>
+<article class="st-main">
+<section class="st-part st-cover" id="start" style="--bg:#8fa6c1;--fg:#0b1a30">
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="104" y="14" width="112" height="190" rx="14" fill="#0b1a30" /><rect x="109" y="19" width="102" height="180" rx="10" fill="#ffffff" /><path d="M160 30l5 14 15 9v5l-15-4v9l5 4v4l-10-3-10 3v-4l5-4v-9l-15 4v-5l15-9z" fill="#2c5a92"/><text x="160" y="93" font-size="13" fill="#626a74" text-anchor="middle">No internet</text><rect x="120" y="104" width="62" height="24" rx="12" fill="#0b1a30" /><text x="151" y="120" font-size="13" fill="#ffffff" text-anchor="middle">Hello?</text><rect x="130" y="136" width="72" height="24" rx="12" fill="#7fb0ee" /><text x="166" y="152" font-size="13" fill="#0b1a30" text-anchor="middle">I'm here</text></svg>
+<h1>Turn an old phone into a private, offline AI</h1>
+<p class="st-sum">The full setup for PrivateLM. Install it safely, pick a model your phone can actually run, then set up offline chat, the phone AI server and the phone cluster, with a test for every step.</p>
+<dl class="st-facts"><div><dt>Time</dt><dd>20-40 min</dd></div><div><dt>You need</dt><dd>An Android phone (Android 9 or newer)</dd><dd>Wi-Fi for the first download</dd><dd>About 3 GB of free storage</dd><dd>A laptop (only for the server step)</dd></div></dl>
 
-</div>
-<div class="wrap"><div class="kp-needs">
-<p>You need</p>
-<ul><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>An Android phone (Android 9 or newer)</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Wi-Fi for the first download</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>About 3 GB of free storage</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>A laptop (only for the server step)</li></ul>
-</div></div>
-</header>
-<div class="wrap kp-main">
-<aside class="kp-rail">
-<span class="kp-bar" aria-hidden="true"></span>
-<details class="kp-toc" open>
-<summary>
-<span class="kp-toc-door" aria-hidden="true"><svg viewBox="0 0 32 38"><path d="M3 35V16a13 13 0 0 1 26 0v19z"></path><path class="kp-toc-read" pathLength="1" d="M3 35V16a13 13 0 0 1 26 0v19z"></path></svg><span>1</span></span>
-<span class="kp-toc-head"><span class="kp-toc-label">In this guide</span><span class="kp-toc-now">What you&#39;ll have at the end</span></span>
-<span class="kp-toc-n">10 parts</span>
-<span class="kp-toc-chev" aria-hidden="true"></span>
-</summary>
-<nav aria-label="In this guide">
-<ol>
-<li><a href="#what-you39ll-have-at-the-end"><span class="kp-toc-no">01</span><span class="kp-toc-t">What you&#39;ll have at the end</span></a></li>
-<li><a href="#before-you-start-check-your-phone-2-min"><span class="kp-toc-no">02</span><span class="kp-toc-t">Before you start: check your phone (2 min)</span></a></li>
-<li><a href="#step-1-install-the-app-android"><span class="kp-toc-no">03</span><span class="kp-toc-t">Step 1: Install the app (Android)</span></a></li>
-<li><a href="#step-2-pick-a-model-that-fits-your-phone"><span class="kp-toc-no">04</span><span class="kp-toc-t">Step 2: Pick a model that fits your phone</span></a></li>
-<li><a href="#step-3-make-a-small-model-actually-useful"><span class="kp-toc-no">05</span><span class="kp-toc-t">Step 3: Make a small model actually useful</span></a></li>
-<li><a href="#step-4-optional-use-your-phone39s-ai-from-your-laptop"><span class="kp-toc-no">06</span><span class="kp-toc-t">Step 4 (optional): Use your phone&#39;s AI from your laptop</span></a></li>
-<li><a href="#step-5-the-phone-cluster"><span class="kp-toc-no">07</span><span class="kp-toc-t">Step 5: The phone cluster</span></a></li>
-<li><a href="#common-mistakes-and-honest-catches"><span class="kp-toc-no">08</span><span class="kp-toc-t">Common mistakes and honest catches</span></a></li>
-<li><a href="#quick-fixes"><span class="kp-toc-no">09</span><span class="kp-toc-t">Quick fixes</span></a></li>
-<li><a href="#links"><span class="kp-toc-no">10</span><span class="kp-toc-t">Links</span></a></li>
-</ol>
+<nav class="st-nav" aria-label="Parts">
+
+<a class="btn btn-open" href="#what-you39ll-have-at-the-end"><span>Start the guide</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </nav>
-</details>
-</aside>
-<div class="kp-col">
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 1 of 10</p><span class="st-bar"><i style="width:10%"></i></span></div>
 <div class="kit-body"><h2 id="what-you39ll-have-at-the-end">What you&#39;ll have at the end</h2>
 <p><strong><a href="https://github.com/orailnoor/cross-platform-llm-client">PrivateLM</a></strong> is a free, open-source app (MIT licence, about 3,000 stars on GitHub) that runs AI models <em>on the phone itself</em>. This kit takes you through all three things from the reel:</p>
 <ol>
@@ -117,7 +92,15 @@
 <li>The full app is for <strong>Android</strong>. iPhone and iPad work too, but you have to sideload (step 1B), which is fiddly.</li>
 <li>It is not on the Play Store or the App Store. You install it from the developer&#39;s GitHub page.</li>
 </ul>
-<h2 id="before-you-start-check-your-phone-2-min">Before you start: check your phone (2 min)</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#start">Back</a>
+<a class="btn btn-open" href="#before-you-start-check-your-phone-2-min"><span>Next: Before you start: check your phone (2 min)</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 2 of 10</p><span class="st-bar"><i style="width:20%"></i></span></div>
+<div class="kit-body"><h2 id="before-you-start-check-your-phone-2-min">Before you start: check your phone (2 min)</h2>
 <p>You need three numbers. Write them down, the next steps use them.</p>
 <div class="kp-table" role="region" aria-label="Table" tabindex="0" style="--cols:3"><table>
 <thead>
@@ -144,7 +127,15 @@
 </tr>
 </tbody></table></div>
 <p>Old phone from the drawer? Charge it fully, connect it to Wi-Fi and update Android first. Keep it plugged in while models download.</p>
-<h2 id="step-1-install-the-app-android">Step 1: Install the app (Android)</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#what-you39ll-have-at-the-end">Back</a>
+<a class="btn btn-open" href="#step-1-install-the-app-android"><span>Next: Step 1: Install the app (Android)</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 3 of 10</p><span class="st-bar"><i style="width:30%"></i></span></div>
+<div class="kit-body"><h2 id="step-1-install-the-app-android">Step 1: Install the app (Android)</h2>
 <ol>
 <li><p>On the phone, open the <strong><a href="https://github.com/orailnoor/cross-platform-llm-client/releases">Releases page</a></strong>.</p>
 </li>
@@ -171,7 +162,15 @@
 <li>On iOS 16 and newer, switch on Settings → Privacy &amp; Security → <strong>Developer Mode</strong>.</li>
 </ol>
 <p>Catches: sideloaded apps expire every 7 days and AltStore has to refresh them while your computer is on. iPad is the better choice because local models need memory. In a cluster, iPhones and iPads can only join as helpers, they can&#39;t lead one.</p>
-<h2 id="step-2-pick-a-model-that-fits-your-phone">Step 2: Pick a model that fits your phone</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#before-you-start-check-your-phone-2-min">Back</a>
+<a class="btn btn-open" href="#step-2-pick-a-model-that-fits-your-phone"><span>Next: Step 2: Pick a model that fits your phone</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 4 of 10</p><span class="st-bar"><i style="width:40%"></i></span></div>
+<div class="kit-body"><h2 id="step-2-pick-a-model-that-fits-your-phone">Step 2: Pick a model that fits your phone</h2>
 <p>This is where most people go wrong. A model has to fit in your phone&#39;s memory with room to spare. Rule of thumb: <strong>the model file should be no bigger than about half your RAM.</strong></p>
 <div class="kp-table" role="region" aria-label="Table" tabindex="0" style="--cols:4"><table>
 <thead>
@@ -210,7 +209,15 @@
 </ul>
 <p>Download your pick over Wi-Fi, with the phone plugged in.</p>
 <p><strong>Check it worked:</strong> switch on <strong>airplane mode</strong>, then send &quot;Explain what a budget is in 3 bullet points.&quot; If it answers, the AI is running fully on the phone. Slow is normal. If the app closes itself, the model is too big: delete it and go one size down.</p>
-<h2 id="step-3-make-a-small-model-actually-useful">Step 3: Make a small model actually useful</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#step-1-install-the-app-android">Back</a>
+<a class="btn btn-open" href="#step-3-make-a-small-model-actually-useful"><span>Next: Step 3: Make a small model actually useful</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 5 of 10</p><span class="st-bar"><i style="width:50%"></i></span></div>
+<div class="kit-body"><h2 id="step-3-make-a-small-model-actually-useful">Step 3: Make a small model actually useful</h2>
 <p>Small models drift and ramble unless you give them tight rules. Paste this as the system prompt in the app&#39;s settings (or as your first message in a new chat). Fill in the two brackets.</p>
 <pre><code>You are my offline assistant, running on my phone with no internet.
 
@@ -268,7 +275,15 @@ sure a specific model exists in the app&#39;s catalogue, describe the size to lo
 instead. Ask me one question first if anything above is missing.
 Output: short sections with the headings 1 to 5, no long intro.
 </code></pre>
-<h2 id="step-4-optional-use-your-phone39s-ai-from-your-laptop">Step 4 (optional): Use your phone&#39;s AI from your laptop</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#step-2-pick-a-model-that-fits-your-phone">Back</a>
+<a class="btn btn-open" href="#step-4-optional-use-your-phone39s-ai-from-your-laptop"><span>Next: Step 4 (optional): Use your phone&#39;s AI from your laptop</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 6 of 10</p><span class="st-bar"><i style="width:60%"></i></span></div>
+<div class="kit-body"><h2 id="step-4-optional-use-your-phone39s-ai-from-your-laptop">Step 4 (optional): Use your phone&#39;s AI from your laptop</h2>
 <p>Most people can stop at step 3. This part lets a normal app on your laptop send its questions to the model on your phone.</p>
 <ol>
 <li>Put the phone and laptop on the same home Wi-Fi.</li>
@@ -294,7 +309,15 @@ Don&#39;t change any settings on my computer, and don&#39;t save the key anywher
 <p>A normal Claude or ChatGPT chat can&#39;t do this test, because it runs on the internet and can&#39;t see your home Wi-Fi. It has to be the desktop app working on your own computer.</p>
 </blockquote>
 <p>When you&#39;re done testing, change the key in PrivateLM if you pasted it into a chat.</p>
-<h2 id="step-5-the-phone-cluster">Step 5: The phone cluster</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#step-3-make-a-small-model-actually-useful">Back</a>
+<a class="btn btn-open" href="#step-5-the-phone-cluster"><span>Next: Step 5: The phone cluster</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 7 of 10</p><span class="st-bar"><i style="width:70%"></i></span></div>
+<div class="kit-body"><h2 id="step-5-the-phone-cluster">Step 5: The phone cluster</h2>
 <p>This is the one that sounds fake. One <strong>Android</strong> phone is the leader: it loads the model and runs the chat. Other phones join as helpers by scanning a QR code, and each one holds part of a model that is too big for any single phone. Android phones, iPhones and iPads can all be helpers.</p>
 <ol>
 <li>Install the <strong>1.0.7-cluster</strong> build on every phone (see step 1).</li>
@@ -305,7 +328,15 @@ Don&#39;t change any settings on my computer, and don&#39;t save the key anywher
 </ol>
 <p>What to expect: the developers&#39; own example is a 26B model spread over four devices at roughly 4 to 5 tokens a second. That is about three words a second, on their hardware, from their own test. A cluster lets you run a <strong>bigger</strong> model, not a faster one. One phone running a model that fits will feel quicker.</p>
 <p><strong>Check it worked:</strong> the leader&#39;s cluster screen lists every helper as connected, and a chat on the leader answers. If a helper drops off, the leader looks for it again by itself. Give it a minute before restarting anything.</p>
-<h2 id="common-mistakes-and-honest-catches">Common mistakes and honest catches</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#step-4-optional-use-your-phone39s-ai-from-your-laptop">Back</a>
+<a class="btn btn-open" href="#common-mistakes-and-honest-catches"><span>Next: Common mistakes and honest catches</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 8 of 10</p><span class="st-bar"><i style="width:80%"></i></span></div>
+<div class="kit-body"><h2 id="common-mistakes-and-honest-catches">Common mistakes and honest catches</h2>
 <ul>
 <li><strong>Picking a model too big for your RAM.</strong> The app crashes, freezes or crawls. Go one size down. This fixes most problems.</li>
 <li><strong>Thinking &quot;offline&quot; means nothing ever leaves the phone.</strong> Your chats and settings are stored on the phone, and local models don&#39;t need internet. But the app includes Firebase (Google) services for notifications, background tasks and crash reports, and it has a cloud mode that sends chats to OpenAI, Anthropic, Google or Kimi if you add a key for them. For real privacy: stay in local mode, and keep airplane mode on when you use it.</li>
@@ -316,7 +347,15 @@ Don&#39;t change any settings on my computer, and don&#39;t save the key anywher
 <li><strong>Expecting an old phone to stay cool.</strong> Running AI is heavy work. The phone gets warm and the battery drains fast. Keep it plugged in and out of the sun, and take the case off for long sessions.</li>
 <li><strong>Installing the cluster build when you don&#39;t need the cluster.</strong> It&#39;s a test build. The normal release is the steadier choice for everyday use.</li>
 </ul>
-<h2 id="quick-fixes">Quick fixes</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#step-5-the-phone-cluster">Back</a>
+<a class="btn btn-open" href="#quick-fixes"><span>Next: Quick fixes</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 9 of 10</p><span class="st-bar"><i style="width:90%"></i></span></div>
+<div class="kit-body"><h2 id="quick-fixes">Quick fixes</h2>
 <div class="kp-table" role="region" aria-label="Table" tabindex="0" style="--cols:2"><table>
 <thead>
 <tr>
@@ -349,7 +388,15 @@ Don&#39;t change any settings on my computer, and don&#39;t save the key anywher
 <td>Start a new chat and paste the system prompt from step 3 again.</td>
 </tr>
 </tbody></table></div>
-<h2 id="links">Links</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#common-mistakes-and-honest-catches">Back</a>
+<a class="btn btn-open" href="#links"><span>Next: Links</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 10 of 10</p><span class="st-bar"><i style="width:100%"></i></span></div>
+<div class="kit-body"><h2 id="links">Links</h2>
 <ul>
 <li><a href="https://github.com/orailnoor/cross-platform-llm-client">PrivateLM on GitHub</a> (made by orailnoor and contributors, MIT licence)</li>
 <li><a href="https://github.com/orailnoor/cross-platform-llm-client/releases">Releases: Android APKs and the iOS package</a></li>
@@ -357,49 +404,45 @@ Don&#39;t change any settings on my computer, and don&#39;t save the key anywher
 <li>Don&#39;t want to sideload at all? Google&#39;s free <strong>AI Edge Gallery</strong> app runs offline models and is on both stores: <a href="https://play.google.com/store/apps/details?id=com.google.ai.edge.gallery">Android</a> · <a href="https://apps.apple.com/us/app/google-ai-edge-gallery/id6749645337">iPhone</a></li>
 </ul>
 </div>
-</div>
-</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#quick-fixes">Back</a>
+<a class="btn btn-open" href="/library/"><span>Done. Find another</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+
 </article>
+</div>
 <section class="kp-related" aria-labelledby="kp-related-t">
 <div class="wrap">
 <div class="kp-related-head">
 <div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
 <a class="btn btn-ghost" href="/library/">Open the Workbench <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </div>
-<ul class="kit-grid kp-related-grid"><li><a class="kit-tile" href="/kits/ultron/">
-<span class="kit-cover kc-v2 " aria-hidden="true">
-<span class="kit-title">Set up OpenUltron, a free voice AI for your PC</span>
-<svg class="kit-art" viewBox="0 0 480 344"><path d="M40 180v0M70 150v60M100 110v140M130 140v80M160 60v240" /> <path d="M250 180h0M280 180h0" /> <path d="M320 120v120M350 80v200M380 140v80M410 160v40M440 180v0" /> <rect x="196" y="40" width="94" height="280" rx="16" class="art-dash" /> <circle cx="243" cy="180" r="12" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> ULTRON <b>32</b></span>
-</span>
-<span class="kit-kw">ULTRON</span>
-<strong>Set up OpenUltron, a free voice AI for your PC</strong>
-<span class="kit-sum">Give the Claude desktop app one link and a short message, and it installs OpenUltron on your Windows PC for you. With a safe first test.</span>
-</a></li><li><a class="kit-tile" href="/kits/edge0/">
-<span class="kit-cover kc-v0 " aria-hidden="true">
-<span class="kit-title">Run the 145B Edge0 model on your own machine</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="130" y="70" width="220" height="220" rx="24" /> <rect x="190" y="130" width="100" height="100" rx="14" class="art-fill" /> <path d="M170 70V26M240 70V26M310 70V26M170 334v-44M240 334v-44M310 334v-44M130 110H86M130 180H86M130 250H86M394 110h-44M394 180h-44M394 250h-44" /> <circle cx="240" cy="180" r="14" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> LOCAL <b>21</b></span>
-</span>
-<span class="kit-kw">LOCAL</span>
-<strong>Run the 145B Edge0 model on your own machine</strong>
-<span class="kit-sum">Can your computer run it, the setup path step by step, a prompt that makes Claude Code do the build for you, and the licence catch.</span>
-</a></li><li><a class="kit-tile" href="/kits/words/">
-<span class="kit-cover kc-v2 " aria-hidden="true">
-<span class="kit-title">Get the right words before you prompt</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="90" y="20" width="230" height="300" rx="18" /> <path d="M130 84h150M130 130h150M130 176h96M130 244h150M130 284h70" /> <rect x="240" y="150" width="170" height="64" rx="14" class="art-fill" /> <path d="M268 182h70" /> <circle cx="376" cy="182" r="9" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> WORDS <b>29</b></span>
-</span>
-<span class="kit-kw">WORDS</span>
-<strong>Get the right words before you prompt</strong>
-<span class="kit-sum">One prompt that makes Claude name every part of your screen and teach you the words for it, so your next request is precise instead of &quot;make it look nicer&quot;.</span>
-</a></li></ul>
+<ul class="fixes"><li style="--bg:#8fa6c1;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>I have to type everything.</span></p>
+<p class="now"><span class="sr-only">With this: </span>Say &quot;Ultron&quot;, ask, and it talks back.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="28" y="26" width="172" height="30" rx="15" fill="#0b1a30" /><text x="42" y="46" font-size="13" fill="#ffffff" >Ultron, what's the time?</text><rect x="36" y="95" width="4" height="10" rx="2" fill="#ffb94d" /><rect x="43" y="88" width="4" height="24" rx="2" fill="#ffb94d" /><rect x="50" y="79" width="4" height="42" rx="2" fill="#ffb94d" /><rect x="57" y="85" width="4" height="30" rx="2" fill="#ffb94d" /><rect x="64" y="72" width="4" height="56" rx="2" fill="#ffb94d" /><rect x="71" y="81" width="4" height="38" rx="2" fill="#ffb94d" /><rect x="78" y="69" width="4" height="62" rx="2" fill="#ffb94d" /><rect x="85" y="78" width="4" height="44" rx="2" fill="#ffb94d" /><rect x="92" y="87" width="4" height="26" rx="2" fill="#ffb94d" /><rect x="99" y="75" width="4" height="50" rx="2" fill="#ffb94d" /><rect x="106" y="83" width="4" height="34" rx="2" fill="#ffb94d" /><rect x="113" y="91" width="4" height="18" rx="2" fill="#ffb94d" /><rect x="120" y="80" width="4" height="40" rx="2" fill="#ffb94d" /><rect x="127" y="88" width="4" height="24" rx="2" fill="#ffb94d" /><rect x="134" y="94" width="4" height="12" rx="2" fill="#ffb94d" /><rect x="158" y="134" width="134" height="30" rx="15" fill="#ffffff" /><text x="172" y="154" font-size="13" fill="#0b1a30" >It's half past two.</text><path d="M250 70l0 34 9-8 7 14 7-3-7-14 12-1z" fill="#d5623f" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+<h3>OpenUltron</h3>
+<p>A free voice AI for your Windows PC.</p>
+<a href="/kits/ultron/" aria-label="Open the guide: Set up OpenUltron, a free voice AI for your PC">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">45-90 min</span>
+</li><li style="--bg:#8fa6c1;--fg:#0b1a30">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>Big AI models live on someone else's server.</span></p>
+<p class="now"><span class="sr-only">With this: </span>A 145B model on your own machine.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="36" y="36" width="148" height="98" rx="10" fill="#0b1a30" /><rect x="44" y="44" width="132" height="82" rx="5" fill="#ffffff" /><text x="110" y="82" font-size="30" fill="#0b1a30" text-anchor="middle" class="d">145B</text><text x="110" y="106" font-size="13" fill="#626a74" text-anchor="middle">AI model</text><rect x="98" y="134" width="24" height="16" rx="0" fill="#0b1a30" /><rect x="74" y="149" width="72" height="8" rx="4" fill="#0b1a30" /><rect x="208" y="30" width="76" height="128" rx="10" fill="#0b1a30" /><circle cx="246" cy="66" r="21" fill="#d5623f" /><circle cx="246" cy="66" r="7" fill="#0b1a30" /><circle cx="246" cy="114" r="21" fill="#d5623f" /><circle cx="246" cy="114" r="7" fill="#0b1a30" /></svg></div>
+<h3>Edge0 145B</h3>
+<p>A very large AI model you run on your own computer.</p>
+<a href="/kits/edge0/" aria-label="Open the guide: Run the 145B Edge0 model on your own machine">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">1-3 hours (mostly downloads and builds)</span>
+</li><li style="--bg:#0e2f56;--fg:#eceff3">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>&quot;Make it look nicer&quot; gets me a guess.</span></p>
+<p class="now"><span class="sr-only">With this: </span>You know the word, so you get the fix.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="28" y="26" width="150" height="148" rx="10" fill="#ffffff" /><circle cx="40" cy="37" r="2.6" fill="#b7c0cb" /><circle cx="49" cy="37" r="2.6" fill="#b7c0cb" /><circle cx="58" cy="37" r="2.6" fill="#b7c0cb" /><rect x="42" y="52" width="30" height="5" rx="2.5" fill="#b7c0cb" /><rect x="118" y="52" width="46" height="5" rx="2.5" fill="#b7c0cb" /><rect x="42" y="72" width="122" height="42" rx="6" fill="#7fb0ee" /><rect x="42" y="124" width="36" height="36" rx="5" fill="#b7c0cb" /><rect x="85" y="124" width="36" height="36" rx="5" fill="#b7c0cb" /><rect x="128" y="124" width="36" height="36" rx="5" fill="#b7c0cb" /><path d="M166 54h38" fill="none" stroke="#ffb94d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="166" cy="54" r="4" fill="#ffb94d" /><rect x="204" y="41" width="88" height="26" rx="13" fill="#ffb94d" /><text x="248" y="58.5" font-size="13" fill="#0b1a30" text-anchor="middle">Nav bar</text><path d="M166 93h38" fill="none" stroke="#ffb94d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="166" cy="93" r="4" fill="#ffb94d" /><rect x="204" y="80" width="88" height="26" rx="13" fill="#ffb94d" /><text x="248" y="97.5" font-size="13" fill="#0b1a30" text-anchor="middle">Hero</text><path d="M166 142h38" fill="none" stroke="#ffb94d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="166" cy="142" r="4" fill="#ffb94d" /><rect x="204" y="129" width="88" height="26" rx="13" fill="#ffb94d" /><text x="248" y="146.5" font-size="13" fill="#0b1a30" text-anchor="middle">Card grid</text></svg></div>
+<h3>The right words</h3>
+<p>One prompt that names every part of your screen.</p>
+<a href="/kits/words/" aria-label="Open the guide: Get the right words before you prompt">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">10-15 min</span>
+</li></ul>
 </div>
 </section>
 <section class="kp-end" aria-label="What next">

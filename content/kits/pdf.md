@@ -5,6 +5,10 @@ art: "page"
 title: "Convert a PDF before you give it to Claude"
 topic: "Prompting"
 summary: "Give Claude one link and one short message. It sets up Microsoft's free converter and turns your PDF into light, clean text. Plus the PDFs to leave alone."
+name: "MarkItDown"
+what: "A free Microsoft tool that turns a PDF into clean text."
+problem: "PDFs eat up my Claude limit."
+fix: "Light, clean text Claude reads once."
 time: "5 min"
 needs: ["The Claude desktop app (paid plan) or the ChatGPT desktop app with Codex", "A PDF you use often"]
 ---

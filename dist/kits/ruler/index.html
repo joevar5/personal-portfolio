@@ -23,9 +23,11 @@
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/article.css">
+<link rel="stylesheet" href="/css/library.css">
 <script>var c=document.documentElement.classList;c.add("js");var n=performance.getEntriesByType("navigation")[0];if(location.hash&&!(n&&n.type==="reload"))c.add("seen")</script>
 <script defer src="/js/site.js"></script>
 <script defer src="/js/article.js"></script>
+<script defer src="/js/steps.js"></script>
 </head>
 <body data-email="joelvar541@gmail.com" data-first-name="Joel">
 <header class="nav-shell">
@@ -45,83 +47,88 @@
 </nav>
 </header>
 <main class="kp">
-<article>
-<header class="kp-hero">
-<div class="wrap kp-hero-grid">
-<div class="kp-hero-copy">
-<nav class="kp-crumbs" aria-label="Breadcrumb"><ol>
-<li><a href="/">Home</a></li>
-<li><a href="/library/">Workbench</a></li>
-<li aria-current="page">RULER</li>
+<div class="wrap st-grid">
+<div class="st-side">
+<a class="st-home" href="/library/">All guides</a>
+<a class="st-name" href="#start">Ruler</a>
+<nav aria-label="In this guide"><ol>
+<li><a href="#the-problem"><i>1</i><span>The problem</span></a></li>
+<li><a href="#step-1-create-the-rules-folder"><i>2</i><span>Step 1: Create the rules folder</span></a></li>
+<li><a href="#step-2-apply-to-every-agent"><i>3</i><span>Step 2: Apply to every agent</span></a></li>
+<li><a href="#step-3-define-mcp-servers-once-the-step-people-skip"><i>4</i><span>Step 3: Define MCP servers once (the step people skip)</span></a></li>
+<li><a href="#a-starter-rules-file"><i>5</i><span>A starter rules file</span></a></li>
+<li><a href="#common-mistakes"><i>6</i><span>Common mistakes</span></a></li>
+<li><a href="#links"><i>7</i><span>Links</span></a></li>
 </ol></nav>
-<p class="kp-kicker"><span class="pulse" aria-hidden="true"></span>Coding agents · Guide 20</p>
-<h1 class="kp-h1">One rules file for every coding agent you use</h1>
-<p class="kp-promise">Set up Ruler in 3 commands so Claude Code, Cursor, Copilot and Codex all read the same rules and MCP servers, plus a starter rules file.</p>
-<dl class="kp-facts"><div><dt>Takes</dt><dd>10 min</dd></div></dl>
-
-<div class="kp-start"><a class="btn btn-chalk" href="#the-problem">Start the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a></div>
-
 </div>
-<div class="kp-door" aria-hidden="true"><span class="kp-door-arch"></span><span class="kp-door-glow"></span><span class="kit-cover kc-v2 kp-cover" aria-hidden="true">
-<span class="kit-title">One rules file for every coding agent you use</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="90" y="20" width="230" height="300" rx="18" /> <path d="M130 84h150M130 130h150M130 176h96M130 244h150M130 284h70" /> <rect x="240" y="150" width="170" height="64" rx="14" class="art-fill" /> <path d="M268 182h70" /> <circle cx="376" cy="182" r="9" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> RULER <b>20</b></span>
-</span><span class="kp-door-floor"></span></div>
+<article class="st-main">
+<section class="st-part st-cover" id="start" style="--bg:#2c5a92;--fg:#eceff3">
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><path d="M130 100C170 100 160 40 194 40M130 100C170 100 160 80 194 80M130 100C170 100 160 120 194 120M130 100C170 100 160 160 194 160" fill="none" stroke="#ffb94d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M40 42h70l20 20v88a8 8 0 0 1-8 8h-82a8 8 0 0 1-8-8V50a8 8 0 0 1 8-8z" fill="#ffffff"/><path d="M110 42l20 20h-20z" fill="#b7c0cb"/><text x="44" y="72" font-size="16" fill="#0b1a30" class="d">Rules</text><rect x="44" y="86" width="70" height="5" rx="2.5" fill="#626a74" /><rect x="44" y="100" width="56" height="5" rx="2.5" fill="#626a74" /><rect x="44" y="114" width="74" height="5" rx="2.5" fill="#626a74" /><rect x="44" y="128" width="46" height="5" rx="2.5" fill="#626a74" /><rect x="192" y="26" width="104" height="28" rx="14" fill="#ffffff" /><text x="244" y="44.5" font-size="13" fill="#0b1a30" text-anchor="middle">Claude Code</text><rect x="192" y="66" width="104" height="28" rx="14" fill="#ffffff" /><text x="244" y="84.5" font-size="13" fill="#0b1a30" text-anchor="middle">Cursor</text><rect x="192" y="106" width="104" height="28" rx="14" fill="#ffffff" /><text x="244" y="124.5" font-size="13" fill="#0b1a30" text-anchor="middle">Copilot</text><rect x="192" y="146" width="104" height="28" rx="14" fill="#ffffff" /><text x="244" y="164.5" font-size="13" fill="#0b1a30" text-anchor="middle">Codex</text></svg>
+<h1>One rules file for every coding agent you use</h1>
+<p class="st-sum">Set up Ruler in 3 commands so Claude Code, Cursor, Copilot and Codex all read the same rules and MCP servers, plus a starter rules file.</p>
+<dl class="st-facts"><div><dt>Time</dt><dd>10 min</dd></div><div><dt>You need</dt><dd>Node.js</dd><dd>Two or more coding agents</dd><dd>A project folder</dd></div></dl>
 
-</div>
-<div class="wrap"><div class="kp-needs">
-<p>You need</p>
-<ul><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Node.js</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>Two or more coding agents</li><li><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16.5 6 6L25 10"></path></svg>A project folder</li></ul>
-</div></div>
-</header>
-<div class="wrap kp-main">
-<aside class="kp-rail">
-<span class="kp-bar" aria-hidden="true"></span>
-<details class="kp-toc" open>
-<summary>
-<span class="kp-toc-door" aria-hidden="true"><svg viewBox="0 0 32 38"><path d="M3 35V16a13 13 0 0 1 26 0v19z"></path><path class="kp-toc-read" pathLength="1" d="M3 35V16a13 13 0 0 1 26 0v19z"></path></svg><span>1</span></span>
-<span class="kp-toc-head"><span class="kp-toc-label">In this guide</span><span class="kp-toc-now">The problem</span></span>
-<span class="kp-toc-n">7 parts</span>
-<span class="kp-toc-chev" aria-hidden="true"></span>
-</summary>
-<nav aria-label="In this guide">
-<ol>
-<li><a href="#the-problem"><span class="kp-toc-no">01</span><span class="kp-toc-t">The problem</span></a></li>
-<li><a href="#step-1-create-the-rules-folder"><span class="kp-toc-no">02</span><span class="kp-toc-t">Step 1: Create the rules folder</span></a></li>
-<li><a href="#step-2-apply-to-every-agent"><span class="kp-toc-no">03</span><span class="kp-toc-t">Step 2: Apply to every agent</span></a></li>
-<li><a href="#step-3-define-mcp-servers-once-the-step-people-skip"><span class="kp-toc-no">04</span><span class="kp-toc-t">Step 3: Define MCP servers once (the step people skip)</span></a></li>
-<li><a href="#a-starter-rules-file"><span class="kp-toc-no">05</span><span class="kp-toc-t">A starter rules file</span></a></li>
-<li><a href="#common-mistakes"><span class="kp-toc-no">06</span><span class="kp-toc-t">Common mistakes</span></a></li>
-<li><a href="#links"><span class="kp-toc-no">07</span><span class="kp-toc-t">Links</span></a></li>
-</ol>
+<nav class="st-nav" aria-label="Parts">
+
+<a class="btn btn-open" href="#the-problem"><span>Start the guide</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </nav>
-</details>
-</aside>
-<div class="kp-col">
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 1 of 7</p><span class="st-bar"><i style="width:14%"></i></span></div>
 <div class="kit-body"><h2 id="the-problem">The problem</h2>
 <p>You wrote great rules in CLAUDE.md. Then Cursor has never seen them, Copilot reads its own file, Codex reads AGENTS.md. You copy-paste, and a week later the copies don&#39;t match.</p>
 <p><strong><a href="https://github.com/intellectronica/ruler">Ruler</a></strong> (free, MIT): write rules once in a <code>.ruler/</code> folder, and it generates the right file for each of 30+ agents. (Independent project, not made by any agent vendor.)</p>
-<h2 id="step-1-create-the-rules-folder">Step 1: Create the rules folder</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#start">Back</a>
+<a class="btn btn-open" href="#step-1-create-the-rules-folder"><span>Next: Step 1: Create the rules folder</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 2 of 7</p><span class="st-bar"><i style="width:29%"></i></span></div>
+<div class="kit-body"><h2 id="step-1-create-the-rules-folder">Step 1: Create the rules folder</h2>
 <p>In your project:</p>
 <pre><code>npx @intellectronica/ruler init
 </code></pre>
 <p>This makes <code>.ruler/</code> with a starter rules file and <code>ruler.toml</code> (settings). Write your rules in plain Markdown inside <code>.ruler/</code>. You can split them into several files (e.g. <code>coding.md</code>, <code>design.md</code>).</p>
 <p>(Prefer it installed? <code>npm install -g @intellectronica/ruler</code>, then just <code>ruler init</code> / <code>ruler apply</code>. Check the README for the current package name.)</p>
-<h2 id="step-2-apply-to-every-agent">Step 2: Apply to every agent</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#the-problem">Back</a>
+<a class="btn btn-open" href="#step-2-apply-to-every-agent"><span>Next: Step 2: Apply to every agent</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 3 of 7</p><span class="st-bar"><i style="width:43%"></i></span></div>
+<div class="kit-body"><h2 id="step-2-apply-to-every-agent">Step 2: Apply to every agent</h2>
 <pre><code>npx @intellectronica/ruler apply
 </code></pre>
 <p>It writes your rules into each enabled agent&#39;s file (CLAUDE.md, AGENTS.md, Cursor rules, Copilot instructions, and more). Useful options: target specific agents only, or do a dry run first (see <code>--help</code>).</p>
 <p><strong>Generated files are git-ignored by default</strong> (Ruler adds them to a managed block in <code>.gitignore</code>), so you commit only <code>.ruler/</code>. Teammates run <code>ruler apply</code> after pulling.</p>
-<h2 id="step-3-define-mcp-servers-once-the-step-people-skip">Step 3: Define MCP servers once (the step people skip)</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#step-1-create-the-rules-folder">Back</a>
+<a class="btn btn-open" href="#step-3-define-mcp-servers-once-the-step-people-skip"><span>Next: Step 3: Define MCP servers once (the step people skip)</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 4 of 7</p><span class="st-bar"><i style="width:57%"></i></span></div>
+<div class="kit-body"><h2 id="step-3-define-mcp-servers-once-the-step-people-skip">Step 3: Define MCP servers once (the step people skip)</h2>
 <p>Add your MCP servers to <code>ruler.toml</code> and <code>apply</code> copies them into every agent that supports MCP. Example shape:</p>
 <pre><code>[mcp_servers.context7]
 command = &quot;npx&quot;
 args = [&quot;-y&quot;, &quot;@upstash/context7-mcp&quot;]
 </code></pre>
 <p>(Check the README for the exact keys for your version; it can merge with or overwrite existing configs.)</p>
-<h2 id="a-starter-rules-file">A starter rules file</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#step-2-apply-to-every-agent">Back</a>
+<a class="btn btn-open" href="#a-starter-rules-file"><span>Next: A starter rules file</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 5 of 7</p><span class="st-bar"><i style="width:71%"></i></span></div>
+<div class="kit-body"><h2 id="a-starter-rules-file">A starter rules file</h2>
 <p>Put this in <code>.ruler/instructions.md</code> and edit:</p>
 <pre><code># Project rules (all agents)
 
@@ -137,62 +144,74 @@ args = [&quot;-y&quot;, &quot;@upstash/context7-mcp&quot;]
 - UI: use components from /components/ui; never create a duplicate.
 - Never edit: [.env*, /migrations (ask first)]
 </code></pre>
-<h2 id="common-mistakes">Common mistakes</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#step-3-define-mcp-servers-once-the-step-people-skip">Back</a>
+<a class="btn btn-open" href="#common-mistakes"><span>Next: Common mistakes</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 6 of 7</p><span class="st-bar"><i style="width:86%"></i></span></div>
+<div class="kit-body"><h2 id="common-mistakes">Common mistakes</h2>
 <ul>
 <li><strong>Editing CLAUDE.md directly after setting up Ruler.</strong> Your change gets overwritten on the next <code>apply</code>. Edit <code>.ruler/</code> instead.</li>
 <li><strong>Committing generated files.</strong> Keep them ignored; commit <code>.ruler/</code> only.</li>
 <li><strong>Teammates forget <code>ruler apply</code>.</strong> Add it to your setup script or a <code>postinstall</code>.</li>
 <li><strong>Huge rules.</strong> Every agent reads them every time. Keep it short and specific.</li>
 </ul>
-<h2 id="links">Links</h2>
+</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#a-starter-rules-file">Back</a>
+<a class="btn btn-open" href="#links"><span>Next: Links</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+<section class="st-part">
+<div class="st-at"><p>Part 7 of 7</p><span class="st-bar"><i style="width:100%"></i></span></div>
+<div class="kit-body"><h2 id="links">Links</h2>
 <ul>
 <li><a href="https://github.com/intellectronica/ruler">Ruler on GitHub</a></li>
 <li>Want the rules themselves? See the <strong><a href="/kits/rules">RULES kit</a></strong>.</li>
 </ul>
 </div>
-</div>
-</div>
+<nav class="st-nav" aria-label="Parts">
+<a class="btn btn-ghost" href="#common-mistakes">Back</a>
+<a class="btn btn-open" href="/library/"><span>Done. Find another</span><svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
+</nav>
+</section>
+
 </article>
+</div>
 <section class="kp-related" aria-labelledby="kp-related-t">
 <div class="wrap">
 <div class="kp-related-head">
 <div><p class="eyebrow">Related guides</p><h2 class="h2" id="kp-related-t">Keep <em>building.</em></h2></div>
 <a class="btn btn-ghost" href="/library/">Open the Workbench <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a>
 </div>
-<ul class="kit-grid kp-related-grid"><li><a class="kit-tile" href="/kits/status/">
-<span class="kit-cover kc-v1 " aria-hidden="true">
-<span class="kit-title">A Claude Code status line that shows context, PRs and usage limits</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="40" y="30" width="400" height="300" rx="22" /> <path d="M40 270h400" /> <path d="M86 96l44 36-44 36M158 168h70" /> <path d="M86 216h210" /> <rect x="76" y="288" width="96" height="24" rx="12" class="art-fill" /> <path d="M196 300h70M290 300h40" /> <circle cx="404" cy="300" r="9" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> STATUS <b>22</b></span>
-</span>
-<span class="kit-kw">STATUS</span>
-<strong>A Claude Code status line that shows context, PRs and usage limits</strong>
-<span class="kit-sum">The one-line way to set it up, a ready script that shows all three, and how to read it so you stop flying blind.</span>
-</a></li><li><a class="kit-tile" href="/kits/rust/">
-<span class="kit-cover kc-v0 " aria-hidden="true">
-<span class="kit-title">Let AI rewrite a slow part of your app in Rust, and prove it still works</span>
-<svg class="kit-art" viewBox="0 0 480 344"><path d="M70 290a170 170 0 0 1 340 0" /> <path d="M110 290a130 130 0 0 1 60-110M240 160a130 130 0 0 1 130 130" /> <path d="M240 290l88-112" /> <circle cx="240" cy="290" r="16" class="art-dot" /> <path d="M70 290h28M382 290h28M240 120v26M120 170l18 18M360 170l-18 18" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> RUST <b>27</b></span>
-</span>
-<span class="kit-kw">RUST</span>
-<strong>Let AI rewrite a slow part of your app in Rust, and prove it still works</strong>
-<span class="kit-sum">Paste two messages into the Claude or Codex app. It rewrites one slow part of your app in Rust and proves it still works the same. You only click Allow.</span>
-</a></li><li><a class="kit-tile" href="/kits/hooks/">
-<span class="kit-cover kc-v2 " aria-hidden="true">
-<span class="kit-title">Three Claude Code hooks that make your rules actually run</span>
-<svg class="kit-art" viewBox="0 0 480 344"><rect x="40" y="30" width="400" height="300" rx="22" /> <path d="M40 270h400" /> <path d="M86 96l44 36-44 36M158 168h70" /> <path d="M86 216h210" /> <rect x="76" y="288" width="96" height="24" rx="12" class="art-fill" /> <path d="M196 300h70M290 300h40" /> <circle cx="404" cy="300" r="9" class="art-dot" /></svg>
-<span class="kit-foot mono"><svg class="ring " viewBox="0 0 64 64" aria-hidden="true">
-<circle class="ring-lamp" cx="17" cy="17" r="13"></circle><path class="ring-tile" style="--i:0" d="M33 3h28v28H33z"></path><path class="ring-tile" style="--i:1" d="M33 33h28a28 28 0 0 1-28 28z"></path><path class="ring-tile" style="--i:2" d="M31 33v28a28 28 0 0 1-28-28z"></path>
-</svg> HOOKS <b>11</b></span>
-</span>
-<span class="kit-kw">HOOKS</span>
-<strong>Three Claude Code hooks that make your rules actually run</strong>
-<span class="kit-sum">Copy-paste settings for auto-formatting, blocking edits to secret files, and reminders after compaction, plus how to test each one.</span>
-</a></li></ul>
+<ul class="fixes"><li style="--bg:#2c5a92;--fg:#eceff3">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>I hit my limit without warning.</span></p>
+<p class="now"><span class="sr-only">With this: </span>Context, PRs and limits, always in view.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="24" y="28" width="272" height="144" rx="12" fill="#0b1a30" /><text x="40" y="58" font-size="13" fill="#ffffff" class="m">> fix the login page</text><text x="40" y="80" font-size="13" fill="#7fb0ee" class="m">Done. Tests pass.</text><rect x="24" y="128" width="272" height="44" rx="12" fill="#ffb94d" /><rect x="24" y="128" width="272" height="14" rx="0" fill="#ffb94d" /><text x="38" y="155" font-size="13" fill="#0b1a30" class="m">Context 42%</text><text x="138" y="155" font-size="13" fill="#0b1a30" class="m">PR open</text><text x="210" y="155" font-size="13" fill="#0b1a30" class="m">Limit 60%</text></svg></div>
+<h3>Status line</h3>
+<p>A live info bar at the bottom of Claude Code.</p>
+<a href="/kits/status/" aria-label="Open the guide: A Claude Code status line that shows context, PRs and usage limits">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">5-10 min</span>
+</li><li style="--bg:#2c5a92;--fg:#eceff3">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>One part of my app is slow.</span></p>
+<p class="now"><span class="sr-only">With this: </span>Rewritten in Rust, with the same results.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="20" y="36" width="116" height="98" rx="10" fill="#ffffff" /><circle cx="32" cy="47" r="2.6" fill="#b7c0cb" /><circle cx="41" cy="47" r="2.6" fill="#b7c0cb" /><circle cx="50" cy="47" r="2.6" fill="#b7c0cb" /><text x="34" y="68" font-size="13" fill="#626a74" >Your code</text><rect x="34" y="80" width="70" height="5" rx="2.5" fill="#b7c0cb" /><rect x="34" y="93" width="86" height="5" rx="2.5" fill="#b7c0cb" /><rect x="34" y="106" width="54" height="5" rx="2.5" fill="#b7c0cb" /><path d="M146 86h26m-8-8l8 8-8 8" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /><rect x="184" y="36" width="116" height="98" rx="10" fill="#0b1a30" /><circle cx="196" cy="47" r="2.6" fill="#b7c0cb" /><circle cx="205" cy="47" r="2.6" fill="#b7c0cb" /><circle cx="214" cy="47" r="2.6" fill="#b7c0cb" /><text x="198" y="68" font-size="13" fill="#ffb94d" >Rust</text><rect x="198" y="80" width="64" height="5" rx="2.5" fill="#7fb0ee" /><rect x="198" y="93" width="80" height="5" rx="2.5" fill="#7fb0ee" /><rect x="198" y="106" width="48" height="5" rx="2.5" fill="#7fb0ee" /><rect x="98" y="150" width="134" height="28" rx="14" fill="#5cc6b0" /><text x="165" y="168.5" font-size="13" fill="#0b1a30" text-anchor="middle">Same answers</text></svg></div>
+<h3>Rust Anything</h3>
+<p>A free checker for code that AI rewrites in Rust.</p>
+<a href="/kits/rust/" aria-label="Open the guide: Let AI rewrite a slow part of your app in Rust, and prove it still works">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">30-60 min for a first try</span>
+</li><li style="--bg:#2c5a92;--fg:#eceff3">
+<div class="fix"><i></i>
+<p class="was"><span class="sr-only">Problem: </span><span>My agent forgets the rules some days.</span></p>
+<p class="now"><span class="sr-only">With this: </span>The rule runs every single time.</p>
+<svg class="tool-pic " viewBox="0 0 320 200" aria-hidden="true"><rect x="24" y="26" width="272" height="44" rx="12" fill="#ffffff" /><text x="38" y="53" font-size="13" fill="#0b1a30" >Agent saves a file</text><circle cx="200" cy="48" r="9" fill="#5cc6b0" /><path d="M196 48l3 3.5 5-6.5" fill="none" stroke="#0b1a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="215" y="53" font-size="14" fill="#0b1a30" class="d">Tidied</text><rect x="24" y="78" width="272" height="44" rx="12" fill="#ffffff" /><text x="38" y="105" font-size="13" fill="#0b1a30" >Agent opens .env</text><circle cx="200" cy="100" r="9" fill="#d5623f" /><path d="M196.5 96.5l7 7m0-7l-7 7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="215" y="105" font-size="14" fill="#0b1a30" class="d">Blocked</text><rect x="24" y="130" width="272" height="44" rx="12" fill="#ffffff" /><text x="38" y="157" font-size="13" fill="#0b1a30" >Memory gets trimmed</text><circle cx="200" cy="152" r="9" fill="#5cc6b0" /><path d="M196 152l3 3.5 5-6.5" fill="none" stroke="#0b1a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><text x="215" y="157" font-size="14" fill="#0b1a30" class="d">Reminded</text></svg></div>
+<h3>Claude Code hooks</h3>
+<p>Commands that run every time, whatever the AI decides.</p>
+<a href="/kits/hooks/" aria-label="Open the guide: Three Claude Code hooks that make your rules actually run">Open the guide <svg class="i" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h18M18 9l7 7-7 7" /></svg></a><span class="t">15 min</span>
+</li></ul>
 </div>
 </section>
 <section class="kp-end" aria-label="What next">
