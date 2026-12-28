@@ -223,4 +223,7 @@ export const shelves = [
   { topic: "Design", say: "Make my site look better", start: "design", bg: "#d5623f", fg: "#0b1a30" },
   { topic: "Launch", say: "Launch my app", start: "aws", bg: "#ffb94d", fg: "#0b1a30" },
   { topic: "Local AI", say: "Run AI on my own device", start: "privatelm", bg: "#8fa6c1", fg: "#0b1a30" },
+  { topic: "Cloud and servers", say: "Fix my servers and cloud", start: "pod-crash", bg: "#5cc6b0", fg: "#0b1a30" },
+  { topic: "AI costs", say: "Spend less on AI", start: "token-usage", bg: "#ffe9c4", fg: "#0b1a30" },
+  { topic: "Safety checks", say: "Ship without breaking things", start: "leaked-keys", bg: "#f0b7a3", fg: "#0b1a30" },
 ];
