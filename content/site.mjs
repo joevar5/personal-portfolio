@@ -13,8 +13,9 @@ export const site = {
   // Your Buttondown username. While it is empty, Subscribe opens the visitor's email app instead.
   buttondown: "joelvarghese",
   social: [
-    { label: "GitHub", icon: "flow", href: "https://github.com/joevar5" },
-    { label: "LinkedIn", icon: "linkedin", href: "https://linkedin.com/in/joel-eapen" },
+    { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/joel-eapen/" },
+    { label: "X", icon: "x", href: "https://x.com/joevarx" },
+    { label: "GitHub", icon: "github", href: "https://github.com/joevar5" },
   ],
 };
 
@@ -207,7 +208,6 @@ export const contact = {
   wants: ["an AI infrastructure role", "a RAG system", "agent security", "LLM evaluation", "an open-source idea"],
   claim: "Claude Certified Architect and IBM engineer.",
   claimAccent: "Tell me the problem.",
-  names: ["InfraDojo", "Gradic", "SwarmOps", "Millionfold"],
 };
 
 // The Workbench shelves, in order: what a visitor would say, the guide to start with, and the colours.

@@ -185,7 +185,7 @@ ${ring("ask-done-ring")}
 </div>
 <div class="ask-proof">
 <p class="ask-claim">${contact.claim} <mark>${contact.claimAccent}</mark></p>
-<ul class="ask-names" aria-label="Some of my projects">${contact.names.map((name) => html`<li>${name}</li>`)}</ul>
+<ul class="ask-social" aria-label="Find me elsewhere">${site.social.map((link) => html`<li><a class="btn btn-ghost" href="${link.href}" target="_blank" rel="noopener noreferrer">${icon(link.icon)}${link.label}</a></li>`)}</ul>
 </div>
 </div>
 <div class="post" id="subscribe">
