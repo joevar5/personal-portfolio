@@ -15,16 +15,15 @@ ${inner}
 // Topics with no shelf in content/site.mjs still get one, at the end.
 const shelfOf = (topic) => shelves.find((shelf) => shelf.topic === topic) ?? { topic, say: topic || "More", bg: "#0e2f56", fg: "#eceff3" };
 const tone = ({ bg, fg }) => `--bg:${bg};--fg:${fg}`;
-const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const scene = (item, cls) => scenes[item.slug]
   ? html`<svg class="tool-pic ${cls}" viewBox="0 0 320 200" aria-hidden="true">${raw(scenes[item.slug])}</svg>`
   : html`<svg class="tool-pic is-art ${cls}" viewBox="0 0 480 344" aria-hidden="true">${raw(covers[item.art] ?? covers.page)}</svg>`;
 
 // A card shows the problem, then what the tool does about it. Without that wording it shows its title.
-export const toolCard = (item, start) => {
+export const toolCard = (item) => {
   const kind = item.kind === "blog" ? "post" : "guide";
   return html`<li style="${tone(shelfOf(item.topic))}">
-<div class="fix"><i></i>${start && html`<b class="start">Start here</b>`}
+<div class="fix"><i></i>
 ${item.problem && html`<p class="was"><span class="sr-only">Problem: </span><span>${item.problem}</span></p>`}
 <p class="now">${item.problem && html`<span class="sr-only">With this: </span>`}${item.fix || item.title}</p>
 ${scene(item)}</div>
@@ -34,6 +33,12 @@ ${scene(item)}</div>
 </li>`;
 };
 
+// A line in the index: the problem and a short time. js/library.js shows the picture and the rest beside the list.
+const indexLine = (item) => html`<li><a href="/${item.kind}/${item.slug}/">
+<span class="pic">${scene(item)}</span>
+<span class="txt"><b>${item.problem || item.title}</b>${item.problem && html`<span class="sr-only">. ${item.title}</span>`}<span class="what"><strong>${item.name || item.title}.</strong> ${item.what || item.summary}</span></span>
+<span class="t">${item.time.split(/ with | for | \(|,/)[0]}</span><span class="long">${item.time}</span></a></li>`;
+
 export const libraryList = () => {
   const items = library();
   const topics = new Set([...shelves.map((shelf) => shelf.topic), ...items.map((item) => item.topic)]);
@@ -41,7 +46,7 @@ export const libraryList = () => {
     .map((topic) => {
       const shelf = shelfOf(topic);
       const all = items.filter((item) => item.topic === topic).sort((a, b) => Number(b.slug === shelf.start) - Number(a.slug === shelf.start));
-      return { ...shelf, all, id: `shelf-${shelf.say.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, count: plural(all.length, all.some((item) => item.kind === "blog") ? "item" : "guide") };
+      return { ...shelf, all, id: `shelf-${shelf.say.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` };
     })
     .filter((shelf) => shelf.all.length > 0);
   return page({
@@ -51,19 +56,18 @@ export const libraryList = () => {
     styles: ["library"],
     scripts: ["library"],
     main: list(html`<div class="bench-top">
-<h1 class="page-h1">Workbench. <em>What do you want help with?</em></h1>
+<h1 class="page-h1">Everything on <em>the bench.</em></h1>
 <input class="search" type="search" aria-label="Search the workbench" placeholder="Search ${items.length} ${holds(items)}">
 </div>
 <p class="sr-only" role="status"></p>
-<nav class="topics" aria-label="Topics">${rows.map((shelf) => html`
-<a href="#${shelf.id}" style="${tone(shelf)}"><b>${shelf.say}</b><span>${shelf.topic}</span><span>${shelf.count}</span></a>`)}
-</nav>
-${rows.map((shelf) => html`<section class="shelf${shelf.all.length === 1 && " is-one"}" id="${shelf.id}" aria-labelledby="${shelf.id}-t">
-<header><div><h2 id="${shelf.id}-t">${shelf.say}</h2><p>${shelf.topic && `${shelf.topic}, `}${shelf.count}</p></div>
-<div class="nudge" hidden><button type="button" aria-label="Back along the shelf">←</button><button type="button" aria-label="Further along the shelf">→</button></div></header>
-<ul class="fixes">${shelf.all.map((item) => toolCard(item, item.slug === shelf.start))}</ul>
+<div class="index">
+<div class="index-cols">${rows.map((shelf) => html`<section id="${shelf.id}" aria-labelledby="${shelf.id}-t" style="${tone(shelf)}">
+<h2 id="${shelf.id}-t"><i></i>${shelf.say}</h2>
+<ul>${shelf.all.map(indexLine)}</ul>
 </section>
-`)}
+`)}</div>
+<aside class="index-peek" aria-hidden="true"></aside>
+</div>
 <p class="bench-none" hidden>Nothing matches that. Try another word.</p>`),
   });
 };

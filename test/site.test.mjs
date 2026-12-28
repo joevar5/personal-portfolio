@@ -74,11 +74,10 @@ test("the home page shows three projects and a button to all of them", () => {
   assert.doesNotMatch(home, /JSON Trace|Timebox/);
 });
 
-test("each shelf starts with the guide picked for it", () => {
-  const rows = pages["library/index.html"].split('<section class="shelf').slice(1);
+test("each topic in the index starts with the guide picked for it", () => {
+  const rows = pages["library/index.html"].split('<section id="shelf').slice(1);
   assert.equal(rows.length, shelves.length);
-  rows.forEach((row, i) => assert.equal(/<b class="start">[\s\S]*?href="\/kits\/([^/]+)\//.exec(row)?.[1], shelves[i].start));
-  for (const row of rows) assert.ok(row.indexOf('class="start"') < row.indexOf("<h3>"));
+  rows.forEach((row, i) => assert.equal(/href="\/kits\/([^/]+)\//.exec(row)?.[1], shelves[i].start));
 });
 
 test("a card without its own wording still shows the title, summary and date", () => {
