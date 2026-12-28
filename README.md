@@ -50,3 +50,7 @@ Free for up to 100 subscribers. Automatic emails from `feed.xml` need the $9 a m
 - The "Say hello" form only opens the visitor's email app. Connect it to a form service
 - Gradic, Millionfold, FlexFleet and TokenForge links show InfraDojo's "Ready for Phase" pop-up first. Fix that in InfraDojo
 - Every push to `main` publishes to GitHub Pages (`.github/workflows/pages.yml`)
+
+## Guide rights
+
+Joel states they have paid for the right to republish the converted guides in `content/kits/` without credit. Keep that permission in writing, and do not present them as guides Joel wrote. Try each one before launch.
